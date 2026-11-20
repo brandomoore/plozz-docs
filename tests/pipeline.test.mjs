@@ -352,8 +352,9 @@ test('built search metadata and sitemap dates describe article changes, not sour
   const result = f.run('build.mjs');
   assert.equal(result.status, 0, result.stderr);
   const html = readFileSync(resolve(f.root, 'dist/index.html'), 'utf8');
-  assert(html.includes(`<title>${page.seoTitle}</title>`));
-  assert(html.includes(`name="description" content="${page.description}"`));
+  assert.match(html, /<title>Plozz Docs[^<]*compatibility/i);
+  assert.match(html, /name="description" content="[^"]*troubleshoot/i);
+  assert.match(html, /"@type":"CollectionPage"/);
   assert(html.includes('property="og:title"'));
   assert(html.includes('application/ld+json'));
   assert(html.includes('data-slug="getting-started"'));

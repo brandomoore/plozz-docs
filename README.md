@@ -167,6 +167,11 @@ outer radius so the two curves have the same center.
 
 ### Navigation and search
 
+The homepage links directly to the formats reference and troubleshooting guide.
+Its topic directory comes from the guide manifest; setup remains under Connect
+and its existing section URLs still work. Keep compatibility details in their
+authoritative guides, not in a second homepage matrix.
+
 Header search opens with `/` or Command/Ctrl+K. The build uses Pagefind to
 index each guide introduction and section separately, without sidebar or
 directory text. Results show the matched heading, guide and excerpt and link

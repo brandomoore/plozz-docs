@@ -27,7 +27,7 @@ async function loadIndex(importModule = path => import(path)) {
 function sectionMatch({ url, meta, plain_excerpt }) {
   if (!/^\/(?:[a-z][a-z0-9-]{1,60}\/)?(?:#[a-z0-9-]+)?$/.test(url) || !meta.title) throw new Error('Invalid search result');
   return {
-    path: url, title: meta.guide && meta.title !== meta.guide ? `${meta.title} · ${meta.guide}` : meta.title,
+    path: url === '/' ? '/#get-started' : url, title: meta.guide && meta.title !== meta.guide ? `${meta.title} · ${meta.guide}` : meta.title,
     snippet: plain_excerpt.replaceAll('&gt;', '>').replaceAll('&lt;', '<'),
   };
 }

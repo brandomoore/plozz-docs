@@ -16,6 +16,9 @@ const cssVersion = sha256(readFileSync(resolve(ROOT, 'public/docs.css')));
 const scriptVersion = sha256(readFileSync(resolve(ROOT, 'public/docs.js')));
 // Match plozz.app's content-versioned image URL, not the cached legacy URL.
 const socialImage = 'https://plozz.app/og-image.png?v=783203ae33600ae4';
+const formatsUrl = 'https://plozz.app/formats';
+const homeTitle = 'Explore Plozz';
+const homeDescription = 'Browse Plozz guides for Apple TV, iPhone, and iPad. Check format compatibility, explore your library and playback options, or troubleshoot a problem.';
 const json = value => JSON.stringify(value).replaceAll('<', '\\u003c').replaceAll('>', '\\u003e');
 const sectionInfo = {
   Connect: { icon: 'connect', description: 'Bring your servers and network storage into Plozz.' },
@@ -39,28 +42,31 @@ const installLink = data.find(page => page.slug === 'getting-started').tokens
   .flatMap(token => token.children ?? [])
   .find(token => token.type === 'link_open' && /^https:\/\/(?:testflight\.apple\.com\/join\/|apps\.apple\.com\/)/.test(token.attrGet('href')))
   ?.attrGet('href');
+function guideLink(slug) {
+  return slug === 'getting-started' ? '/#get-started' : pagePath(slug);
+}
 function navigation(current) {
   const activeSection = pages.find(page => page.slug === current)?.section;
   return policy.sections.map(section => {
     const members = pages.filter(page => page.section === section);
     if (!members.length) return '';
     return `<details class="nav-group"${section === activeSection ? ' open' : ''}><summary>${e(section)}<span class="chevron" aria-hidden="true"></span></summary><div class="nav-items">${members.map(page =>
-      `<a href="${pagePath(page.slug)}" data-slug="${page.slug}" data-title="${e(page.title.toLowerCase())}"${page.slug === current ? ' aria-current="page"' : ''}>${e(page.title)}</a>`).join('')}</div></details>`;
+      `<a href="${guideLink(page.slug)}" data-slug="${page.slug}" data-title="${e(page.title.toLowerCase())}"${page.slug === current && current !== 'getting-started' ? ' aria-current="page"' : ''}>${e(page.title)}</a>`).join('')}</div></details>`;
   }).join('');
 }
 function directory() {
-  return `<section class="guide-directory" aria-labelledby="all-guides"><div class="section-heading"><h2 id="all-guides">Explore the guides</h2><p>Choose what you want to do.</p></div><div class="topic-grid">${policy.sections.map(section => {
-    const members = pages.filter(page => page.section === section && page.slug !== 'getting-started');
+  return `<section class="guide-directory" aria-labelledby="all-guides"><h2 id="all-guides">Browse by topic</h2><div class="topic-grid">${policy.sections.map(section => {
+    const members = pages.filter(page => page.section === section);
     const info = sectionInfo[section];
     const ordered = info.featured
       ? [...info.featured.map(slug => members.find(page => page.slug === slug)).filter(Boolean), ...members.filter(page => !info.featured.includes(page.slug))]
       : members;
-    const list = items => items.map(page => `<li><a href="${pagePath(page.slug)}"><span>${e(page.title)}</span>${icon('arrow')}</a></li>`).join('');
-    return members.length ? `<section class="topic-card"><div class="topic-card-top"><span class="topic-icon">${icon(info.icon)}</span><span class="topic-count">${members.length} ${members.length === 1 ? 'guide' : 'guides'}</span></div><h3 id="guides-${headingSlug(section)}">${e(section)}</h3><p>${e(info.description)}</p><ul class="topic-links">${list(ordered.slice(0, 3))}</ul>${members.length > 3 ? `<details class="topic-more"><summary>${members.length - 3} more ${members.length === 4 ? 'guide' : 'guides'}<span class="chevron" aria-hidden="true"></span></summary><ul class="topic-links">${list(ordered.slice(3))}</ul></details>` : ''}</section>` : '';
+    const list = items => items.map(page => `<li><a href="${guideLink(page.slug)}">${e(page.title)}</a></li>`).join('');
+    return members.length ? `<section class="topic-card"><h3 id="guides-${headingSlug(section)}">${icon(info.icon)}${e(section)}</h3><p>${e(info.description)}</p><ul class="topic-links">${list(ordered.slice(0, 3))}</ul>${members.length > 3 ? `<details class="topic-more"><summary>${members.length - 3} more ${members.length === 4 ? 'guide' : 'guides'}<span class="chevron" aria-hidden="true"></span></summary><ul class="topic-links">${list(ordered.slice(3))}</ul></details>` : ''}</section>` : '';
   }).join('')}</div></section>`;
 }
 function resources() {
-  return `<div class="sidebar-resources"><p>Resources</p><a href="https://plozz.app/formats"><span>${icon('library')}Formats & compatibility</span>${icon('external')}</a><a href="https://plozz.app/discord"><span>${brandIcon('discord')}Discord community</span>${icon('external')}</a><a href="https://github.com/brandomoore/Plozz"><span>${brandIcon('github')}GitHub project</span>${icon('external')}</a></div>`;
+  return `<div class="sidebar-resources"><p>Resources</p><a href="${formatsUrl}"><span>${icon('library')}Formats & compatibility</span>${icon('external')}</a><a href="https://plozz.app/discord"><span>${brandIcon('discord')}Discord community</span>${icon('external')}</a><a href="https://github.com/brandomoore/Plozz"><span>${brandIcon('github')}GitHub project</span>${icon('external')}</a></div>`;
 }
 function contents(page, rail = false) {
   const links = page.sections.map(section => `<li><a href="#${section.id}" data-toc-link>${e(section.title)}</a></li>`).join('');
@@ -78,8 +84,14 @@ function article(page) {
   const home = page.slug === 'getting-started';
   const platforms = page.platforms ? `<ul class="platform-labels" role="list" aria-label="Applies to">${page.platforms.map(platform =>
     `<li>${icon(platformIcons[platform])}${e(platform)}</li>`).join('')}</ul>` : '';
-  const title = `<header class="article-header"><div class="article-context"><p class="eyebrow">${home ? 'Plozz documentation' : e(page.section)}</p>${platforms}</div>${headingHtml}</header>`;
-  if (home) return `<article class="home-article"><section class="home-intro">${title}<div class="article-lead">${intro}</div><div class="home-actions">${page.sections.length ? `<a class="button primary" href="#${page.sections[0].id}">Start setup${icon('arrow')}</a>` : ''}<a class="button secondary" href="#all-guides" data-open-search>Find an answer${icon('search')}</a></div></section>${directory()}<div class="article-prose quick-start">${rest}</div></article>`;
+  if (home) {
+    const help = pages.find(candidate => candidate.slug === 'troubleshooting');
+    return `<article class="home-article"><header class="home-intro">
+      <div class="home-cover"><div><h1>${homeTitle}</h1><div class="article-lead">${intro}</div></div><div class="home-mark" aria-hidden="true"><img src="/logo.svg" alt="" width="96" height="96"></div></div>
+      <nav class="home-routes" aria-label="Compatibility and help"><a href="${formatsUrl}">${icon('playback')}Formats &amp; compatibility${icon('external')}</a>${help ? `<a href="${pagePath(help.slug)}">${icon('help')}${e(help.title)}${icon('arrow')}</a>` : ''}</nav>
+    </header>${directory()}<section class="article-prose quick-start" id="get-started" aria-label="${e(page.title)}">${platforms}${rest}</section></article>`;
+  }
+  const title = `<header class="article-header"><div class="article-context"><p class="eyebrow">${e(page.section)}</p>${platforms}</div>${headingHtml}</header>`;
   return `<article class="article-body">${title}<div class="article-lead">${intro}</div>${page.sections.length > 1 ? contents(page) : ''}<div class="article-prose">${rest}</div></article>`;
 }
 function related(page) {
@@ -87,16 +99,17 @@ function related(page) {
   const members = pages.filter(candidate => candidate.section === page.section);
   const index = members.findIndex(candidate => candidate.slug === page.slug);
   const neighbors = [members[index + 1], members[index - 1]].filter(Boolean);
-  return neighbors.length ? `<section class="related-guides" aria-label="Related guides"><p class="related-label">Keep exploring</p><div>${neighbors.map(candidate => `<a href="${pagePath(candidate.slug)}"><span>${e(candidate.title)}</span>${icon('arrow')}<p>${e(candidate.description)}</p></a>`).join('')}</div></section>` : '';
+  return neighbors.length ? `<section class="related-guides" aria-label="Related guides"><p class="related-label">Keep exploring</p><div>${neighbors.map(candidate => `<a href="${guideLink(candidate.slug)}"><span>${e(candidate.title)}</span>${icon('arrow')}<p>${e(candidate.description)}</p></a>`).join('')}</div></section>` : '';
 }
 function shell(page, content) {
   const path = page ? pagePath(page.slug) : '/404';
-  const title = page?.seoTitle ?? 'Page not found — Plozz docs';
-  const description = page?.description ?? 'Find Plozz setup, playback, settings and troubleshooting guides.';
+  const home = page?.slug === 'getting-started';
+  const title = home ? 'Plozz Docs | Compatibility, playback and troubleshooting' : page?.seoTitle ?? 'Page not found — Plozz docs';
+  const description = home ? homeDescription : page?.description ?? 'Find Plozz setup, playback, settings and troubleshooting guides.';
   const updatedAt = page ? state.pages[page.slug].updatedAt : null;
   const canonical = SITE + path;
   const structured = page ? [
-    { '@context': 'https://schema.org', '@type': 'TechArticle', headline: page.title, description, url: canonical, mainEntityOfPage: canonical,
+    { '@context': 'https://schema.org', '@type': home ? 'CollectionPage' : 'TechArticle', headline: home ? homeTitle : page.title, description, url: canonical, mainEntityOfPage: canonical,
       dateModified: state.pages[page.slug].updatedAt, about: { '@type': 'SoftwareApplication', name: 'Plozz', url: 'https://plozz.app' } },
     ...(page.slug === 'getting-started' ? [] : [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Plozz docs', item: SITE + '/' },
@@ -108,7 +121,7 @@ function shell(page, content) {
 <title>${e(title)}</title><meta name="description" content="${e(description)}">
 ${page ? '' : '<meta name="robots" content="noindex,follow">'}
 <link rel="canonical" href="${canonical}"><link rel="icon" href="/logo.svg" type="image/svg+xml">
-<meta property="og:type" content="${page ? 'article' : 'website'}"><meta property="og:site_name" content="Plozz docs">
+<meta property="og:type" content="${page && !home ? 'article' : 'website'}"><meta property="og:site_name" content="Plozz docs">
 <meta property="og:title" content="${e(title)}"><meta property="og:description" content="${e(description)}"><meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${socialImage}"><meta property="og:image:alt" content="Plozz media and IPTV player for Apple TV, iPhone and iPad">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${e(title)}"><meta name="twitter:description" content="${e(description)}"><meta name="twitter:image" content="${socialImage}">

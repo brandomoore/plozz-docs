@@ -29,6 +29,7 @@ test('the shared design preserves every guide, anchor, article date and searchab
   t.after(() => engine.destroy());
   const entries = await Promise.all((await engine.search(null)).results.map(hit => hit.data()));
   const indexedUrls = new Set(entries.map(entry => entry.url));
+  assert.equal(context.sectionMatch(entries.find(entry => entry.url === '/')).path, '/#get-started');
   validateEditorialScope(JSON.stringify(entries), 'search index');
   for (const [query, expected, excerpt] of [
     ...['version', 'versions'].map(query => [query, '/playback/#choose-audio-or-a-version', /Settings > Playback > Version selection/i]),
@@ -76,7 +77,7 @@ test('the shared design preserves every guide, anchor, article date and searchab
         assert(html.includes(paragraph), `Lost paragraph in ${page.slug}`);
       }
     }
-    assert(html.includes(`<title>${escapeHtml(page.seoTitle)}</title>`));
+    if (page.slug !== 'getting-started') assert(html.includes(`<title>${escapeHtml(page.seoTitle)}</title>`));
     assert(html.includes(`<link rel="canonical" href="https://docs.plozz.app${pagePath(page.slug)}">`));
     assert(html.includes(`datetime="${state.pages[page.slug].updatedAt}"`));
     assert(html.indexOf('Last updated') > html.indexOf('<footer>'));
@@ -108,6 +109,10 @@ test('the shared design preserves every guide, anchor, article date and searchab
   assert.match(profiles, /class="settings-path">Settings &gt; Profiles/);
   const home = readFileSync(resolve(ROOT, 'dist/index.html'), 'utf8');
   assert.equal([...home.matchAll(/class="topic-card"/g)].length, 6);
-  for (const page of pages.slice(1)) assert(home.includes(`href="${pagePath(page.slug)}"`));
+  const intro = home.match(/<header class="home-intro">([\s\S]*?)<\/header>/)[1];
+  assert.match(intro, /href="https:\/\/plozz\.app\/formats"/);
+  assert.match(intro, /href="\/troubleshooting\/"/);
+  const directory = home.slice(home.indexOf('<section class="guide-directory"'), home.indexOf('<section class="article-prose quick-start"'));
+  for (const page of pages) assert(directory.includes(`href="${page.slug === 'getting-started' ? '/#get-started' : pagePath(page.slug)}"`));
   assert.equal(readFileSync(resolve(ROOT, 'source-state.json'), 'utf8'), before);
 });
