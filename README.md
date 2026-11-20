@@ -168,8 +168,9 @@ outer radius so the two curves have the same center.
 ### Navigation and search
 
 The homepage links directly to the formats reference and troubleshooting guide.
-Its topic directory comes from the guide manifest; setup remains under Connect
-and its existing section URLs still work. Keep compatibility details in their
+Its topic directory comes from the guide manifest. **Get started** is a guide
+under Connect at `/getting-started/`. Old homepage setup bookmarks forward to
+the corresponding guide section (or offer a link without JavaScript). Keep compatibility details in their
 authoritative guides, not in a second homepage matrix.
 
 Header search opens with `/` or Command/Ctrl+K. The build uses Pagefind to
@@ -181,7 +182,7 @@ uses a softly tinted field with a rounded border; clicks and taps show the
 caret without the border. Search expands from the navigation field into a
 horizontally centered panel at header height. Closing returns it to its
 original size. Reduced-motion mode skips the animations. Search loads
-on demand from a same-origin bundle scoped to the page's content revision.
+on demand from a same-origin bundle versioned by guide content and paths.
 If the index is unavailable or updating, the dialog explains the problem and
 shows title-only matches. Navigation and the guide directory work without
 JavaScript. Stable heading anchors make reference material useful without

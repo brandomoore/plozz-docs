@@ -360,10 +360,11 @@ test('built search metadata and sitemap dates describe article changes, not sour
   assert(html.includes('data-slug="getting-started"'));
   assert(html.includes(`/docs.css?v=${sha256(readFileSync(resolve(f.root, 'public/docs.css')))}`));
   assert(html.includes(`/docs.js?v=${sha256(readFileSync(resolve(f.root, 'public/docs.js')))}`));
-  assert(html.includes(`<body data-content-hash="${state.contentHash}">`));
-  const footer = html.slice(html.indexOf('<footer>'));
+  const searchHash = html.match(/data-search-hash="([a-f0-9]{64})"/)[1];
+  const guide = readFileSync(resolve(f.root, 'dist/getting-started/index.html'), 'utf8');
+  const footer = guide.slice(guide.indexOf('<footer>'));
   assert(footer.includes('Last updated <time datetime="2026-10-01T00:00:00Z">October 1, 2026</time>.'));
-  assert(!html.slice(0, html.indexOf('<footer>')).includes('Last updated'));
+  assert(!html.includes('Last updated') && !guide.slice(0, guide.indexOf('<footer>')).includes('Last updated'));
   assert(!html.includes('source-status') && !html.includes('id="freshness"'));
   assert(!html.includes('app source') && !html.includes('installed beta'));
   assert(!readFileSync(resolve(f.root, 'dist/404.html'), 'utf8').includes('Last updated'));
@@ -372,7 +373,8 @@ test('built search metadata and sitemap dates describe article changes, not sour
   const sitemap = readFileSync(resolve(f.root, 'dist/sitemap.xml'), 'utf8');
   assert(sitemap.includes('<lastmod>2026-10-01</lastmod>'));
   assert(!sitemap.includes('2026-11-20'));
-  const search = f.read(`dist/pagefind/${state.contentHash}/pagefind-entry.json`);
+  assert(sitemap.includes('<loc>https://docs.plozz.app/</loc>') && sitemap.includes('<loc>https://docs.plozz.app/getting-started/</loc>'));
+  const search = f.read(`dist/pagefind/${searchHash}/pagefind-entry.json`);
   assert.equal(search.languages.en.page_count, 1);
 });
 

@@ -6,7 +6,7 @@ import { createContext, runInContext } from 'node:vm';
 const script = readFileSync(new URL('../public/docs.js', import.meta.url), 'utf8');
 
 function reader(loadIndex) {
-  const document = { activeElement: null, body: { dataset: { contentHash: 'hash' } } };
+  const document = { activeElement: null, body: { dataset: { searchHash: 'hash' } } };
   function element(tagName = 'DIV') {
     const listeners = new Map();
     return {

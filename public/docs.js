@@ -2,10 +2,20 @@ const search = document.querySelector('#guide-search');
 const links = [...document.querySelectorAll('#docs-sidebar a[data-slug]')];
 const results = document.querySelector('#search-results');
 const searchStatus = document.querySelector('#search-status');
-const contentHash = document.body.dataset.contentHash;
+const searchHash = document.body.dataset.searchHash;
 const normalize = value => value.toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '');
 let indexRequest;
 let searchGeneration = 0;
+
+// URL fragments never reach the server. Forward only former setup headings.
+if (document.querySelector('.home-article')) {
+  const followSetupBookmark = () => {
+    const bookmark = document.getElementById(location.hash.slice(1));
+    if (bookmark?.matches('.setup-bookmark')) location.replace(bookmark.href);
+  };
+  window.addEventListener('hashchange', followSetupBookmark);
+  followSetupBookmark();
+}
 
 function searchTerms(query) {
   // The guide calls this "server's version order"; library sorting is a different task.
@@ -17,7 +27,7 @@ function searchTerms(query) {
 }
 
 async function loadIndex(importModule = path => import(path)) {
-  const basePath = `/pagefind/${contentHash}/`;
+  const basePath = `/pagefind/${searchHash}/`;
   const { createInstance } = await importModule(`${basePath}pagefind.js`);
   const engine = createInstance({ basePath, baseUrl: '/', excerptLength: 48, excerptEllipsis: '…' });
   await engine.init();
@@ -27,7 +37,7 @@ async function loadIndex(importModule = path => import(path)) {
 function sectionMatch({ url, meta, plain_excerpt }) {
   if (!/^\/(?:[a-z][a-z0-9-]{1,60}\/)?(?:#[a-z0-9-]+)?$/.test(url) || !meta.title) throw new Error('Invalid search result');
   return {
-    path: url === '/' ? '/#get-started' : url, title: meta.guide && meta.title !== meta.guide ? `${meta.title} · ${meta.guide}` : meta.title,
+    path: url, title: meta.guide && meta.title !== meta.guide ? `${meta.title} · ${meta.guide}` : meta.title,
     snippet: plain_excerpt.replaceAll('&gt;', '>').replaceAll('&lt;', '<'),
   };
 }

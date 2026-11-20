@@ -15,21 +15,23 @@ test('the shared design preserves every guide, anchor, article date and searchab
   assert.equal(result.status, 0, result.stderr);
   const pages = readJson('content/pages.json');
   const state = JSON.parse(before);
-  const context = { document: { body: { dataset: { contentHash: state.contentHash } },
+  const home = readFileSync(resolve(ROOT, 'dist/index.html'), 'utf8');
+  const searchHash = home.match(/data-search-hash="([a-f0-9]{64})"/)[1];
+  const context = { document: { body: { dataset: { searchHash } },
     querySelector: () => null, querySelectorAll: () => [], addEventListener() {} } };
   runInNewContext(readFileSync(resolve(ROOT, 'dist/docs.js'), 'utf8'), context);
   const asset = path => handleRequest(new Request(new URL(path, 'https://docs.plozz.app')),
     async pathname => new Response(readFileSync(resolve(ROOT, `dist${pathname}`))));
   t.mock.method(globalThis, 'fetch', asset);
   const engine = await context.loadIndex(async path => {
-    assert.equal(path, `/pagefind/${state.contentHash}/pagefind.js`);
+    assert.equal(path, `/pagefind/${searchHash}/pagefind.js`);
     assert.equal((await asset(path)).status, 200);
     return import(pathToFileURL(resolve(ROOT, `dist${path}`)));
   });
   t.after(() => engine.destroy());
   const entries = await Promise.all((await engine.search(null)).results.map(hit => hit.data()));
   const indexedUrls = new Set(entries.map(entry => entry.url));
-  assert.equal(context.sectionMatch(entries.find(entry => entry.url === '/')).path, '/#get-started');
+  assert(!indexedUrls.has('/'), 'Setup search results must not point to the homepage');
   validateEditorialScope(JSON.stringify(entries), 'search index');
   for (const [query, expected, excerpt] of [
     ...['version', 'versions'].map(query => [query, '/playback/#choose-audio-or-a-version', /Settings > Playback > Version selection/i]),
@@ -45,7 +47,7 @@ test('the shared design preserves every guide, anchor, article date and searchab
     assert.match(match.snippet, excerpt, query);
   }
   let sharedSocialImage;
-  for (const path of ['404.html', ...pages.map(page => page.slug === 'getting-started' ? 'index.html' : `${page.slug}/index.html`)]) {
+  for (const path of ['404.html', 'index.html', ...pages.map(page => `${page.slug}/index.html`)]) {
     const html = readFileSync(resolve(ROOT, 'dist', path), 'utf8');
     validateEditorialScope(html, path);
     assert.doesNotMatch(html, /\bredact(?:ed|ion)\b|patent|removed for legal reasons/i, path);
@@ -56,7 +58,7 @@ test('the shared design preserves every guide, anchor, article date and searchab
     assert.equal(html.match(/<meta name="twitter:image" content="([^"]+)">/)?.[1], socialImage, `Twitter image mismatch in ${path}`);
   }
   for (const page of pages) {
-    const html = readFileSync(resolve(ROOT, 'dist', page.slug === 'getting-started' ? '' : page.slug, 'index.html'), 'utf8');
+    const html = readFileSync(resolve(ROOT, 'dist', page.slug, 'index.html'), 'utf8');
     const tokens = markdown.parse(readFileSync(resolve(ROOT, 'content', page.file), 'utf8'), {});
     const sectionCount = tokens.filter(token => token.type === 'heading_open' && token.tag === 'h2').length;
     const guidePath = pagePath(page.slug);
@@ -69,7 +71,7 @@ test('the shared design preserves every guide, anchor, article date and searchab
       if (token.type === 'heading_open') {
         assert(ids.includes(token.attrGet('id')), `Lost heading in ${page.slug}`);
         if (token.tag === 'h2') assert(indexedUrls.has(`${guidePath}#${token.attrGet('id')}`), `Unsearchable section in ${page.slug}`);
-        if (token.tag === 'h2' && sectionCount > 1 && page.slug !== 'getting-started') assert(html.includes(`href="#${token.attrGet('id')}" data-toc-link`), `Missing TOC link in ${page.slug}`);
+        if (token.tag === 'h2' && sectionCount > 1) assert(html.includes(`href="#${token.attrGet('id')}" data-toc-link`), `Missing TOC link in ${page.slug}`);
       }
       if (token.type === 'paragraph_open') {
         const end = tokens.findIndex((candidate, position) => position > index && candidate.type === 'paragraph_close' && candidate.level === token.level);
@@ -77,7 +79,11 @@ test('the shared design preserves every guide, anchor, article date and searchab
         assert(html.includes(paragraph), `Lost paragraph in ${page.slug}`);
       }
     }
-    if (page.slug !== 'getting-started') assert(html.includes(`<title>${escapeHtml(page.seoTitle)}</title>`));
+    assert(html.includes(`<title>${escapeHtml(page.seoTitle)}</title>`));
+    for (const [, nav] of html.matchAll(/<nav class="sidebar-nav"[^>]*>([\s\S]*?)<\/nav>/g)) {
+      const current = [...nav.matchAll(/<a href="([^"]+)"[^>]* aria-current="page"/g)];
+      assert.deepEqual(current.map(match => match[1]), [guidePath]);
+    }
     assert(html.includes(`<link rel="canonical" href="https://docs.plozz.app${pagePath(page.slug)}">`));
     assert(html.includes(`datetime="${state.pages[page.slug].updatedAt}"`));
     assert(html.indexOf('Last updated') > html.indexOf('<footer>'));
@@ -107,12 +113,15 @@ test('the shared design preserves every guide, anchor, article date and searchab
   assert.match(profiles, /class="doc-callout callout-important" role="note"/);
   assert.match(profiles, /class="procedure" role="list"/);
   assert.match(profiles, /class="settings-path">Settings &gt; Profiles/);
-  const home = readFileSync(resolve(ROOT, 'dist/index.html'), 'utf8');
+  assert(!home.includes('aria-current="page"'));
+  assert(!home.includes('Install Plozz.'));
+  assert.match(home, /id="get-started" href="\/getting-started\/"/);
+  assert.match(home, /id="find-a-setting" href="\/getting-started\/#find-a-setting"/);
   assert.equal([...home.matchAll(/class="topic-card"/g)].length, 6);
   const intro = home.match(/<header class="home-intro">([\s\S]*?)<\/header>/)[1];
   assert.match(intro, /href="https:\/\/plozz\.app\/formats"/);
   assert.match(intro, /href="\/troubleshooting\/"/);
-  const directory = home.slice(home.indexOf('<section class="guide-directory"'), home.indexOf('<section class="article-prose quick-start"'));
-  for (const page of pages) assert(directory.includes(`href="${page.slug === 'getting-started' ? '/#get-started' : pagePath(page.slug)}"`));
+  const directory = home.slice(home.indexOf('<section class="guide-directory"'), home.indexOf('</article>'));
+  for (const page of pages) assert(directory.includes(`href="${pagePath(page.slug)}"`));
   assert.equal(readFileSync(resolve(ROOT, 'source-state.json'), 'utf8'), before);
 });

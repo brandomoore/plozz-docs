@@ -191,8 +191,7 @@ article [id] { scroll-margin-top: calc(var(--header-height) + 28px); }
 .topic-links a { display: flex; align-items: center; min-height: 44px; padding-block: 6px; font-size: 14px; text-decoration-color: var(--line); }
 .topic-links a:hover { text-decoration-color: currentColor; }
 .topic-more summary { display: flex; align-items: center; gap: 8px; min-height: 44px; color: var(--muted); font-size: 13px; list-style: none; }
-.quick-start .platform-labels { padding: 0; }
-.quick-start { max-width: 760px; margin-top: 64px; border-top: 1px solid var(--line); padding-top: 10px; }
+.setup-bookmark:not(:target) { display: none; }
 .related-guides { margin-top: 52px; }
 .related-label { color: var(--muted); font-size: 12px; margin: 0 0 16px; }
 .related-guides > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -331,7 +330,6 @@ body:has(.search-dialog[open]) .search-trigger { opacity: 0; }
   .article-header h1 { font-size: 34px; }
   .article-lead { font-size: 16px; }
   .article-prose h2 { font-size: 21px; }
-  .quick-start { margin-top: 44px; }
   .search-input-row { gap: 8px; padding-inline-start: 11px; }
   .search-input-row > button > kbd { display: none; }
   .search-field { font-size: 16px; }

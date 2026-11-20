@@ -19,6 +19,9 @@ const socialImage = 'https://plozz.app/og-image.png?v=783203ae33600ae4';
 const formatsUrl = 'https://plozz.app/formats';
 const homeTitle = 'Explore Plozz';
 const homeDescription = 'Browse Plozz guides for Apple TV, iPhone, and iPad. Check format compatibility, explore your library and playback options, or troubleshoot a problem.';
+const homePage = { title: homeTitle, seoTitle: 'Plozz Docs | Compatibility, playback and troubleshooting', description: homeDescription, sections: [] };
+// A route migration changes the search index even if no guide text changed.
+const searchHash = sha256(JSON.stringify([state.contentHash, pages.map(page => pagePath(page.slug))]));
 const json = value => JSON.stringify(value).replaceAll('<', '\\u003c').replaceAll('>', '\\u003e');
 const sectionInfo = {
   Connect: { icon: 'connect', description: 'Bring your servers and network storage into Plozz.' },
@@ -38,20 +41,18 @@ const data = pages.map(page => {
   }));
   return { ...page, tokens, sections, introText: plain(tokens.slice(3, headings[0]?.index ?? tokens.length)) };
 });
-const installLink = data.find(page => page.slug === 'getting-started').tokens
+const setup = data.find(page => page.slug === 'getting-started');
+const installLink = setup.tokens
   .flatMap(token => token.children ?? [])
   .find(token => token.type === 'link_open' && /^https:\/\/(?:testflight\.apple\.com\/join\/|apps\.apple\.com\/)/.test(token.attrGet('href')))
   ?.attrGet('href');
-function guideLink(slug) {
-  return slug === 'getting-started' ? '/#get-started' : pagePath(slug);
-}
 function navigation(current) {
   const activeSection = pages.find(page => page.slug === current)?.section;
   return policy.sections.map(section => {
     const members = pages.filter(page => page.section === section);
     if (!members.length) return '';
     return `<details class="nav-group"${section === activeSection ? ' open' : ''}><summary>${e(section)}<span class="chevron" aria-hidden="true"></span></summary><div class="nav-items">${members.map(page =>
-      `<a href="${guideLink(page.slug)}" data-slug="${page.slug}" data-title="${e(page.title.toLowerCase())}"${page.slug === current && current !== 'getting-started' ? ' aria-current="page"' : ''}>${e(page.title)}</a>`).join('')}</div></details>`;
+      `<a href="${pagePath(page.slug)}" data-slug="${page.slug}" data-title="${e(page.title.toLowerCase())}"${page.slug === current ? ' aria-current="page"' : ''}>${e(page.title)}</a>`).join('')}</div></details>`;
   }).join('');
 }
 function directory() {
@@ -61,7 +62,7 @@ function directory() {
     const ordered = info.featured
       ? [...info.featured.map(slug => members.find(page => page.slug === slug)).filter(Boolean), ...members.filter(page => !info.featured.includes(page.slug))]
       : members;
-    const list = items => items.map(page => `<li><a href="${guideLink(page.slug)}">${e(page.title)}</a></li>`).join('');
+    const list = items => items.map(page => `<li><a href="${pagePath(page.slug)}">${e(page.title)}</a></li>`).join('');
     return members.length ? `<section class="topic-card"><h3 id="guides-${headingSlug(section)}">${icon(info.icon)}${e(section)}</h3><p>${e(info.description)}</p><ul class="topic-links">${list(ordered.slice(0, 3))}</ul>${members.length > 3 ? `<details class="topic-more"><summary>${members.length - 3} more ${members.length === 4 ? 'guide' : 'guides'}<span class="chevron" aria-hidden="true"></span></summary><ul class="topic-links">${list(ordered.slice(3))}</ul></details>` : ''}</section>` : '';
   }).join('')}</div></section>`;
 }
@@ -74,6 +75,16 @@ function contents(page, rail = false) {
     ? `<aside class="toc-rail"><nav aria-label="On this page"><p>On this page</p><ul>${links}</ul></nav></aside>`
     : `<details class="mobile-toc"><summary>On this page<span class="chevron" aria-hidden="true"></span></summary><ul>${links}</ul></details>`;
 }
+function homepage() {
+  const help = pages.find(page => page.slug === 'troubleshooting');
+  const setupPath = pagePath(setup.slug);
+  const bookmarks = [{ id: 'get-started', title: setup.title, href: setupPath },
+    ...setup.sections.map(({ id, title }) => ({ id, title, href: `${setupPath}#${id}` }))];
+  return `<article class="home-article"><header class="home-intro">
+    <div class="home-cover"><div><h1>${homeTitle}</h1><div class="article-lead"><p>${e(setup.introText)}</p></div></div><div class="home-mark" aria-hidden="true"><img src="/logo.svg" alt="" width="96" height="96"></div></div>
+    <nav class="home-routes" aria-label="Compatibility and help"><a href="${formatsUrl}">${icon('playback')}Formats &amp; compatibility${icon('external')}</a>${help ? `<a href="${pagePath(help.slug)}">${icon('help')}${e(help.title)}${icon('arrow')}</a>` : ''}</nav>
+  </header>${bookmarks.map(({ id, title, href }) => `<a class="setup-bookmark" id="${id}" href="${href}">Open guide: ${e(title)}</a>`).join('')}${directory()}</article>`;
+}
 function article(page) {
   const heading = page.tokens.findIndex(token => token.type === 'heading_open' && token.tag === 'h1');
   const headingHtml = markdown.renderer.render(page.tokens.slice(heading, heading + 3), markdown.options, {});
@@ -81,37 +92,29 @@ function article(page) {
   const introEnd = tokens[0]?.type === 'paragraph_open' ? tokens.findIndex(token => token.type === 'paragraph_close' && token.level === 0) : -1;
   const intro = introEnd >= 0 ? markdown.renderer.render(tokens.slice(0, introEnd + 1), markdown.options, {}) : '';
   const rest = markdown.renderer.render(tokens.slice(introEnd + 1), markdown.options, {});
-  const home = page.slug === 'getting-started';
   const platforms = page.platforms ? `<ul class="platform-labels" role="list" aria-label="Applies to">${page.platforms.map(platform =>
     `<li>${icon(platformIcons[platform])}${e(platform)}</li>`).join('')}</ul>` : '';
-  if (home) {
-    const help = pages.find(candidate => candidate.slug === 'troubleshooting');
-    return `<article class="home-article"><header class="home-intro">
-      <div class="home-cover"><div><h1>${homeTitle}</h1><div class="article-lead">${intro}</div></div><div class="home-mark" aria-hidden="true"><img src="/logo.svg" alt="" width="96" height="96"></div></div>
-      <nav class="home-routes" aria-label="Compatibility and help"><a href="${formatsUrl}">${icon('playback')}Formats &amp; compatibility${icon('external')}</a>${help ? `<a href="${pagePath(help.slug)}">${icon('help')}${e(help.title)}${icon('arrow')}</a>` : ''}</nav>
-    </header>${directory()}<section class="article-prose quick-start" id="get-started" aria-label="${e(page.title)}">${platforms}${rest}</section></article>`;
-  }
   const title = `<header class="article-header"><div class="article-context"><p class="eyebrow">${e(page.section)}</p>${platforms}</div>${headingHtml}</header>`;
   return `<article class="article-body">${title}<div class="article-lead">${intro}</div>${page.sections.length > 1 ? contents(page) : ''}<div class="article-prose">${rest}</div></article>`;
 }
 function related(page) {
-  if (!page || page.slug === 'getting-started') return '';
+  if (!page?.slug) return '';
   const members = pages.filter(candidate => candidate.section === page.section);
   const index = members.findIndex(candidate => candidate.slug === page.slug);
   const neighbors = [members[index + 1], members[index - 1]].filter(Boolean);
-  return neighbors.length ? `<section class="related-guides" aria-label="Related guides"><p class="related-label">Keep exploring</p><div>${neighbors.map(candidate => `<a href="${guideLink(candidate.slug)}"><span>${e(candidate.title)}</span>${icon('arrow')}<p>${e(candidate.description)}</p></a>`).join('')}</div></section>` : '';
+  return neighbors.length ? `<section class="related-guides" aria-label="Related guides"><p class="related-label">Keep exploring</p><div>${neighbors.map(candidate => `<a href="${pagePath(candidate.slug)}"><span>${e(candidate.title)}</span>${icon('arrow')}<p>${e(candidate.description)}</p></a>`).join('')}</div></section>` : '';
 }
 function shell(page, content) {
-  const path = page ? pagePath(page.slug) : '/404';
-  const home = page?.slug === 'getting-started';
-  const title = home ? 'Plozz Docs | Compatibility, playback and troubleshooting' : page?.seoTitle ?? 'Page not found — Plozz docs';
-  const description = home ? homeDescription : page?.description ?? 'Find Plozz setup, playback, settings and troubleshooting guides.';
-  const updatedAt = page ? state.pages[page.slug].updatedAt : null;
+  const home = page === homePage;
+  const path = home ? '/' : page ? pagePath(page.slug) : '/404';
+  const title = page?.seoTitle ?? 'Page not found — Plozz docs';
+  const description = page?.description ?? 'Find Plozz setup, playback, settings and troubleshooting guides.';
+  const updatedAt = page?.slug ? state.pages[page.slug].updatedAt : null;
   const canonical = SITE + path;
   const structured = page ? [
-    { '@context': 'https://schema.org', '@type': home ? 'CollectionPage' : 'TechArticle', headline: home ? homeTitle : page.title, description, url: canonical, mainEntityOfPage: canonical,
-      dateModified: state.pages[page.slug].updatedAt, about: { '@type': 'SoftwareApplication', name: 'Plozz', url: 'https://plozz.app' } },
-    ...(page.slug === 'getting-started' ? [] : [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@context': 'https://schema.org', '@type': home ? 'CollectionPage' : 'TechArticle', headline: page.title, description, url: canonical, mainEntityOfPage: canonical,
+      dateModified: updatedAt ?? undefined, about: { '@type': 'SoftwareApplication', name: 'Plozz', url: 'https://plozz.app' } },
+    ...(home ? [] : [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Plozz docs', item: SITE + '/' },
       { '@type': 'ListItem', position: 2, name: page.title, item: canonical },
     ] }]),
@@ -126,17 +129,18 @@ ${page ? '' : '<meta name="robots" content="noindex,follow">'}
 <meta property="og:image" content="${socialImage}"><meta property="og:image:alt" content="Plozz media and IPTV player for Apple TV, iPhone and iPad">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${e(title)}"><meta name="twitter:description" content="${e(description)}"><meta name="twitter:image" content="${socialImage}">
 <link rel="stylesheet" href="/docs.css?v=${cssVersion}"><link rel="preload" as="font" type="font/woff2" href="/manrope.woff2" crossorigin>
-<meta name="theme-color" content="#09090b">${structured.length ? `<script type="application/ld+json">${json(structured)}</script>` : ''}</head><body data-content-hash="${state.contentHash}">
+<meta name="theme-color" content="#09090b">${structured.length ? `<script type="application/ld+json">${json(structured)}</script>` : ''}</head><body data-search-hash="${searchHash}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="header-inner"><a class="menu-trigger icon-button" href="/#all-guides" data-open-navigation aria-label="Open guides" aria-haspopup="dialog" aria-controls="docs-navigation-dialog">${icon('menu')}</a><a class="brand" href="/" aria-label="Plozz documentation home"><img src="/logo.svg" alt="" width="30" height="30"><span>Plozz</span><span class="brand-divider" aria-hidden="true">/</span><small>Docs</small></a><a class="search-trigger" href="/#all-guides" data-open-search aria-label="Search documentation" aria-haspopup="dialog" aria-controls="docs-search-dialog">${icon('search')}<span>Search documentation</span><kbd>/</kbd></a><div class="header-links"><a href="https://plozz.app" class="website-link">Website${icon('external')}</a>${installLink ? `<a href="${e(installLink)}" class="button primary get-app">Get Plozz${icon('arrow')}</a>` : ''}</div></div></header>
 <div class="docs-shell"><aside class="sidebar" id="docs-sidebar"><p class="sidebar-heading">Guides</p><nav class="sidebar-nav" aria-label="Documentation">${navigation(page?.slug)}</nav>${resources()}</aside>
-<main id="main" class="docs-main${page?.slug === 'getting-started' ? ' home-main' : ''}"><div class="article-grid${page?.slug === 'getting-started' || (page?.sections.length ?? 0) < 2 ? ' no-rail' : ''}"><div class="article-content">${page ? content : `<article class="article-body"><header class="article-header"><p class="eyebrow">Plozz documentation</p><h1>Page not found</h1></header><p><a href="/">Open the guides.</a></p></article>`}${related(page)}<footer>${updatedAt ? `<p class="updated">Last updated <time datetime="${e(updatedAt)}">${displayDate.format(new Date(updatedAt))}</time>.</p>` : ''}<div class="footer-links"><a href="https://github.com/brandomoore/plozz-docs${page ? `/blob/main/content/${page.file}` : ''}">Documentation source</a><a href="https://github.com/brandomoore/plozz-docs/issues">Report a docs problem</a></div></footer></div>${page && page.slug !== 'getting-started' && page.sections.length > 1 ? contents(page, true) : ''}</div></main></div>
+<main id="main" class="docs-main${home ? ' home-main' : ''}"><div class="article-grid${(page?.sections.length ?? 0) < 2 ? ' no-rail' : ''}"><div class="article-content">${page ? content : `<article class="article-body"><header class="article-header"><p class="eyebrow">Plozz documentation</p><h1>Page not found</h1></header><p><a href="/">Open the guides.</a></p></article>`}${related(page)}<footer>${updatedAt ? `<p class="updated">Last updated <time datetime="${e(updatedAt)}">${displayDate.format(new Date(updatedAt))}</time>.</p>` : ''}<div class="footer-links"><a href="https://github.com/brandomoore/plozz-docs${page?.file ? `/blob/main/content/${page.file}` : ''}">Documentation source</a><a href="https://github.com/brandomoore/plozz-docs/issues">Report a docs problem</a></div></footer></div>${page && page.sections.length > 1 ? contents(page, true) : ''}</div></main></div>
 <dialog id="docs-search-dialog" class="search-dialog" aria-label="Search documentation"><div class="search-input-row">${icon('search')}<div class="search-field"><input id="guide-search" type="search" placeholder=" " autocomplete="off"><label for="guide-search">Search documentation</label></div><button class="icon-button" type="button" data-close-search aria-label="Close search"><kbd aria-hidden="true">/</kbd>${icon('close')}</button></div><div class="search-reveal"><div class="search-details"><div class="search-content"><p id="search-status" role="status" hidden></p><ul id="search-results" aria-label="Search results" hidden></ul></div><div class="search-hints"><span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span><span><kbd>Enter</kbd> Open</span><span><kbd>Esc</kbd> Close</span></div></div></div></dialog>
 <dialog id="docs-navigation-dialog" class="navigation-dialog" aria-label="Browse guides"><div class="navigation-panel"><div class="navigation-heading"><a class="brand" href="/"><img src="/logo.svg" alt="" width="26" height="26"><span>Plozz <small>Docs</small></span></a><button class="icon-button" type="button" data-close-navigation aria-label="Close guides">${icon('close')}</button></div><nav class="sidebar-nav" aria-label="Mobile documentation">${navigation(page?.slug)}</nav>${resources()}</div></dialog>
 <script src="/docs.js?v=${scriptVersion}" defer></script></body></html>`;
 }
+writeFileSync(resolve(output, 'index.html'), shell(homePage, homepage()));
 for (const page of data) {
-  const destination = page.slug === 'getting-started' ? output : resolve(output, page.slug);
+  const destination = resolve(output, page.slug);
   mkdirSync(destination, { recursive: true });
   writeFileSync(resolve(destination, 'index.html'), shell(page, article(page)));
 }
@@ -163,12 +167,12 @@ try {
       }));
     }
   }
-  const bundle = resolve(output, 'pagefind', state.contentHash);
+  const bundle = resolve(output, 'pagefind', searchHash);
   checked(await index.writeFiles({ outputPath: bundle }));
   copyFileSync(new URL('../LICENSE/LICENSE', import.meta.resolve('pagefind')), resolve(bundle, 'license.txt'));
 } finally {
   await pagefind.close();
 }
-writeFileSync(resolve(output, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map(page => `<url><loc>${SITE}${pagePath(page.slug)}</loc><lastmod>${state.pages[page.slug].updatedAt.slice(0, 10)}</lastmod></url>`).join('')}</urlset>`);
+writeFileSync(resolve(output, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${SITE}/</loc></url>${pages.map(page => `<url><loc>${SITE}${pagePath(page.slug)}</loc><lastmod>${state.pages[page.slug].updatedAt.slice(0, 10)}</lastmod></url>`).join('')}</urlset>`);
 writeFileSync(resolve(output, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /freshness.json\nDisallow: /_source.json\nDisallow: /pagefind/\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(`Built ${pages.length} source-checked pages covering ${policy.areas.length} reader-task areas.`);

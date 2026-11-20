@@ -50,7 +50,7 @@ test('guide limits reject oversized, unreferenced and malformed content', () => 
     writeFileSync(resolve(root, 'content/getting-started.md'), '# Get started\n\nHeight-channel rendering.\n');
     assert.throws(() => validatePages([page], root), /outside editorial scope/);
     writeFileSync(resolve(root, 'content/getting-started.md'), '# Get started\n\nInstall Plozz.\n');
-    assert.equal(pagePath(page.slug), '/');
+    assert.equal(pagePath(page.slug), '/getting-started/');
     assert.throws(() => validatePages([{ ...page, sources: [] }], root));
     assert.throws(() => validatePages([{ ...page, file: '../escape.md' }], root));
     writeFileSync(resolve(root, 'content/getting-started.md'), '# Get started\n\n' + 'word '.repeat(451));

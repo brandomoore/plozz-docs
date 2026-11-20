@@ -13,7 +13,7 @@ export const SITE = 'https://docs.plozz.app';
 export const sha256 = value => createHash('sha256').update(value).digest('hex');
 export const readJson = path => JSON.parse(readFileSync(resolve(ROOT, path), 'utf8'));
 export const escapeHtml = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
-export const pagePath = slug => slug === 'getting-started' ? '/' : `/${slug}/`;
+export const pagePath = slug => `/${slug}/`;
 export const markdown = new MarkdownIt({ html: false, linkify: false, typographer: false });
 installVisuals(markdown);
 export const headingSlug = text => text.toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section';
@@ -144,6 +144,7 @@ export function validatePages(pages, root = ROOT) {
       const href = token.attrGet('href');
       if (/^https:\/\//.test(href) || /^mailto:/.test(href)) continue;
       const target = new URL(href, `${SITE}${pagePath(page.slug)}`);
+      if (target.origin === SITE && target.pathname === '/' && !target.search && (!target.hash || target.hash === '#all-guides')) continue;
       const destination = pages.find(other => target.origin === SITE && target.pathname === pagePath(other.slug));
       if (destination && !target.search && (!target.hash || pageAnchors(destination, root).includes(decodeURIComponent(target.hash.slice(1))))) continue;
       throw new Error(`Unsupported or broken link in ${page.slug}: ${href}`);
