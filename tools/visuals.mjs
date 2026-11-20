@@ -55,6 +55,49 @@ function namedLinkBrand(tokens, index) {
 }
 
 export function installVisuals(markdown) {
+  markdown.core.ruler.after('inline', 'reference-layouts', state => {
+    if (state.env.article !== 'platform-controls') return;
+    let section, start;
+    const wrap = (tag, nesting) => new state.Token(`reference_${tag}`, tag, nesting);
+    for (let i = 0; i < state.tokens.length; i++) {
+      const block = state.tokens[i], inline = state.tokens[i + 1];
+      if (block.type === 'heading_open' && block.level === 0 && block.tag === 'h2') {
+        section = inline.content;
+        start = i + 3;
+      }
+      if (block.type !== 'paragraph_open' || block.level !== 0 || inline?.type !== 'inline') continue;
+      if (section === 'Read playback information') {
+        // Only a whole paragraph of independently defined, bold labels is a glossary.
+        const parts = inline.children.filter(t => t.type !== 'text' || t.content);
+        const pattern = ['strong_open', 'text', 'strong_close', 'text'];
+        if (parts.length < 8 || parts.length % 4 || !parts.every((t, n) =>
+          t.type === pattern[n % 4] && (n % 4 !== 3 || /[.!?]\s*$/.test(t.content)))) continue;
+        block.tag = state.tokens[i + 2].tag = 'dl';
+        block.attrSet('class', 'field-reference');
+        inline.children = [];
+        for (let n = 0; n < parts.length; n += 4) {
+          const meaning = parts[n + 3];
+          meaning.content = meaning.content.replace(/^,\s*|^\s+/, '').trimEnd();
+          inline.children.push(wrap('div', 1), wrap('dt', 1), ...parts.slice(n, n + 3), wrap('dt', -1),
+            wrap('dd', 1), meaning, wrap('dd', -1), wrap('div', -1));
+        }
+      } else if (section === 'AirPlay and Picture in Picture' && inline.children.length === 1
+        && inline.children[0].type === 'text' && inline.content.startsWith('Live TV needs ')) {
+        block.tag = state.tokens[i + 2].tag = 'aside';
+        block.attrSet('class', 'support-limit');
+        block.attrSet('role', 'note');
+        const label = new state.Token('text', '', 0);
+        label.content = 'Live TV limit';
+        const labelOpen = wrap('span', 1);
+        labelOpen.attrSet('class', 'callout-label');
+        inline.children.unshift(labelOpen, label, wrap('span', -1));
+        // Keep the limitation beside the first instruction, not after secondary details.
+        if (state.tokens[start]?.type === 'paragraph_open' && i > start + 3) {
+          state.tokens.splice(start + 3, 0, ...state.tokens.splice(i, 3));
+        }
+      }
+    }
+  });
   const renderToken = (tokens, index, options, _env, renderer) => renderer.renderToken(tokens, index, options);
   const renderItem = markdown.renderer.rules.list_item_open ?? renderToken;
   const renderQuote = markdown.renderer.rules.blockquote_open ?? renderToken;

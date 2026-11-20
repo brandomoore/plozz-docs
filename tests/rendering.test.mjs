@@ -59,7 +59,7 @@ test('the shared design preserves every guide, anchor, article date and searchab
   }
   for (const page of pages) {
     const html = readFileSync(resolve(ROOT, 'dist', page.slug, 'index.html'), 'utf8');
-    const tokens = markdown.parse(readFileSync(resolve(ROOT, 'content', page.file), 'utf8'), {});
+    const tokens = markdown.parse(readFileSync(resolve(ROOT, 'content', page.file), 'utf8'), { article: page.slug });
     const sectionCount = tokens.filter(token => token.type === 'heading_open' && token.tag === 'h2').length;
     const guidePath = pagePath(page.slug);
     assert(indexedUrls.has(guidePath), `Unsearchable guide: ${page.slug}`);
@@ -108,6 +108,14 @@ test('the shared design preserves every guide, anchor, article date and searchab
     }
   }
   const feedback = readFileSync(resolve(ROOT, 'dist/feedback-and-bugs/index.html'), 'utf8');
+  const controls = readFileSync(resolve(ROOT, 'dist/platform-controls/index.html'), 'utf8');
+  const fields = controls.match(/<dl class="field-reference">([\s\S]*?)<\/dl>/)[1];
+  assert.deepEqual([...fields.matchAll(/<dt><strong>([^<]+)<\/strong><\/dt><dd>[^<]+<\/dd>/g)].map(m => m[1]),
+    ['Network throughput', 'Buffer', 'Seekable', 'Playback cache']);
+  assert.match(controls, /some software-decoded videos cannot use it\.<\/p>\s*<aside class="support-limit" role="note"><span class="callout-label">Live TV limit<\/span>Live TV needs an authorized, single-channel session; Multiview disables AirPlay and Picture in Picture\.<\/aside>/);
+  assert.match(fields, /when shown, reports temporary use\/budget, not saved videos\./);
+  assert.match(entries.find(entry => entry.url === '/platform-controls/#read-playback-information').content,
+    /Network throughput measures transfer speed, not encoded bitrate\./);
   assert.match(feedback, /<ul class="service-options" role="list">/);
   const profiles = readFileSync(resolve(ROOT, 'dist/apple-tv-profiles/index.html'), 'utf8');
   assert.match(profiles, /class="doc-callout callout-important" role="note"/);

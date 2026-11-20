@@ -32,14 +32,17 @@ const sectionInfo = {
   Help: { icon: 'help', description: 'Find the cause of a problem and what to try next.' },
 };
 const data = pages.map(page => {
-  const tokens = markdown.parse(readFileSync(resolve(ROOT, 'content', page.file), 'utf8'), {});
+  const source = readFileSync(resolve(ROOT, 'content', page.file), 'utf8');
+  const tokens = markdown.parse(source, {});
   const headings = tokens.flatMap((token, index) => token.type === 'heading_open' && token.tag === 'h2'
     ? [{ id: token.attrGet('id'), title: plain(tokens.slice(index, index + 3)), index }] : []);
   const sections = headings.map((heading, index) => ({
     id: heading.id, title: heading.title,
     html: markdown.renderer.render(tokens.slice(heading.index + 3, headings[index + 1]?.index ?? tokens.length), markdown.options, {}),
   }));
-  return { ...page, tokens, sections, introText: plain(tokens.slice(3, headings[0]?.index ?? tokens.length)) };
+  // The field list and relocated note are reader layouts, not changes to indexed or audited prose.
+  const articleTokens = page.slug === 'platform-controls' ? markdown.parse(source, { article: page.slug }) : tokens;
+  return { ...page, tokens: articleTokens, sections, introText: plain(tokens.slice(3, headings[0]?.index ?? tokens.length)) };
 });
 const setup = data.find(page => page.slug === 'getting-started');
 const installLink = setup.tokens
@@ -131,7 +134,7 @@ ${page ? '' : '<meta name="robots" content="noindex,follow">'}
 <link rel="stylesheet" href="/docs.css?v=${cssVersion}"><link rel="preload" as="font" type="font/woff2" href="/manrope.woff2" crossorigin>
 <meta name="theme-color" content="#09090b">${structured.length ? `<script type="application/ld+json">${json(structured)}</script>` : ''}</head><body data-search-hash="${searchHash}">
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header"><div class="header-inner"><a class="menu-trigger icon-button" href="/#all-guides" data-open-navigation aria-label="Open guides" aria-haspopup="dialog" aria-controls="docs-navigation-dialog">${icon('menu')}</a><a class="brand" href="/" aria-label="Plozz documentation home"><img src="/logo.svg" alt="" width="30" height="30"><span>Plozz</span><span class="brand-divider" aria-hidden="true">/</span><small>Docs</small></a><a class="search-trigger" href="/#all-guides" data-open-search aria-label="Search documentation" aria-haspopup="dialog" aria-controls="docs-search-dialog">${icon('search')}<span>Search documentation</span><kbd>/</kbd></a><div class="header-links"><a href="https://plozz.app" class="website-link">Website${icon('external')}</a>${installLink ? `<a href="${e(installLink)}" class="button primary get-app">Get Plozz${icon('arrow')}</a>` : ''}</div></div></header>
+<header class="site-header"><div class="header-inner"><a class="menu-trigger icon-button" href="/#all-guides" data-open-navigation aria-label="Open guides" aria-haspopup="dialog" aria-controls="docs-navigation-dialog">${icon('menu')}</a><div class="header-identity"><a class="brand" href="/" aria-label="Plozz documentation home"><img src="/logo.svg" alt="" width="30" height="30"><span>Plozz</span><span class="brand-divider" aria-hidden="true">/</span><small>Docs</small></a>${page?.sections.length > 1 ? '<span class="header-section" hidden></span>' : ''}</div><a class="search-trigger" href="/#all-guides" data-open-search aria-label="Search documentation" aria-haspopup="dialog" aria-controls="docs-search-dialog">${icon('search')}<span>Search documentation</span><kbd>/</kbd></a><div class="header-links"><a href="https://plozz.app" class="website-link">Website${icon('external')}</a>${installLink ? `<a href="${e(installLink)}" class="button primary get-app">Get Plozz${icon('arrow')}</a>` : ''}</div></div></header>
 <div class="docs-shell"><aside class="sidebar" id="docs-sidebar"><p class="sidebar-heading">Guides</p><nav class="sidebar-nav" aria-label="Documentation">${navigation(page?.slug)}</nav>${resources()}</aside>
 <main id="main" class="docs-main${home ? ' home-main' : ''}"><div class="article-grid${(page?.sections.length ?? 0) < 2 ? ' no-rail' : ''}"><div class="article-content">${page ? content : `<article class="article-body"><header class="article-header"><p class="eyebrow">Plozz documentation</p><h1>Page not found</h1></header><p><a href="/">Open the guides.</a></p></article>`}${related(page)}<footer>${updatedAt ? `<p class="updated">Last updated <time datetime="${e(updatedAt)}">${displayDate.format(new Date(updatedAt))}</time>.</p>` : ''}<div class="footer-links"><a href="https://github.com/brandomoore/plozz-docs${page?.file ? `/blob/main/content/${page.file}` : ''}">Documentation source</a><a href="https://github.com/brandomoore/plozz-docs/issues">Report a docs problem</a></div></footer></div>${page && page.sections.length > 1 ? contents(page, true) : ''}</div></main></div>
 <dialog id="docs-search-dialog" class="search-dialog" aria-label="Search documentation"><div class="search-input-row">${icon('search')}<div class="search-field"><input id="guide-search" type="search" placeholder=" " autocomplete="off"><label for="guide-search">Search documentation</label></div><button class="icon-button" type="button" data-close-search aria-label="Close search"><kbd aria-hidden="true">/</kbd>${icon('close')}</button></div><div class="search-reveal"><div class="search-details"><div class="search-content"><p id="search-status" role="status" hidden></p><ul id="search-results" aria-label="Search results" hidden></ul></div><div class="search-hints"><span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span><span><kbd>Enter</kbd> Open</span><span><kbd>Esc</kbd> Close</span></div></div></div></dialog>

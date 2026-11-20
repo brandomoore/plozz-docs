@@ -165,6 +165,11 @@ and `--radius-surface` for panels and cards. Where rounded edges run alongside
 one another, subtract the full edge inset (including the border) from the
 outer radius so the two curves have the same center.
 
+Article prose uses the reader's system font; headings and navigation use
+Manrope. In the device controls guide, the renderer lays out the diagnostic
+labels and their definitions as rows (stacked on phones) and keeps the Live TV
+limit beside the AirPlay instructions. The Markdown remains the source for both.
+
 ### Navigation and search
 
 The homepage links directly to the formats reference and troubleshooting guide.
