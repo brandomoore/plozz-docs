@@ -65,8 +65,8 @@ function reader(loadIndex) {
   return { input, results, status, trigger, close, dialog, titleLink, document, events, key };
 }
 
-test('compact header and table of contents track the same section without labeling the intro', () => {
-  const label = {}, window = { scrollY: 0, innerHeight: 600, addEventListener(event, fn) { this[event] = fn; } };
+test('the table of contents tracks the active section as the reader scrolls', () => {
+  const window = { scrollY: 0, innerHeight: 600, addEventListener(event, fn) { this[event] = fn; } };
   const headings = ['Remote controls', 'AirPlay'].map((textContent, i) => ({
     id: `s${i}`, textContent, getBoundingClientRect: () => ({ top: 300 + 1100 * i - window.scrollY }),
   }));
@@ -74,21 +74,15 @@ test('compact header and table of contents track the same section without labeli
     hash: `#${id}`, setAttribute(k, v) { this[k] = v; }, removeAttribute(k) { delete this[k]; },
   }));
   const document = { body: { dataset: {} }, documentElement: { scrollHeight: 1800 }, addEventListener() {},
-    querySelector: s => ({ '.header-section': label, '.site-header': { getBoundingClientRect: () => ({ bottom: 64 }) } })[s],
+    querySelector: s => s === '.site-header' ? { getBoundingClientRect: () => ({ bottom: 64 }) } : null,
     querySelectorAll: s => ({ '[data-toc-link]': links, '.article-prose h2[id]': headings })[s] ?? [],
   };
   runInContext(script, createContext({ document, window, requestAnimationFrame: fn => fn() }));
-  assert.equal(label.hidden, true);
-  for (const [y, index] of [[250, 0], [1200, 1], [800, 0]]) {
+  for (const [y, index] of [[0, 0], [250, 0], [1200, 1], [800, 0]]) {
     window.scrollY = y;
     window.scroll();
-    assert.equal(label.hidden, false);
-    assert.equal(label.textContent, headings[index].textContent);
     assert.deepEqual(links.filter(link => link['aria-current'] === 'location'), [links[index]]);
   }
-  window.scrollY = 0;
-  window.scroll();
-  assert.equal(label.hidden, true);
 });
 
 test('search shortcuts respect text input, composition and modified slash keys', async () => {

@@ -237,22 +237,16 @@ searchModal?.dialog.addEventListener('keydown', event => {
 const tocLinks = [...document.querySelectorAll('[data-toc-link]')];
 const headings = [...document.querySelectorAll('.article-prose h2[id]')];
 if (tocLinks.length && headings.length) {
-  const sectionLabel = document.querySelector('.header-section');
   let scheduled = false;
   const updateSection = () => {
     scheduled = false;
     const threshold = document.querySelector('.site-header').getBoundingClientRect().bottom + 36;
-    let active;
+    let current = headings[0].id;
     for (const heading of headings) {
-      if (heading.getBoundingClientRect().top <= threshold) active = heading;
+      if (heading.getBoundingClientRect().top <= threshold) current = heading.id;
       else break;
     }
-    if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) active = headings.at(-1);
-    if (sectionLabel) {
-      if (active && sectionLabel.textContent !== active.textContent) sectionLabel.textContent = active.textContent;
-      sectionLabel.hidden = !active;
-    }
-    const current = (active ?? headings[0]).id;
+    if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) current = headings.at(-1).id;
     for (const link of tocLinks) {
       if (link.hash === `#${current}`) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
