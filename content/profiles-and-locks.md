@@ -6,7 +6,7 @@ Your Plozz profile keeps preferences, libraries, Home layout, and trackers. A **
 
 Use the profile header in **Settings** to switch. To edit on iPhone/iPad, hold a profile and choose **Edit Profile**, or use **More > Edit Profiles** in the picker.
 
-On iPhone/iPad, choose a profile and complete any PIN prompts. **Cancel** returns to the picker.
+Complete any PIN prompts; **Cancel** returns to the picker on mobile.
 
 From a non-Kids profile, open **Settings > Profiles > Add Profile**. Name it and choose servers, users, and libraries. On iPhone/iPad, **Done** continues through Seerr, appearance, and optional lock setup. Interrupted setup resumes when that profile opens.
 
@@ -14,17 +14,19 @@ From a non-Kids profile, open **Settings > Profiles > Add Profile**. Name it and
 
 ## Add Plex Home profiles during setup
 
-When **Add your Plex Home profiles?** appears, **Add all profiles** creates or reuses linked profiles, then opens **Choose your profile**. **Just me** opens **Choose your Plex user** instead. New profiles finish setup when first opened; Plex PIN checks still apply.
+After Plex linking, choose the button showing the profile count—**Connect both profiles** for two—or **Choose one profile**.
+
+Connecting all creates or reuses profiles, then opens **Choose your profile**. Choosing one opens **Choose your Plex user**. Imported profiles finish setup when opened; other users' Plex PINs stay locked.
 
 ## Choose a server user
 
-1. Open **Settings > Libraries** for this Plozz profile and enable the server.
-2. Open **Watching as**. On iPhone/iPad, it appears with multiple sign-ins; for Plex, tap the current user's name and avatar instead. Choose the viewer and complete any Plex PIN check.
-3. For a missing sign-in, use **Add Another User** or **Add Another Plex Account** inside Watching as on Apple TV, or the mobile server controls. Confirm the identity and libraries.
+1. Open **Settings > Sources** for this Plozz profile and select its connection.
+2. For Plex, open **Watching as** and choose the Home user. Complete any PIN check. **Add Another Plex Account** connects a separate Plex login, not another Home user.
+3. For Jellyfin/Emby, **Watching as** identifies this connection's user. Choose **Sign in as another user** for a different account, then review its libraries.
 
-Sign-ins are shared across this device's profiles. Disabling libraries hides browsing, not account-wide Continue Watching/Next Up. Set restrictions on the server.
+During setup, **Watching as** can open sign-ins with **Add Another User**. Sign-ins can be shared on this device. Library checkmarks hide browsing, not account-wide Continue Watching/Next Up; set restrictions on the server.
 
-Plex user choice sets whose Watchlist you use. **Don't use this server's watchlist** excludes its list, not playback; disable/re-enable the server in Libraries to reconsider.
+Plex user choice sets whose Watchlist you use. During setup, **Don't use this server's watchlist** excludes its list, not playback.
 
 ## Lock a profile
 

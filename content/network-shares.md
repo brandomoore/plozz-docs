@@ -27,7 +27,7 @@ NFS requires **NFSv3** and uses the export's access rules rather than a Plozz us
 
 Recognized titles open their normal details. Use a title’s **Browse Files** action to inspect its original folders and files.
 
-Routine scans can skip unchanged folders. Open **Settings > Sources** and select the share. On Apple TV, choose **Scan now**. On iPhone/iPad, open the share's sign-in row, then choose **Scan Now**. Keep Plozz open while it scans.
+Routine scans can skip unchanged folders. Open **Settings > Sources**, select the share, and choose **Scan now** on either platform. Keep Plozz open while it scans.
 
 Shares do not offer server-based streaming-quality controls; [offline downloads](/downloads/) use Original quality only.
 

@@ -8,7 +8,7 @@ Play albums and playlists from Plex, Jellyfin, Emby, or a supported Navidrome/Su
 ## Find your library
 
 1. [Connect the server](/servers/) or [sign in to Navidrome/Subsonic](/servers/#connect-navidrome-or-subsonic).
-2. For Plex, Jellyfin, or Emby, select the correct server user and enable its music library under **Settings > Libraries**.
+2. For Plex, Jellyfin, or Emby, open **Settings > Sources**, select the connection, and check its music library. Confirm the server user before listening.
 3. Open **Music** from navigation. On mobile, check **More** in compact native navigation, or scroll the opaque bottom strip sideways. If hidden, open **Settings > Screens & Navigation > App navigation > Hide or Reorder Navigation**, hold **Music**, and choose **Show**.
 4. Choose **Playlists**, **Albums**, **Artists**, or **Genres**. Open an album or playlist, then choose **Play**, **Shuffle**, or a starting track.
 

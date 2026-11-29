@@ -65,7 +65,7 @@ Use **Add to Watchlist** on a movie/show. [Watchlist](/watchlist/) explains conn
 
 ## A title or library is missing
 
-Check the [profile and server user](/profiles-and-locks/), **Settings > Libraries**, and filters. Disabled libraries differ from hidden shortcuts or [Home rows](/home-and-navigation/). For shares, check [scanning and content type](/network-shares/); for wrong artwork or descriptions, see [Metadata and ratings](/metadata-and-ratings/).
+Check the [profile and server user](/profiles-and-locks/), library checkmarks inside **Settings > Sources**, and filters. Unchecked libraries differ from hidden shortcuts or [Home rows](/home-and-navigation/). For shares, check [scanning and content type](/network-shares/); for wrong artwork or descriptions, see [Metadata and ratings](/metadata-and-ratings/).
 
 ## Catch up after watching elsewhere
 

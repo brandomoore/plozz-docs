@@ -22,7 +22,7 @@ For **Live TV storage unavailable**, choose **Retry**. Saved channel/guide stora
 
 ## A library, title, or picture is wrong
 
-Check your profile, server user, enabled libraries, and filters. A hidden shortcut does not disable its library. For shares, check readability and [scanning](/network-shares/). Use **Details**/**Try Again** for incomplete [library results](/library/#browse-a-library), or **Details**/**Retry** for [Home rows](/home-and-navigation/#choose-home-rows).
+Check your profile, server user, library checkmarks in **Settings > Sources**, and filters. Hidden shortcuts do not disable libraries. For shares, check readability and [scanning](/network-shares/). Use **Details**/**Try Again** for incomplete [library results](/library/#browse-a-library), or **Details**/**Retry** for [Home rows](/home-and-navigation/#choose-home-rows).
 
 For wrong matches or scores, check [Metadata and ratings](/metadata-and-ratings/). Disable [Circadian Mode](/circadian-mode/) before changing HDR settings for a warm/dark picture.
 
@@ -50,4 +50,4 @@ Use [Playback Info](/platform-controls/#read-playback-information) for stream an
 
 In mobile **Recent Activity**, choose **Refresh**, then filter or search. **Copy** saves a summary without message text. Review messages or screenshots for private details before sharing.
 
-Local error details need no [sharing consent](/feedback-and-bugs/#choose-diagnostics-sharing); uploads do. Remove secrets and private playlist URLs before posting.
+Error details need no [sharing consent](/feedback-and-bugs/#choose-diagnostics-sharing); developer submissions do. Remove secrets and private playlist URLs before posting.

@@ -1,20 +1,21 @@
 # Home and navigation
 
-Keep favorite rows and shortcuts within reach.
+Choose featured titles, arrange Home rows, and organize shortcuts.
 
 ## Choose the hero
 
-Use **Settings > Screens & Navigation > Home > Hero** to change the featured carousel.
+Open **Settings > Screens & Navigation > Home > Hero** for the featured carousel.
 
-On Apple TV, choose **On** or **Off**; on mobile, use **Show hero**. Hiding it preserves rows and row style.
+1. On Apple TV, choose **On** or **Off**; on mobile, use **Show hero**. Hiding it keeps your rows.
+2. With it on, open **Content sources** on Apple TV or **Hero content sources** on mobile. Enable **Continue Watching**, **Recently Added**, **Watchlist**, **Random from Library**, **Collections**, or **Discovery**.
+3. For Random from Library, open **Choose libraries** to narrow the selection. For Collections, open **Choose collections** and select the collections you want. Discovery reveals **Discovery providers**; suggestions may be outside your library and requests need Seerr.
+4. Return to Hero to set **Items to show**, **Advance automatically**, and **Ratings**. **Trailers & music** opens [preview choices](/trailers-and-previews/#choose-trailers-and-previews).
 
-With the hero on, open **Content sources** on Apple TV or **Hero content sources** on mobile. Choose **Continue Watching**, **Recently Added**, **Watchlist**, **Random from Library**, **Collections**, or **Discovery**. Set **Items to show**, **Advance automatically**, and **Ratings**. **Trailers & music** opens [preview choices](/trailers-and-previews/#choose-trailers-and-previews).
-
-Enable Discovery to choose **Discovery providers**. Suggestions can be outside your library; requests need Seerr. Kids profiles exclude Discovery; [Discover filters](/discover/) are separate.
+Kids profiles exclude Discovery; [Discover filters](/discover/) are separate.
 
 ## Choose row style on Apple TV
 
-In **Home**, open **Row style**. **Showcase** fills the background with the focused title; **Classic** keeps separate rows. Either works without the hero.
+Under **Home > Row style**, **Showcase** fills the background with the focused title; **Classic** keeps separate rows. Both work without the hero.
 
 **Showcase** shares the hero's rating choices. With the hero off, its **Discovery row** switch reveals **Discovery providers**.
 
@@ -36,13 +37,13 @@ In **Classic** or mobile Home, **No titles to show** means nothing matched your 
 
 ## Add a collection section
 
-Choose **Add row > Custom row**, then [select collections and a layout](/custom-home-rows/).
+Use **Add row > Custom row** to [build a collection row](/custom-home-rows/).
 
 ## Rename rows and shortcuts
 
 Under **Home > Rows**, open a row and edit **Row name** (**Name** for custom rows). For shortcuts, open **App navigation > Hide or Reorder Navigation**, hold one, choose **Rename**, then edit Name.
 
-On Apple TV, closing the name keyboard saves, even with Back; for **Couldn't save**, choose **Retry**. On mobile, use the **Save changes** checkmark. Leave the name blank to restore its default.
+On Apple TV, closing the name keyboard saves, even with Back; choose **Retry** after **Couldn't save**. On mobile, use the **Save changes** checkmark. A blank name restores the default.
 
 Home-row names can [sync](/profiles-and-sync/). Shortcut names stay local, except Watchlist uses its Home-row name.
 
@@ -56,7 +57,7 @@ Brief plays can save progress without adding a card. Watch one minute, or 5% of 
 
 Under **Rows > Continue Watching**, turn off **Include Next Up** for separate rows; it defaults on. Removing Continue Watching also separates Next Up; **Continue Watching settings** remains available.
 
-If refreshing fails, older cards can remain. Select the exclamation-mark **Refresh details** button beside Continue Watching's heading, then **Try Again**. This reloads the row without resetting your history; see [when Home refreshes](/library/#catch-up-after-watching-elsewhere).
+After a failed refresh, select the exclamation-mark **Refresh details** beside Continue Watching's heading, then **Try Again**. This preserves your history; see [when Home refreshes](/library/#catch-up-after-watching-elsewhere).
 
 ## Hide watched Home suggestions
 
@@ -79,17 +80,15 @@ Open **Settings > Screens & Navigation > App navigation**. On Apple TV, choose a
 
 Leave Settings to apply. All support libraries and [All Libraries](/combined-libraries/).
 
-Use **Hide or Reorder Navigation** to arrange shortcuts; drag on mobile. **Reset Navigation** restores order/visibility, not names, library tabs, or access.
-
-Navigation stays local to this profile and device.
+Use **Hide or Reorder Navigation** to arrange shortcuts; drag on mobile. **Reset Navigation** restores order and visibility, not names, library tabs, or access. Navigation stays local to this profile and device.
 
 Apple TV sidebars always retain **Settings**; if hidden in Top Bar, use the profile picker.
 
-On mobile, Home, Upcoming, Downloads, and Search start shown when relevant content is available. Libraries and **All Libraries** start **Hidden**: hold one and choose **Show**. Seerr can reveal Discover.
+On mobile, Home, Upcoming, Downloads, and Search start shown when relevant. Libraries and **All Libraries** start **Hidden**: hold one and choose **Show**. Seerr can reveal Discover.
 
-If mobile **Settings** is missing, use your profile avatar on **Home** or a library.
+If mobile **Settings** is missing, use your profile avatar on **Home**, **Search**, **Downloads**, or a library.
 
-Compact native navigation puts extra visible shortcuts under **More**, not hidden ones. On iOS/iPadOS 26 or later, setting **Appearance > Liquid Glass** to **Off** can instead show an opaque bottom strip: scroll it sideways for extra shortcuts. The system's Reduce Transparency setting keeps native navigation.
+Compact native navigation puts extra shortcuts under **More**. On iOS/iPadOS 26 or later, **Appearance > Liquid Glass > Off** can instead show an opaque bottom strip: scroll sideways for more shortcuts. The system's Reduce Transparency setting keeps native navigation.
 
 Under **Screens & Navigation > Movie & show details**, choose [Trailers & music](/trailers-and-previews/#choose-trailers-and-previews), scores, and age recommendations.
 

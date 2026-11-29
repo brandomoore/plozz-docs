@@ -38,4 +38,4 @@ On the selected library's settings page, move Recommended rows into your preferr
 
 Below the row list, set **Covers** for each collection row. Home has independent **Covers** controls: under Screens & Navigation, open **Home > Rows** and select its collection-cover row.
 
-These preferences belong to the profile and can travel through [iCloud Sync](/profiles-and-sync/#sync-settings). To enable libraries for this profile, use **Settings > Libraries**. To arrange the app's main shortcuts instead, use [Navigation](/home-and-navigation/#arrange-shortcuts-and-details).
+These preferences belong to the profile and can travel through [iCloud Sync](/profiles-and-sync/#sync-settings). To choose libraries for this profile, open **Settings > Sources** and select a connection. To arrange the app's main shortcuts instead, use [Navigation](/home-and-navigation/#arrange-shortcuts-and-details).

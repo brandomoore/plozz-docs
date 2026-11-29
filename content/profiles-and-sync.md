@@ -4,7 +4,7 @@ Bring profiles, preferences, and supported sign-ins to another device.
 
 ## Use the right profile
 
-Switch profiles in **Settings**; manage [profiles and authorization](/profiles-and-locks/) under **Settings > Profiles**.
+Switch in **Settings**; manage [profiles and authorization](/profiles-and-locks/) under **Settings > Profiles**.
 
 ## Sync settings
 
@@ -17,7 +17,7 @@ Sign-ins use encrypted iCloud storage. You still need access to each server.
 
 Compatible Silo servers can automatically approve this device for a PIN-free profile. Otherwise, sign in and obtain approval; saved PIN authorization is not copied.
 
-[Library arrangements](/customize-libraries/) and [Watchlist browse choices](/watchlist/#filter-and-sort-the-page) follow your profile. Open Plozz on Apple TV to receive changes. Turning sync off keeps cloud data.
+[Source selections and names](/servers/#rename-or-remove-a-source), [library arrangements](/customize-libraries/), and [Watchlist browse choices](/watchlist/#filter-and-sort-the-page) sync. Open Plozz on Apple TV to receive changes. Turning sync off keeps cloud data.
 
 ## Decide which sign-ins to save
 
