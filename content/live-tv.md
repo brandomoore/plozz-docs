@@ -1,23 +1,35 @@
 # IPTV and Live TV
 
-Watch IPTV, server TV, or scheduled channels from your library.
+Watch IPTV, server TV, or scheduled channels from your library. Live TV is experimental.
 
 ## Add IPTV
 
-1. Choose **IPTV** during setup. Later, use **TV Sources > IPTV provider** in Live TV, or **Settings > Live TV > Add TV Source > IPTV provider**.
-2. Choose **Playlist URL** for an M3U address, or **Xtream account** for your server, username, and password.
+1. Choose **IPTV** during setup. Later, open Live TV's **TV Sources** on Apple TV or **More > TV Sources** on iPhone/iPad, then **IPTV provider**. **Settings > Live TV > Add TV Source > IPTV provider** also opens setup.
+2. Under **Connection type**, choose **Playlist** and enter **Playlist URL** for M3U, or **Xtream** for your server, username, and password.
 3. Enter your provider's XMLTV address in **EPG URL (optional)**. Playlist-declared guides or Xtream listings can load automatically. **Advanced options** adds guide URLs, playlist authentication, and separate playlist/stream and guide headers. Guide headers apply only to the first guide URL's server; leave them empty to use playlist credentials.
 4. Choose **Connect**, then **Live TV**. Channels may appear before listings; [check guide progress](/live-tv-channels/#wait-for-an-iptv-guide).
 
-On iPhone/iPad, **Playlist file** imports a local M3U catalogue from Files; reimport to update it. [Live TV source sync](/profiles-and-sync/#sync-live-tv-deliberately) differs.
+On iPhone/iPad, **Choose playlist file** imports M3U from Files; reimport to update it. **Use URL instead** returns to a web address. [Live TV source sync](/profiles-and-sync/#sync-live-tv-deliberately) differs.
 
 Plozz supplies no channels or subscriptions. If import fails, use a direct M3U link, not a web page. Prefer HTTPS.
 
-On iPhone/iPad, Live TV's toolbar uses **More > TV Sources**.
-
 ## Find on-demand titles
 
-Providers may supply **Movies** and **TV Shows** libraries. Enable them under **Settings > Libraries**, then [browse normally](/library/). Channel access does not guarantee an on-demand catalogue.
+Providers may supply **Movies** and **TV Shows** libraries. Open **Settings > Sources**, select the account, and check its libraries, then [browse normally](/library/). Channel access does not guarantee an on-demand catalogue.
+
+## Manage a connected account
+
+Open **Settings > Sources** and select the IPTV or media-server connection. In **Live TV**, **Show in guide** controls its channel lineup, independently of library browsing.
+
+With it on, **Manage channels** lets you search with **Find a channel** and check stations to show them. **Refresh channels** reloads the lineup; **Refresh guide**, when offered, reloads listings. **TV Sources** opens these same controls.
+
+For supported media servers, Plozz checks for TV service first. Enable Show in guide when offered; checking alone adds nothing.
+
+## Try another Xtream live format
+
+In the same source page, **Live stream format** offers **HLS** (the default) or **MPEG-TS**. Try the other format if channels fail to start. It applies the next time a channel opens, not to the current picture or on-demand videos.
+
+Provider-supported formats can override this choice; direct links keep their supplied format. The preference stays on this device for this profile's account.
 
 ## Use a connected server
 
@@ -67,18 +79,8 @@ On both platforms, **Preview after watching** keeps a channel behind the guide a
 
 ## Make channels from your libraries
 
-Open **TV Sources > Plozz channels**. Turn on **Auto-create channels from your libraries**, or choose **Create custom channel**. Both use accessible Plex, Jellyfin, Emby, or Silo libraries, not IPTV or network shares. Silo needs a compatible server offering original-file playback.
+Open **TV Sources > Plozz channels** to build a scheduled lineup from accessible Plex, Jellyfin, Emby, or Silo libraries. This does not use IPTV or network shares.
 
-Use **Retry Plozz channels** after an error, or **Refresh Plozz channels** to rebuild automatic channels. They are not editable.
+[Create channels from your library](/library-channels/) explains automatic lineups, custom ordering and rules, previewing schedules, and optional watch-history updates.
 
-1. Enter **Channel name** and set its **Order**. Enable **Movies**, **Episodes**, or both; movie-only ordering disables Episodes.
-2. Select **Source libraries**, then add title, genre, or rating rules, separating entries with semicolons. Empty fields allow all accessible matches. **Allowed ratings** matches exact server classifications, not an age ceiling. **Include unrated titles** starts on; turn it off to exclude titles without a rating.
-3. Choose **Preview schedule** and check the programs, then **Save channel**. Titles with missing or invalid durations are excluded.
-
-Changes wait until already-scheduled programs finish. Let the library catalogue [finish syncing](/profiles-and-sync/#sync-live-tv-deliberately) before expecting the same schedule on another device.
-
-Select a custom channel to edit, or hold for **Delete channel**; media files stay untouched.
-
-**Update watch history** defaults off for this profile on this device. Turn it on to mark programs watched after viewing 90%; it does not save resume positions. [Cross-server history](/profiles-and-sync/#keep-watch-history-separate) and eligible [connected trackers](/trackers/) can receive completions. Channels play original files.
-
-Live TV is experimental; see [controls and buffering](/platform-controls/#live-tv-remote-controls-and-rewind) or [Troubleshooting](/troubleshooting/).
+For channel controls, see [rewind and buffering](/platform-controls/#live-tv-remote-controls-and-rewind), [audio and **Volume Boost**](/audio/#make-a-quiet-video-louder), or [Troubleshooting](/troubleshooting/).

@@ -1,6 +1,6 @@
 # Player controls
 
-Resume titles, choose editions, and skip intros.
+Choose an edition, resume a video, or adjust playback.
 
 ## Reach the controls
 
@@ -8,7 +8,13 @@ On Apple TV, press up from the timeline for available **Audio**, **Subtitles**, 
 
 On iPhone/iPad, tap the video. Portrait uses the ellipsis **Playback options** menu. Landscape separates Audio, Subtitles, and speed, with other options in the ellipsis **Playback settings** menu.
 
-See [device controls](/platform-controls/) or [Blu-ray menus](/disc-playback/).
+See [device controls](/platform-controls/) or [disc menus](/disc-playback/).
+
+## Keep controls visible
+
+Open **Settings > Playback > Auto-hide controls**. **While playing**, the default, keeps controls visible when paused. Choose **While playing or paused** for an unobstructed paused picture, or **Never** to keep controls visible until you hide them yourself.
+
+VoiceOver and Switch Control prevent automatic hiding in the movie/episode player.
 
 ## Seek on Apple TV
 
@@ -20,20 +26,20 @@ Press the center button to seek, or play/pause to seek and resume. Back cancels.
 
 ## Check when a video will finish
 
-To see when a movie or episode will finish:
-
 - On Apple TV, close menus. With the timeline visible, lightly tap the remote without clicking for clock times. Another tap hides controls. If hidden, a light tap reveals them first.
 - On iPhone/iPad, tap either time beside the timeline. VoiceOver calls these **Elapsed time** and **Remaining time**. Tap again to switch back.
 
-The estimate uses the remaining video and playback speed; it needs a known duration. Revealing hidden controls returns to elapsed and remaining times.
+The estimate needs a known duration and accounts for playback speed. Revealing hidden controls returns to elapsed and remaining times.
 
 ## Choose audio or a version
 
-Open **Audio** for tracks. For files/editions, choose **More > Version** on Apple TV, or **Version** in **Playback options**/**Playback settings** on iPhone/iPad.
+Open **Audio** for tracks or supported [**Volume Boost**](/audio/#make-a-quiet-video-louder).
 
-Changing versions keeps your server account and position; different cuts may not line up.
+In **Choose a version**, compare files and select an edition to play. The first multi-version video asks how future choices should work.
 
-The first multi-version video asks your preference. Change **Settings > Playback > Version selection**:
+During playback, use **More > Version** on Apple TV, or **Version** in mobile **Playback options**/**Playback settings**. Your position is retained, but different cuts may not line up.
+
+Change **Settings > Playback > Version selection**:
 
 - **Ask every time**: choose before multi-version videos, including autoplay.
 - **Choose automatically**: use a remembered or device-recommended version without the picker.
@@ -41,13 +47,13 @@ The first multi-version video asks your preference. Change **Settings > Playback
 
 **How automatic selection works** explains how files suit your device, not current connection speed.
 
-**Remember series version choices** (Apple TV: **Remember per series**) reuses your version type for later episodes in automatic mode, or preselects it when asked. Turn it off to stop reusing it. Automatic mode chooses an alternative if that type is missing.
+**Remember series version choices** reuses your version type for later episodes in automatic mode, or preselects it when asked. Turn it off to stop reusing it. Automatic mode chooses an alternative if that type is missing.
 
 ## Resume or start over
 
 Enable **Settings > Playback > Ask to resume or start over** to choose before resuming. **Resume** shows time remaining; **Start Over** shows full runtime, when known.
 
-**Rewind on resume** (mobile: **Resume rewind**) defaults to five seconds, adjustable from zero to 60.
+**Rewind on resume** starts five seconds before your saved position by default. Choose zero to resume exactly, or up to 60 seconds for more context.
 
 ## Autoplay and skipping
 
@@ -61,34 +67,30 @@ With skipping enabled, **Use community markers** (default on) checks IntroDB/The
 
 ## Jump to a chapter
 
-Open **Chapters** below the timeline; mobile tabs scroll horizontally. Choose a chapter; paused playback stays paused.
-
-Chapters can come from Plex, Jellyfin, Emby, or supported files, including shares and downloads. Some videos lack chapters or images; intro and credits markers are separate.
+Open **Chapters** below the timeline and choose one; paused playback stays paused. Mobile tabs scroll horizontally. Chapters need source support; images are optional. Intro and credits markers are separate.
 
 ## Switch to another Continue Watching title
 
 Open **Continue Watching** below the timeline to resume another title. On Apple TV, press down; on iPhone/iPad, scroll the tabs if needed.
 
-Select a card to save your position and resume that title using its own source. Version choices and access checks still apply.
+Choose a card to save your place and resume that title after any prompts.
 
-It uses Home's loaded titles, excluding this video and other episodes of its show from that source. It hides when none remain.
+It uses Home's loaded titles, excluding this video and its show's episodes from that source, and hides when none remain.
 
-Use **Episodes** or **Playlist** for another entry.
-
-Under **Settings > Playback > Player tabs**, choose which of **Chapters**, **Cast**, **Episodes**, **Playlist**, and **Continue Watching** to show. A tab appears only when it has content; **Info** remains available.
+Under **Settings > Playback > Player tabs**, choose which of **Chapters**, **Cast**, **Episodes**, **Playlist**, and **Continue Watching** to show. Tabs also need content; **Info** remains available.
 
 ## Identify a song in a movie or show
 
-Open **Info** while a song plays, then select a recognized card for **Open song**. [Song identification](/identify-songs/) covers enabling **Settings > Playback > Audio > Identify songs**, choosing a service, and privacy.
+In **Info**, select a recognized song card for **Open song**. [Song identification](/identify-songs/) explains setup, services, and privacy.
 
 ## Speed, picture, and other navigation
 
-Select the current-rate **Playback Speed** button; mobile portrait places it under **Playback options**. On Apple TV, adjust **Speed**. Mobile offers presets and **Custom…** for finer control. Choose 1x for normal speed.
+Select the current-rate **Playback Speed** button, under **Playback options** in mobile portrait. Adjust **Speed** on Apple TV, or use mobile presets and **Custom…**. Choose 1x for normal speed.
 
-Open **More > Zoom Mode** on Apple TV, or **Zoom** in **Playback options**/**Playback settings** on mobile, to change framing. [Video framing and upscaling](/video-picture/) explains cropping, defaults, remembered choices, and enhancement without changing streaming quality.
+For framing, open **More > Zoom Mode** on Apple TV, or **Zoom** in mobile **Playback options**/**Playback settings**. See [Video framing and upscaling](/video-picture/) for cropping and enhancement.
 
 ## Explore the cast
 
 In **Cast**, select a person for their biography and credits without leaving the video. **See more** opens their full page; a credit opens that title's details. Either ends playback. Listed credits may be outside your library.
 
-See [Streaming quality](/streaming-quality/), [Audio](/audio/), [Subtitles](/subtitles/), [AirPlay/Picture in Picture](/platform-controls/#airplay-and-picture-in-picture), or [external players](/external-players/).
+See [Streaming quality](/streaming-quality/), [Subtitles](/subtitles/), [AirPlay/Picture in Picture](/platform-controls/#airplay-and-picture-in-picture), or [external players](/external-players/).

@@ -4,13 +4,15 @@ Control playback and watch on another screen.
 
 ## Apple TV
 
-Reveal controls with the remote. Change left/right jumps with **Backward** and **Forward** under **Settings > Playback > Seeking**.
+Change left/right jumps with **Skip backward** and **Skip forward** under **Settings > Playback > Seeking**.
 
-**Seek without pausing** determines whether a playing video responds to scrubbing. When off, pause first, scrub to the position, then press Play. **Prevent Accidental Exit**, under Screens & Navigation's navigation settings, changes app-exit behavior rather than playback quality.
+**Seek without pausing** determines whether a playing video responds to scrubbing. When off, pause first, scrub, then press Play.
 
-**Fade on display changes** covers dynamic-range and frame-rate transitions, not TV matching settings. If matching is off on Apple TV, disabling fades can avoid needless delays.
+In **Settings > Screens & Navigation > App navigation**, **Prevent Accidental Exit** stops a short Back press from leaving Plozz while a navigation shortcut is focused. Hold Back or use the remote's Home button to leave. Details, menus, and player controls keep their own Back actions.
 
-Apple TV users can [automatically open their remembered Plozz profile](/apple-tv-profiles/). With automatic sign-in off, [returning to browsing can require profile selection again](/apple-tv-profiles/#when-you-return-to-browsing).
+Under **Settings > Playback > Video**, **Fade when switching frame rates** briefly hides the picture during transitions. If frame-rate matching is off in Apple TV Settings, disabling this switch can avoid needless fades.
+
+Set up [automatic profile sign-in](/apple-tv-profiles/), or check [when returning to browsing asks you to choose again](/apple-tv-profiles/#when-you-return-to-browsing).
 
 ## Live TV remote controls and rewind
 
@@ -22,17 +24,17 @@ For a channel with a usable rewind window, reveal controls and use the timeline 
 
 ## Launch from Apple TV Top Shelf
 
-1. Put Plozz in the Apple TV Home Screen's top row.
+1. Put Plozz in the Apple TV Home Screen's top row. Under each Apple TV user, open Plozz, select their profile, and let **Home** load.
 2. From a non-Kids Plozz profile, open **Settings > Manage Plozz > Top Shelf**. **Show Top Shelf** is on by default.
-3. Choose **Posters** or **Full Screen**, then set separate **Continue Watching** and **Recently Added** counts: four each by default, adjustable from one to 20.
+3. Choose **Posters** (the default) or **Full Screen**, then set separate **Continue Watching** and **Recently Added** counts: four each by default, adjustable from one to 20.
 
-Posters is the default; select one to start watching. With Full Screen, swipe up to expand the shelf. Continue Watching appears before Recently Added, without repeated titles from the same source. Use the first button to start watching or the second to view details. Format badges describe the file, not your TV's output.
+Select a poster to start watching. With Full Screen, swipe up to expand. Continue Watching precedes Recently Added without same-source repeats. Use the first button to watch or the second for details. Format badges describe the file, not your TV's output.
 
-These preferences are shared on this Apple TV and do not sync. Turning Show Top Shelf off clears its media without forgetting your layout or counts.
+These settings are shared by this Apple TV user's Plozz profiles, without sync. Turning off Show Top Shelf clears the shelf but keeps your layout and counts.
 
-Top Shelf shows saved Home titles, sometimes fewer than you chose. Its counts do not limit Continue Watching in Plozz. Complete any profile/PIN prompt. If **Unable to Open Title** appears, check the original connection.
+The shelf needs that user's saved Home titles. Counts don't limit Continue Watching inside Plozz or guarantee enough titles. Complete any profile/PIN prompt. For **Unable to Open Title**, check the original connection.
 
-Artwork follows [Appearance > Artwork](/appearance/); full-screen episode text and ratings respect [spoiler settings](/spoiler-protection/).
+Artwork follows [Appearance > Artwork](/artwork/); full-screen episode text and ratings respect [spoiler settings](/spoiler-protection/).
 
 ## iPhone and iPad
 
@@ -44,7 +46,7 @@ Turn off **Settings > Playback > Volume and brightness gestures** to disable ver
 
 On iPhone, **Settings > Playback > Player orientation** controls full-screen video and Live TV. **Follow device orientation** respects the system rotation lock. **Portrait** stays upright. **Landscape auto** stays sideways, using device motion to choose the direction even with rotation lock on. **Landscape left**/**Landscape right** fixes the phone's top to that side. iPad follows system rotation. If rotation fails, use a full-screen window; if motion sensing is unavailable, choose a fixed landscape option.
 
-[Zoom modes](/playback/#speed-picture-and-other-navigation) change presentation, not quality. [Background Audio](/audio/#keep-audio-playing-on-iphone-or-ipad) controls listening while locked or outside Plozz.
+[Background Audio](/audio/#keep-audio-playing-on-iphone-or-ipad) controls listening while locked or outside Plozz.
 
 ## AirPlay and Picture in Picture
 
@@ -66,8 +68,8 @@ During conversion, video/audio facts describe the current stream; original-file 
 
 **Network throughput** measures transfer speed, not encoded bitrate. **Buffer** reports media ahead; player/engine buffers can differ. **Seekable** is the seeking range, not a completed download. **Playback cache**, when shown, reports temporary use/budget, not saved videos.
 
-With AetherEngine, **AVPlayer time** and **AVPlayer window** describe its internal system player; the window need not span the full source timeline. Missing values mean no measurement was supplied. Live sessions can also report **Behind live** and **Rewind window**; neither promises a recording.
+With AetherEngine, **AVPlayer time** and **AVPlayer window** describe the system player it uses; that window need not cover the whole video. Missing values mean no measurement. Live **Behind live** and **Rewind window** values do not promise a recording.
 
 ## Open another player app
 
-Follow [Use another video player](/external-players/) for defaults, one-time choices, and privacy/progress limits. This sends a video link, not AirPlay.
+Use [another video player](/external-players/) for defaults, one-time choices, and privacy/progress limits. This sends a link, not AirPlay.

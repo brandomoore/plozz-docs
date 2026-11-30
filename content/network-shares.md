@@ -27,7 +27,7 @@ NFS requires **NFSv3** and uses the export's access rules rather than a Plozz us
 
 Recognized titles open their normal details. Use a title’s **Browse Files** action to inspect its original folders and files.
 
-Routine scans can skip unchanged folders. Open **Settings > Sources** and select the share. On Apple TV, choose **Scan now**. On iPhone/iPad, open the share's sign-in row, then choose **Scan Now**. Keep Plozz open while it scans.
+Routine scans can skip unchanged folders. Open **Settings > Sources**, select the share, and choose **Scan now** on either platform. Keep Plozz open while it scans.
 
 Shares do not offer server-based streaming-quality controls; [offline downloads](/downloads/) use Original quality only.
 
@@ -37,7 +37,7 @@ For NFO sidecars and local artwork, see [Metadata and ratings](/metadata-and-rat
 
 ## Keep your place
 
-Plozz saves share progress and watched status for this profile on this device. They survive reopening the app, but iCloud Sync does not copy this history to another device.
+Plozz saves your progress and watched status for this profile on this device. They survive reopening, but iCloud Sync does not copy this history. You can separately [bring supported tracker history to shares](/trackers/#bring-tracker-history-to-network-shares) on each device.
 
 For each share, Plozz keeps at most 2,000 recent history entries per profile, sometimes fewer to fit its storage limit. As you watch more titles, older resume positions and watched marks can be removed.
 

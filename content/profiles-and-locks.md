@@ -1,46 +1,46 @@
 # Profiles, kids, and locks
 
-A Plozz profile keeps preferences, libraries, Home layout, and trackers. A **server user** determines server access and history. Creating a Plozz profile does not create server users.
+Your Plozz profile keeps preferences, libraries, Home layout, and trackers. A **server user** controls access and history; creating a Plozz profile does not add one.
 
 ## Choose who is watching
 
-Use the profile header in **Settings** to switch. **Settings > Profiles** manages names, avatars, and additions. On iPhone/iPad, choose **Edit Profiles** or touch and hold a profile, then **Edit Profile**.
+Use the profile header in **Settings** to switch. To edit on iPhone/iPad, hold a profile and choose **Edit Profile**, or use **More > Edit Profiles** in the picker.
 
-**Automatically Sign In** restores the last authorized session, including verified Profile Lock or Plex PIN access. Unlock first; turn it off for startup PIN prompts. Switching profiles still checks locks.
+Complete any PIN prompts; **Cancel** returns to the picker on mobile.
 
-Each [Apple TV user](/apple-tv-profiles/) can remember a different Plozz profile.
+From a non-Kids profile, open **Settings > Profiles > Add Profile**. Name it and choose servers, users, and libraries. On iPhone/iPad, **Done** continues through Seerr, appearance, and optional lock setup. Interrupted setup resumes when that profile opens.
+
+**Automatically Sign In** restores verified Profile Lock or Plex PIN access at startup. Turn it off for startup prompts; manual switches check locks. Each [Apple TV user](/apple-tv-profiles/) can remember a profile.
 
 ## Add Plex Home profiles during setup
 
-When **Add your Plex Home profiles?** appears, choose **Add all profiles** to create or reuse linked Plozz profiles, or **Just me** to select only your Plex user.
+After Plex linking, choose the button showing the profile count—**Connect both profiles** for two—or **Choose one profile**.
 
-**Profiles added** or **Profiles ready** advances automatically to **Choose your profile**. After **Just me**, use **Choose your Plex user**. Each new profile finishes setup when first opened. Importing preserves required authorization/Plex PIN checks.
-
-For children, configure [Kids Profile and Parental PIN](/parental-controls/) separately.
+Connecting all creates or reuses profiles, then opens **Choose your profile**. Choosing one opens **Choose your Plex user**. Imported profiles finish setup when opened; other users' Plex PINs stay locked.
 
 ## Choose a server user
 
-1. Open **Settings > Libraries** for the intended Plozz profile and enable the server.
-2. On Apple TV, open **Watching as**. On iPhone/iPad, use the user picker or Plex identity row. Select a Jellyfin/Emby sign-in or Plex Home user; complete any Plex PIN check.
-3. For a missing sign-in, choose **Add Another User** or **Add Another Plex Account**: inside Watching as on Apple TV, or the server's mobile Libraries controls. Sign in and confirm the identity and libraries.
+1. Open **Settings > Sources** for this Plozz profile and select its connection.
+2. For Plex, open **Watching as** and choose the Home user. Complete any PIN check. **Add Another Plex Account** connects a separate Plex login, not another Home user.
+3. For Jellyfin/Emby, **Watching as** identifies this connection's user. Choose **Sign in as another user** for a different account, then review its libraries.
 
-Sign-ins are shared across this device's profiles. Disabled libraries hide browsing, not account-wide Continue Watching/Next Up; enforce restrictions on the server.
+During setup, **Watching as** can open sign-ins with **Add Another User**. Sign-ins can be shared on this device. Library checkmarks hide browsing, not account-wide Continue Watching/Next Up; set restrictions on the server.
 
-Plex user choice sets whose Watchlist you read and write. **Don't use this server's watchlist** excludes its list, not browsing/playback; disable/re-enable the server in Libraries to reconsider.
+Plex user choice sets whose Watchlist you use. During setup, **Don't use this server's watchlist** excludes its list, not playback.
 
 ## Lock a profile
 
-In profile management, choose **Profile Lock** and confirm a four-digit PIN. Existing locks allow authorized change/removal.
+In profile management, choose **Profile Lock** and confirm a four-digit PIN. Unlock it before changing or removing the PIN.
 
-Plozz can offer explicit, Plex-verified PIN reuse for protected Home users; otherwise the PINs remain separate. Profile locks do not replace server authentication. With iCloud Sync off, new locks apply only here.
+Plozz can offer Plex-verified PIN reuse for protected Home users; otherwise the PINs remain separate. Locks do not replace server authentication. With iCloud Sync off, new locks apply only here.
 
 ## Set up a Kids profile safely
 
-Follow [Parental controls](/parental-controls/) for Kids profile setup, the household Parental PIN, source restrictions, playlist approvals, and checks on each device.
+Follow [Parental controls](/parental-controls/) for the household PIN, source restrictions, playlist approvals, and device checks.
 
 ## Before deleting or resetting
 
-Deleting a profile removes its preferences and server selections, not shared server sign-ins.
+Deleting removes that profile's preferences and server selections, not shared sign-ins.
 
 There is no in-app forgotten-PIN reset. If this profile is already unlocked for editing on another device, remove its **Profile Lock** there; iCloud Sync must be enabled to carry the change here.
 

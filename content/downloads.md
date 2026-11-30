@@ -18,7 +18,7 @@ While online, Plozz prefers a usable matching download even if you select anothe
 
 ## Browse only your downloads
 
-Use **Offline Mode** to browse saved videos without connecting to sources, even with a network available.
+Use **Offline Mode** to browse saved videos without connecting to sources.
 
 1. Finish downloading while online, then use the profile picker's ellipsis **More > Offline Mode** menu to turn it on.
 2. Choose the profile that owns the downloads and complete any Profile Lock or Plex PIN prompt.
@@ -29,7 +29,7 @@ Only usable, completed copies for the authorized profile and server user appear.
 > [!IMPORTANT]
 > Sign in to the intended Plex Home user online on this device before travelling. If Plozz asks you to sign in online once, turn Offline Mode off, reconnect, and sign in. A changed profile or server identity can require this again.
 
-Offline Mode is device-wide and not synced. It pauses downloads, iCloud updates, and online tracking. Turn it off to reconnect and [retry saved progress updates](/profiles-and-sync/#keep-watch-history-separate).
+Offline Mode is device-wide and not synced. It pauses downloads, iCloud updates, and online tracking. To reconnect and [retry saved progress updates](/profiles-and-sync/#keep-watch-history-separate), turn the switch off, or tap the Offline Mode notice and confirm **Turn Off**.
 
 **No Network Connection** reports lost connectivity; it does not turn Offline Mode on. Dismissing either notice hides the message, not the condition.
 
@@ -37,11 +37,11 @@ Offline Mode is device-wide and not synced. It pauses downloads, iCloud updates,
 
 Use an episode's circle to select it; open its row to change versions.
 
-One recommended version starts selected per episode. Select more to save separate files, using more storage. Movies allow one version. On a saved episode's details, hold the download button for **Choose Versions** to add another copy.
+One recommended version starts selected per episode; selecting more uses more storage. Movies allow one version. On a saved episode's details, hold the download button for **Choose Versions** to add another copy.
 
 Check **Selected** and free device space under **Available**. **Size** appears for Original when all selected file sizes are known. Smaller quality choices appear only when all listed items support them.
 
-If preparation fails, check the connection, then **Try Again**. **Cancel** starts no download.
+If preparation fails, check the connection and choose **Try Again**. **Cancel** starts no download.
 
 ## Choose quality and networks
 

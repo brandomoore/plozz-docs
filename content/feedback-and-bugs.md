@@ -1,11 +1,11 @@
 # Feedback and bug reports
 
-Ask for help, report a problem, or send diagnostics privately.
+Get help or send a report.
 
 ## Choose where to post
 
 - **[Plozz on Discord](https://plozz.app/discord):** ask questions or discuss an idea before writing a report.
-- **[Plozz on GitHub](https://github.com/brandomoore/Plozz/issues/new/choose):** sign in to report a bug or suggest a feature using the available templates.
+- **[Plozz on GitHub](https://github.com/brandomoore/Plozz/issues/new/choose):** report a bug or suggest a feature (sign-in required).
 
 [Search existing issues](https://github.com/brandomoore/Plozz/issues) before opening a duplicate.
 
@@ -13,7 +13,7 @@ Mobile **Settings > Help & Diagnostics > Send Feedback** opens email, not a trac
 
 ## Report a bug
 
-Explain what happened and what you expected, with:
+Describe what happened, what you expected, and:
 
 - Steps to reproduce.
 - Plozz version and build, device model, and operating-system version.
@@ -32,7 +32,7 @@ Change it in **Settings > Help & Diagnostics > Share Diagnostics**. Consent is d
 
 Sharing sends crash/failure diagnostics through Sentry, including app/device information and performance measurements. Automatic reports exclude logins, server addresses, media titles, and viewing history.
 
-Under **Send Diagnostics**, choose **Enable Sharing** if needed; consenting does not submit your report. Enter **Message (required)**, then **Send to Developer**. Submissions include filtered technical activity, search, connection, and playback evidence, not Recent Activity's messages or search-query text. Reproduce the problem and send promptly. Your message is sent as written: exclude secrets/personal details.
+Use **Send Diagnostics** here, or in an error's **Details** to include its captured report. Choose **Enable Sharing** if needed; consenting does not submit it. Enter **Message (required)**, then **Send to Developer**. Submissions include filtered technical activity, search, connection, and playback evidence, not Recent Activity's messages or search-query text. Reproduce the problem and send promptly. Your message is sent as written: exclude secrets/personal details.
 
 **Submitted** means accepted for delivery, not confirmed receipt. If submission fails, check sharing and retry.
 
