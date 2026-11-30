@@ -26,7 +26,7 @@ function fixture(t) {
   t.after(() => rmSync(root, { recursive: true, force: true }));
   for (const path of ['tools', 'content', 'public', 'bin', 'config', '.docs-work', 'node_modules/.bin']) mkdirSync(resolve(root, path), { recursive: true });
   for (const name of ['lib.mjs', 'visuals.mjs', 'diagrams.mjs', 'ui-audit.mjs', 'source.mjs', 'source-discovery.mjs', 'apply-proposal.mjs', 'run-agent.mjs', 'publish.mjs', 'build.mjs', 'check.mjs']) copyFileSync(resolve(ROOT, 'tools', name), resolve(root, 'tools', name));
-  for (const name of ['docs.css', 'docs.js', 'logo.svg', 'manrope.woff2', 'font-license.txt']) copyFileSync(resolve(ROOT, 'public', name), resolve(root, 'public', name));
+  for (const name of ['docs.css', 'docs.js', 'logo.svg', 'plozz-wordmark.svg', 'manrope.woff2', 'font-license.txt']) copyFileSync(resolve(ROOT, 'public', name), resolve(root, 'public', name));
   const save = (path, value) => writeFileSync(resolve(root, path), typeof value === 'string' ? value : JSON.stringify(value));
   save('package.json', { type: 'module' });
   save('AGENTS.md', 'Only change concise guides.');

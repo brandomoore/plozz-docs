@@ -47,8 +47,9 @@ a > .brand-icon { margin-right: 8px; }
 .skip:focus { top: 12px; }
 .site-header { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
 .header-inner { display: flex; align-items: center; gap: 32px; height: var(--header-height); max-width: 1600px; margin: auto; padding: 0 32px; }
-.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--text); font-size: 21px; font-weight: 700; text-decoration: none; white-space: nowrap; }
-.brand img { image-rendering: pixelated; }
+.brand { display: inline-flex; align-items: center; justify-self: start; gap: 10px; min-height: 44px; color: var(--text); font-size: 21px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.brand img { height: auto; }
+.brand-name { display: none; }
 .brand small { font-size: 15px; font-weight: 500; color: var(--muted); }
 .brand-divider { margin: 0 3px; font-size: 24px; font-weight: 400; color: var(--line); }
 .search-trigger { display: flex; align-items: center; gap: 12px; width: 360px; min-height: 44px; margin-left: auto; padding: 8px var(--search-gutter); border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--panel); color: var(--muted); font-size: 13px; text-decoration: none; }
@@ -187,7 +188,7 @@ article [id] { scroll-margin-top: calc(var(--header-height) + 28px); }
 .home-cover p { margin: 0; }
 .home-mark { display: grid; flex: 0 0 28%; align-self: stretch; place-items: center; position: relative; }
 .home-mark::before { content: ""; position: absolute; z-index: -1; inset: -14px 0; background: radial-gradient(circle, var(--accent) 1px, transparent 1.4px) center / 8px 8px; opacity: .24; mask-image: radial-gradient(ellipse, black, transparent 72%); }
-.home-mark img { width: clamp(64px, 7vw, 96px); height: auto; image-rendering: pixelated; }
+.home-mark img { width: clamp(64px, 7vw, 96px); height: auto; }
 .home-routes { display: flex; flex-wrap: wrap; gap: 0 32px; border-top: 1px solid var(--line); margin-inline: var(--cover-padding); padding-block: 6px; }
 .home-routes a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; font-weight: 600; text-decoration: none; }
 .home-routes .icon:first-child { color: var(--accent); }
@@ -293,6 +294,8 @@ body:has(.search-dialog[open]) .search-trigger { opacity: 0; }
   }
 }
 @media (forced-colors: active) {
+  .brand img { display: none; }
+  .brand-name { display: inline; }
   #guide-search:focus-visible:not([data-focus-origin="pointer"]) { outline: 2px solid Highlight; outline-offset: 0; }
 }
 .search-content { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
@@ -328,7 +331,7 @@ body:has(.search-dialog[open]) .search-trigger { opacity: 0; }
   .header-inner { gap: 12px; padding: 0 16px; }
   .menu-trigger { display: inline-flex; margin-left: -6px; }
   .brand { gap: 8px; font-size: 18px; }
-  .brand img { width: 26px; height: 26px; }
+  .brand img { width: 56px; }
   .brand small { font-size: 13px; }
   .brand-divider { margin: 0 1px; }
   .search-trigger { justify-content: center; width: 44px; border: 0; padding: 0; background: transparent; }
@@ -353,7 +356,7 @@ body:has(.search-dialog[open]) .search-trigger { opacity: 0; }
   .field-reference > div { grid-template-columns: 1fr; gap: 2px; }
   .header-inner { gap: 8px; }
   .get-app { font-size: 12px; padding: 8px 10px; }
-  .brand-divider, .brand > small { display: none; }
+  .brand-divider { display: none; }
   .home-cover { gap: 10px; }
   .home-mark { position: absolute; inset: var(--cover-padding) var(--cover-padding) auto auto; }
   .home-mark img { width: 40px; }

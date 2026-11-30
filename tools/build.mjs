@@ -10,10 +10,12 @@ const policy = readBaseline();
 const output = resolve(ROOT, 'dist');
 rmSync(output, { recursive: true, force: true });
 mkdirSync(output, { recursive: true });
-for (const file of ['docs.css', 'docs.js', 'logo.svg', 'manrope.woff2', 'font-license.txt']) copyFileSync(resolve(ROOT, 'public', file), resolve(output, file));
+for (const file of ['docs.css', 'docs.js', 'logo.svg', 'plozz-wordmark.svg', 'manrope.woff2', 'font-license.txt']) copyFileSync(resolve(ROOT, 'public', file), resolve(output, file));
 const displayDate = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' });
 const cssVersion = sha256(readFileSync(resolve(ROOT, 'public/docs.css')));
 const scriptVersion = sha256(readFileSync(resolve(ROOT, 'public/docs.js')));
+const iconUrl = `/logo.svg?v=${sha256(readFileSync(resolve(ROOT, 'public/logo.svg')))}`;
+const docsHomeLink = '<a class="brand" href="/" aria-label="Plozz Docs home"><img src="/plozz-wordmark.svg" alt="" width="64" height="44"><span class="brand-name">Plozz</span><span class="brand-divider" aria-hidden="true">/</span><small>Docs</small></a>';
 // Match plozz.app's content-versioned image URL, not the cached legacy URL.
 const socialImage = 'https://plozz.app/og-image.png?v=783203ae33600ae4';
 const formatsUrl = 'https://plozz.app/formats';
@@ -84,7 +86,7 @@ function homepage() {
   const bookmarks = [{ id: 'get-started', title: setup.title, href: setupPath },
     ...setup.sections.map(({ id, title }) => ({ id, title, href: `${setupPath}#${id}` }))];
   return `<article class="home-article"><header class="home-intro">
-    <div class="home-cover"><div><h1>${homeTitle}</h1><div class="article-lead"><p>${e(setup.introText)}</p></div></div><div class="home-mark" aria-hidden="true"><img src="/logo.svg" alt="" width="96" height="96"></div></div>
+    <div class="home-cover"><div><h1>${homeTitle}</h1><div class="article-lead"><p>${e(setup.introText)}</p></div></div><div class="home-mark" aria-hidden="true"><img src="${iconUrl}" alt="" width="96" height="96"></div></div>
     <nav class="home-routes" aria-label="Compatibility and help"><a href="${formatsUrl}">${icon('playback')}Formats &amp; compatibility${icon('external')}</a>${help ? `<a href="${pagePath(help.slug)}">${icon('help')}${e(help.title)}${icon('arrow')}</a>` : ''}</nav>
   </header>${bookmarks.map(({ id, title, href }) => `<a class="setup-bookmark" id="${id}" href="${href}">Open guide: ${e(title)}</a>`).join('')}${directory()}</article>`;
 }
@@ -126,7 +128,7 @@ function shell(page, content) {
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${e(title)}</title><meta name="description" content="${e(description)}">
 ${page ? '' : '<meta name="robots" content="noindex,follow">'}
-<link rel="canonical" href="${canonical}"><link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="canonical" href="${canonical}"><link rel="icon" href="${iconUrl}" type="image/svg+xml">
 <meta property="og:type" content="${page && !home ? 'article' : 'website'}"><meta property="og:site_name" content="Plozz docs">
 <meta property="og:title" content="${e(title)}"><meta property="og:description" content="${e(description)}"><meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${socialImage}"><meta property="og:image:alt" content="Plozz media and IPTV player for Apple TV, iPhone and iPad">
@@ -134,11 +136,11 @@ ${page ? '' : '<meta name="robots" content="noindex,follow">'}
 <link rel="stylesheet" href="/docs.css?v=${cssVersion}"><link rel="preload" as="font" type="font/woff2" href="/manrope.woff2" crossorigin>
 <meta name="theme-color" content="#09090b">${structured.length ? `<script type="application/ld+json">${json(structured)}</script>` : ''}</head><body data-search-hash="${searchHash}">
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header"><div class="header-inner"><a class="menu-trigger icon-button" href="/#all-guides" data-open-navigation aria-label="Open guides" aria-haspopup="dialog" aria-controls="docs-navigation-dialog">${icon('menu')}</a><a class="brand" href="/" aria-label="Plozz documentation home"><img src="/logo.svg" alt="" width="30" height="30"><span>Plozz</span><span class="brand-divider" aria-hidden="true">/</span><small>Docs</small></a><a class="search-trigger" href="/#all-guides" data-open-search aria-label="Search documentation" aria-haspopup="dialog" aria-controls="docs-search-dialog">${icon('search')}<span>Search documentation</span><kbd>/</kbd></a><div class="header-links"><a href="https://plozz.app" class="website-link">Website${icon('external')}</a>${installLink ? `<a href="${e(installLink)}" class="button primary get-app">Get Plozz${icon('arrow')}</a>` : ''}</div></div></header>
+<header class="site-header"><div class="header-inner"><a class="menu-trigger icon-button" href="/#all-guides" data-open-navigation aria-label="Open guides" aria-haspopup="dialog" aria-controls="docs-navigation-dialog">${icon('menu')}</a>${docsHomeLink}<a class="search-trigger" href="/#all-guides" data-open-search aria-label="Search documentation" aria-haspopup="dialog" aria-controls="docs-search-dialog">${icon('search')}<span>Search documentation</span><kbd>/</kbd></a><div class="header-links"><a href="https://plozz.app" class="website-link">Website${icon('external')}</a>${installLink ? `<a href="${e(installLink)}" class="button primary get-app">Get Plozz${icon('arrow')}</a>` : ''}</div></div></header>
 <div class="docs-shell"><aside class="sidebar" id="docs-sidebar"><p class="sidebar-heading">Guides</p><nav class="sidebar-nav" aria-label="Documentation">${navigation(page?.slug)}</nav>${resources()}</aside>
 <main id="main" class="docs-main${home ? ' home-main' : ''}"><div class="article-grid${(page?.sections.length ?? 0) < 2 ? ' no-rail' : ''}"><div class="article-content">${page ? content : `<article class="article-body"><header class="article-header"><p class="eyebrow">Plozz documentation</p><h1>Page not found</h1></header><p><a href="/">Open the guides.</a></p></article>`}${related(page)}<footer>${updatedAt ? `<p class="updated">Last updated <time datetime="${e(updatedAt)}">${displayDate.format(new Date(updatedAt))}</time>.</p>` : ''}<div class="footer-links"><a href="https://github.com/brandomoore/plozz-docs${page?.file ? `/blob/main/content/${page.file}` : ''}">Documentation source</a><a href="https://github.com/brandomoore/plozz-docs/issues">Report a docs problem</a></div></footer></div>${page && page.sections.length > 1 ? contents(page, true) : ''}</div></main></div>
 <dialog id="docs-search-dialog" class="search-dialog" aria-label="Search documentation"><div class="search-input-row">${icon('search')}<div class="search-field"><input id="guide-search" type="search" placeholder=" " autocomplete="off"><label for="guide-search">Search documentation</label></div><button class="icon-button" type="button" data-close-search aria-label="Close search"><kbd aria-hidden="true">/</kbd>${icon('close')}</button></div><div class="search-reveal"><div class="search-details"><div class="search-content"><p id="search-status" role="status" hidden></p><ul id="search-results" aria-label="Search results" hidden></ul></div><div class="search-hints"><span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span><span><kbd>Enter</kbd> Open</span><span><kbd>Esc</kbd> Close</span></div></div></div></dialog>
-<dialog id="docs-navigation-dialog" class="navigation-dialog" aria-label="Browse guides"><div class="navigation-panel"><div class="navigation-heading"><a class="brand" href="/"><img src="/logo.svg" alt="" width="26" height="26"><span>Plozz <small>Docs</small></span></a><button class="icon-button" type="button" data-close-navigation aria-label="Close guides">${icon('close')}</button></div><nav class="sidebar-nav" aria-label="Mobile documentation">${navigation(page?.slug)}</nav>${resources()}</div></dialog>
+<dialog id="docs-navigation-dialog" class="navigation-dialog" aria-label="Browse guides"><div class="navigation-panel"><div class="navigation-heading">${docsHomeLink}<button class="icon-button" type="button" data-close-navigation aria-label="Close guides">${icon('close')}</button></div><nav class="sidebar-nav" aria-label="Mobile documentation">${navigation(page?.slug)}</nav>${resources()}</div></dialog>
 <script src="/docs.js?v=${scriptVersion}" defer></script></body></html>`;
 }
 writeFileSync(resolve(output, 'index.html'), shell(homePage, homepage()));

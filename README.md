@@ -242,7 +242,9 @@ It forwards neither incoming cookies nor authorization headers to the origin.
 The normal docs pipeline never needs a Cloudflare API token and never touches
 `plozz.app`, its OAuth relay, or the pairing/community-link Worker.
 
-Only changes to the front-door Worker need an authorized local deployment:
+Only changes to the front-door Worker need an authorized local deployment.
+When adding an asset such as `/plozz-wordmark.svg`, activate the Worker that
+allows its path before publishing pages that use it:
 
 ```sh
 npm run deploy:upload
@@ -257,7 +259,10 @@ The footer date and publishing metadata will accurately describe the restored co
 
 ## Brand assets
 
-The logo is the canonical Plozz mark also used by plozz.app. Manrope is bundled
+The docs header and mobile guide menu use `public/plozz-wordmark.svg`, and the
+favicon and homepage use the square `public/logo.svg`. Both are local copies of
+the approved plozz.app artwork from website commit `c01db771e1c159bb7053ab68f59bafb92178cc24`.
+The wordmark links to the docs home, not the marketing site. Manrope is bundled
 under the SIL Open Font License in `public/font-license.txt`. Reader pages make
 no third-party font or analytics requests.
 

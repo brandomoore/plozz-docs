@@ -66,7 +66,7 @@ const securityHeaders = {
   'X-Plozz-Docs-Origin': 'github-pages',
 };
 // The previous Pages build still needs its index during a staged rollout or rollback.
-const assets = new Set(['/docs.css', '/docs.js', '/logo.svg', '/manrope.woff2', '/font-license.txt', '/_source.json', '/search-index.json', '/sitemap.xml', '/robots.txt', '/404.html', '/index.html']);
+const assets = new Set(['/docs.css', '/docs.js', '/logo.svg', '/plozz-wordmark.svg', '/manrope.woff2', '/font-license.txt', '/_source.json', '/search-index.json', '/sitemap.xml', '/robots.txt', '/404.html', '/index.html']);
 const searchAsset = /^\/pagefind\/[a-f0-9]{64}\/(?:pagefind(?:-worker)?\.js|pagefind-entry\.json|license\.txt|wasm\.(?:en|unknown)\.pagefind|pagefind\.en_[a-f0-9]+\.pf_meta|index\/en_[a-f0-9]+\.pf_index|fragment\/en_[a-f0-9]+\.pf_fragment)$/;
 
 export async function publishedAsset(path, { method = 'GET', version } = {}, request = fetch) {

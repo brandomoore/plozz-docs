@@ -22,6 +22,11 @@ test('the shared design preserves every guide, anchor, article date and searchab
   runInNewContext(readFileSync(resolve(ROOT, 'dist/docs.js'), 'utf8'), context);
   const asset = path => handleRequest(new Request(new URL(path, 'https://docs.plozz.app')),
     async pathname => new Response(readFileSync(resolve(ROOT, `dist${pathname}`))));
+  for (const name of ['plozz-wordmark.svg', 'logo.svg']) {
+    const response = await asset(`/${name}`);
+    assert.equal(response.status, 200, name);
+    assert.equal(await response.text(), readFileSync(resolve(ROOT, 'public', name), 'utf8'));
+  }
   t.mock.method(globalThis, 'fetch', asset);
   const engine = await context.loadIndex(async path => {
     assert.equal(path, `/pagefind/${searchHash}/pagefind.js`);
@@ -50,6 +55,13 @@ test('the shared design preserves every guide, anchor, article date and searchab
   for (const path of ['404.html', 'index.html', ...pages.map(page => `${page.slug}/index.html`)]) {
     const html = readFileSync(resolve(ROOT, 'dist', path), 'utf8');
     validateEditorialScope(html, path);
+    assert.match(html, /<link rel="icon" href="\/logo\.svg\?v=[a-f0-9]{64}" type="image\/svg\+xml">/, path);
+    const homeLinks = [...html.matchAll(/<a class="brand" href="\/" aria-label="Plozz Docs home">([\s\S]*?)<\/a>/g)];
+    assert.equal(homeLinks.length, 2, `Missing header or menu home link in ${path}`);
+    for (const [, label] of homeLinks) {
+      assert.match(label, /<img src="\/plozz-wordmark\.svg" alt=""/);
+      assert.match(label, />Docs</);
+    }
     assert.doesNotMatch(html, /\bredact(?:ed|ion)\b|patent|removed for legal reasons/i, path);
     const socialImage = html.match(/<meta property="og:image" content="([^"]+)">/)?.[1];
     assert.match(socialImage ?? '', /^https:\/\/plozz\.app\/og-image\.png\?v=[a-f0-9]{16}$/, `Unversioned social image in ${path}`);
