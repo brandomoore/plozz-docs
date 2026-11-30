@@ -1,12 +1,12 @@
 # Browse libraries together
 
-**All Libraries** brings enabled video libraries into one grid on Apple TV, iPhone, and iPad, including libraries from different connected servers. It does not move media or combine server accounts.
+**All Libraries** brings enabled video libraries from different servers into one grid on Apple TV, iPhone, and iPad, without moving media or combining accounts.
 
 ## Open All Libraries on Apple TV
 
 1. Open **Settings > Sources** for the active Plozz profile. Select each connection and check its libraries.
 2. Open **All Libraries** from navigation. It is offered when more than one browsable library is available.
-3. If the shortcut is hidden, open **Settings > Screens & Navigation > App navigation > Hide or Reorder Navigation** and show it. All three Apple TV navigation layouts support library shortcuts.
+3. If hidden, open **Settings > Screens & Navigation > App navigation > Hide or Reorder Navigation** and show it. All Apple TV navigation layouts support libraries.
 4. Browse, sort, or filter the grid.
 
 ## Open All Libraries on iPhone or iPad
@@ -36,4 +36,4 @@ A deep jump can need more loading, especially with Silo or combined libraries. W
 
 ## Results are missing
 
-Check the active profile, enabled libraries, filters, and each server's connection. A hidden shortcut is not a disabled library. See [Find and organize media](/library/#a-title-or-library-is-missing).
+Check your profile, enabled libraries, filters, and connections. An unavailable server can leave other libraries browsable; reconnect it and reopen All Libraries to restore its titles. Hidden shortcuts do not disable libraries. See [missing-media checks](/library/#a-title-or-library-is-missing).

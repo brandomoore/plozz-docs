@@ -1,14 +1,14 @@
 # Create channels from your library
 
-Turn your movies and shows into a scheduled lineup, then tune in through [Live TV](/live-tv/) instead of choosing a title each time.
+Turn movies and shows into a schedule to watch through [Live TV](/live-tv/) without choosing each title.
 
-Plozz channels use accessible Plex, Jellyfin, Emby, or Silo libraries, not IPTV or network shares. Silo needs compatible original-file playback; disc images, multipart and multi-episode files are excluded. Your files and access permissions stay with their servers.
+Plozz channels use accessible Plex, Jellyfin, Emby, or Silo libraries, not IPTV or network shares. Silo needs compatible original-file playback and excludes disc images, multipart and multi-episode files. Your files and access permissions stay with their servers.
 
 ## Start with automatic channels
 
-Choose the intended profile; a Kids profile needs the household **Parental PIN** when one is set. In **Live TV**, open **TV Sources** on Apple TV or **More > TV Sources** on iPhone/iPad, then **Plozz channels**.
+Choose your profile; Kids profiles need the household **Parental PIN** when set. Open **Live TV**, then **TV Sources** on Apple TV or **More > TV Sources** on mobile, then **Plozz channels**. On the empty setup page, **Automatically generate channels from your libraries** opens these controls.
 
-Enable **Auto-create channels from your libraries**. Wait for preparation, then return to the guide. Generated channels are not individually editable. Use **Retry Plozz channels** after an error or **Refresh Plozz channels** to rebuild them.
+Enable **Auto-create channels from your libraries**, wait for preparation, then return to the guide. Generated channels cannot be edited individually. Use **Retry Plozz channels** after errors or **Refresh Plozz channels** to rebuild.
 
 ## Create a custom channel
 

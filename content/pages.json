@@ -424,7 +424,7 @@
     ],
     "title": "Find and organize media",
     "seoTitle": "Browse, search, and organize your media in Plozz",
-    "description": "Search your libraries, filter titles, expand details, watch extras, choose a copy, and manage viewing history in Plozz.",
+    "description": "Search and filter your libraries, browse Emby folders, read title details, watch extras, choose a copy, and manage viewing history in Plozz.",
     "section": "Library",
     "kind": "reference",
     "file": "library.md",
@@ -440,7 +440,7 @@
       "Sources/FeatureHome/DetailHeroView.swift",
       "Sources/CoreModels/MediaItem+Trailer.swift",
       "Sources/CoreUI/SettingsCopy.swift",
-      "Sources/FeatureHomeCore/ContentRefresh/ContentRefreshModels.swift",
+      "Sources/ProviderJellyfin/JellyfinProvider.swift",
       "Sources/AppShelliOS/PlozziOSItemDetailView.swift",
       "Sources/CoreUI/DetailInformationSections.swift",
       "Sources/CoreUI/DetailMoreContent.swift",
@@ -456,7 +456,7 @@
       "Sources/AppShelliOS/PlozziOSSearchView.swift",
       "Sources/FeatureSearchCore/",
       "Sources/ProviderPlex/PlexLibraryQuery.swift",
-      "Sources/ProviderJellyfin/JellyfinLibraryQuery.swift"
+      "Sources/ProviderJellyfin/Jellyfin"
     ],
     "ui": {
       "references": [
@@ -487,6 +487,10 @@
         {
           "text": "Not in Your Library",
           "source": "Sources/FeatureSearchCore/SearchSection.swift"
+        },
+        {
+          "text": "Folders",
+          "source": "Sources/CoreModels/LibraryPresentationSettings.swift"
         },
         {
           "text": "Browse",
@@ -924,7 +928,7 @@
     "slug": "upcoming",
     "title": "Follow upcoming releases",
     "seoTitle": "Follow upcoming episodes and movie releases in Plozz",
-    "description": "Use Upcoming and Home's Coming Soon row to follow shows you watch and movies you save or request, choose calendar filters, and hide or restore titles.",
+    "description": "Follow episodes and movie releases for titles you watch, save, or request; use Upcoming's calendar and filters, or hide and restore titles.",
     "section": "Library",
     "kind": "guide",
     "file": "upcoming.md",
@@ -951,7 +955,9 @@
       "Sources/FeatureSettings/PreferenceDetailViews.swift",
       "Sources/CoreUI/LiftableReorderList.swift",
       "Sources/CoreUI/MediaRowBrowseCard.swift",
-      "Sources/AppShelliOS/PlozziOSOfflineModeView.swift"
+      "Sources/AppShelliOS/PlozziOSOfflineModeView.swift",
+      "Sources/CoreModels/NavigationContentAvailability.swift",
+      "Sources/CoreModels/MediaItem.swift"
     ],
     "watch": [
       "Sources/FeatureHomeCore/Upcoming",
@@ -959,7 +965,7 @@
       "Sources/AppRuntime/UpcomingFeedLoader.swift",
       "Sources/MetadataKit/SeriesScheduleResolver.swift",
       "Sources/SeerService/SeerPersonalRequests.swift",
-      "Sources/CoreModels/NavigationRailPlan.swift"
+      "Sources/CoreModels/NavigationContentAvailability.swift"
     ],
     "ui": {
       "references": [
@@ -1648,6 +1654,10 @@
           "source": "Sources/FeatureSettings/LibraryPresentationSettingsView.swift"
         },
         {
+          "text": "Folders",
+          "source": "Sources/CoreModels/LibraryPresentationSettings.swift"
+        },
+        {
           "text": "Recommended",
           "source": "Sources/CoreModels/LibraryPresentationSettings.swift"
         },
@@ -1750,13 +1760,13 @@
       "Sources/CoreModels/MediaProvider.swift",
       "Sources/AppShelliOS/PlozziOSAllLibrariesDestinationView.swift",
       "Sources/FeatureHomeCore/LibraryAlphabetState.swift",
-      "Sources/FeatureSettings/ProfileSourcesView.swift",
       "Sources/FeatureHome/LibraryBrowseView.swift",
       "Sources/CoreModels/NavigationRailPlan.swift",
-      "Sources/AppShell/MainTabViewSupport.swift",
       "Sources/AppShell/HomeTab.swift",
       "Sources/FeatureHomeCore/AllLibrariesProvider.swift",
-      "Sources/FeatureHomeCore/LibraryBrowseViewModel.swift"
+      "Sources/FeatureHomeCore/LibraryBrowseViewModel.swift",
+      "Sources/FeatureHomeCore/AggregatedLibraryProvider.swift",
+      "Sources/FeatureHomeCore/AggregatedLibraryQuery.swift"
     ],
     "watch": [
       "Sources/CoreModels/Navigation",
@@ -3801,7 +3811,6 @@
     "sources": [
       "Sources/FeatureAuth/IPTVSignInView.swift",
       "Sources/FeatureLiveTV/LiveTVSourcesView.swift",
-      "Sources/ProviderIPTV/IPTVClient.swift",
       "Sources/ProviderIPTV/IPTVProvider.swift",
       "Sources/FeatureLiveTV/LiveTVServerSetupView.swift",
       "Sources/FeatureLiveTV/LiveTVPrototypeView.swift",
@@ -3818,7 +3827,8 @@
       "Sources/FeatureSettings/ProfileSourcesView.swift",
       "Sources/AppShelliOS/PlozziOSSettingsView.swift",
       "Sources/CoreUI/SettingsCopy.swift",
-      "Sources/CoreModels/XtreamLiveFormat.swift"
+      "Sources/CoreModels/XtreamLiveFormat.swift",
+      "Sources/FeatureLiveTV/LiveTVSetupWelcome.swift"
     ],
     "watch": [
       "Sources/FeatureLiveTV/",
@@ -3835,6 +3845,14 @@
     ],
     "ui": {
       "references": [
+        {
+          "text": "M3U playlist or Xtream",
+          "source": "Sources/FeatureLiveTV/LiveTVSetupWelcome.swift"
+        },
+        {
+          "text": "Jellyfin, Emby, Plex",
+          "source": "Sources/FeatureLiveTV/LiveTVSetupWelcome.swift"
+        },
         {
           "text": "IPTV",
           "source": "Sources/FeatureAuth/IPTVSignInView.swift"
@@ -4085,7 +4103,9 @@
       "Sources/AppRuntime/LiveTVLibraryRuntime+Playback.swift",
       "Sources/CoreModels/LibraryChannelPortableState.swift",
       "Sources/ProviderSilo/SiloLibraryChannels.swift",
-      "Sources/AppRuntime/WatchMutationFactory.swift"
+      "Sources/AppRuntime/WatchMutationFactory.swift",
+      "Sources/FeatureLiveTV/LiveTVSetupWelcome.swift",
+      "Sources/FeatureLiveTV/LiveTVPrototypeView.swift"
     ],
     "watch": [
       "Sources/FeatureLiveTV/LibraryChannel",
@@ -4121,6 +4141,10 @@
         {
           "text": "Plozz channels",
           "source": "Sources/FeatureLiveTV/LibraryChannelEditorView.swift"
+        },
+        {
+          "text": "Automatically generate channels from your libraries",
+          "source": "Sources/FeatureLiveTV/LiveTVSetupWelcome.swift"
         },
         {
           "text": "Auto-create channels from your libraries",

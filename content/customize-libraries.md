@@ -9,7 +9,7 @@ Arrange a library's tabs and Recommended rows without changing its files, server
 3. Press and hold a tab on Apple TV to move, hide, or show it; on iPhone/iPad, drag to reorder and hold to hide or show.
 4. Reopen a library to use the new arrangement.
 
-The order applies across this profile's libraries. Each library shows only supported tabs: **Recommended**, **Browse**, **Collections**, or **Playlists**. New library visits start on the first available tab; returning from details keeps the current selection.
+The order applies across this profile's libraries. Each shows only supported tabs: **Recommended**, **Browse**, **Collections**, **Playlists**, or **Folders**. Folders follows an Emby mixed-content library's original organization; [Browse brings its movies and shows together](/library/#browse-an-emby-mixed-content-library). New visits start on the first available tab; returning from details keeps your selection.
 
 **Browse** remains available if all other supported tabs are hidden. **Reset Navigation** restores the library-tab arrangement, not the app's main shortcuts.
 
@@ -27,7 +27,7 @@ Below Page appearance, choose a library by its name and server. The list include
 
 For a library supporting collections, set **Collection covers** to **Auto**, **Posters**, or **Landscape**. Auto samples the covers and follows their majority shape. Ties or no usable dimensions select posters.
 
-These shapes apply to collection covers, not the titles inside them. Collection-only libraries have no Recommended-row editor.
+These shapes affect covers, not their member titles. Collection-only libraries have no Recommended-row editor.
 
 ## Arrange Recommended rows
 
@@ -38,4 +38,4 @@ On the selected library's settings page, move Recommended rows into your preferr
 
 Below the row list, set **Covers** for each collection row. Home has independent **Covers** controls: under Screens & Navigation, open **Home > Rows** and select its collection-cover row.
 
-These preferences belong to the profile and can travel through [iCloud Sync](/profiles-and-sync/#sync-settings). To choose libraries for this profile, open **Settings > Sources** and select a connection. To arrange the app's main shortcuts instead, use [Navigation](/home-and-navigation/#arrange-shortcuts-and-details).
+These profile preferences can travel through [iCloud Sync](/profiles-and-sync/#sync-settings). Choose libraries in **Settings > Sources**; arrange main shortcuts in [Navigation](/home-and-navigation/#arrange-shortcuts-and-details).

@@ -19,9 +19,9 @@ Search uses your enabled libraries and authorized server users. With [Seerr](/me
 
 Apple TV's name-sorted Browse can show an [A-Z rail](/combined-libraries/#jump-through-a-large-library); other sorts and collection-member lists do not.
 
-With the **All** filter, **Name** sorting, and no genre/year filter, movies may be grouped into the server's collections. Open a collection to see its members. Not every source supports this; All Libraries can mix collections and individual movies.
+With **All**, **Name** sorting, and no genre/year filter, supported sources group movies into collections. Open one for its members. All Libraries can mix collections and individual movies.
 
-Some choices show **Preparing library filter…** before the results are ready. Wait, or choose **Cancel**; neither changes your library. If filter options fail, choose **Couldn't load filter options. Try Again**.
+For **Preparing library filter…**, wait or choose **Cancel**; your library stays unchanged. For failed options, choose **Couldn't load filter options. Try Again**.
 
 **Checking collections...** means results are incomplete. Choose **Try Again** after interruption; include **Details** when [reporting failures](/troubleshooting/#report-a-problem).
 
@@ -29,11 +29,15 @@ Press and hold a card on Apple TV, or touch and hold on iPhone/iPad, for actions
 
 Choose a copy with the detail page's server/version selector, when offered; Apple TV uses the header's **More actions**.
 
-Upcoming dates and unaired placeholders are schedule information, not playable files or promised additions.
-
 Network shares can hold [streaming-service shortcuts](/network-shares/#open-links-to-streaming-services).
 
 For a Blu-ray folder, use [disc playback](/disc-playback/) to choose the main video, a supported menu, or a numbered disc playlist.
+
+## Browse an Emby mixed-content library
+
+Open the library enabled under **Settings > Sources**. **Browse** brings its movies and shows together, including titles inside folders.
+
+Choose **Folders** to follow the server's original organization instead. Open a folder to see its contents, then select a movie or show. A folder containing just one movie still opens before the movie. These choices do not rearrange server files.
 
 ## Read more about a title
 
@@ -45,13 +49,13 @@ Select a cast member for a biography and **Known for** titles, followed by credi
 
 ## Watch a trailer
 
-On details, **Trailer** plays a server file in Plozz; **Watch on YouTube** opens an external link when allowed. [Trailers and previews](/trailers-and-previews/) explains source choices, autoplay, sound, and Apple TV's full-screen preview controls.
+On details, choose **Trailer** or **Watch on YouTube** when offered. [Trailers and previews](/trailers-and-previews/) explains in-app versus external playback, autoplay, sound, and Apple TV's full-screen controls.
 
 ## Watch extras
 
-For behind-the-scenes clips or other bonus videos, scroll to **Extras** on the title's details and select a video. If that row fails to load, use its **Try Again** button.
+Scroll to **Extras** on details for bonus videos. Select one to watch, or use **Try Again** after a loading error.
 
-Extras belong to the selected source: another copy may offer different videos. The row disappears when the source returns no extras. Reopen an extra to resume when its source supports it. Plex can keep recent extra progress for this profile and server user on this device; older positions can be dropped as that local history fills.
+Another source may offer different extras; the row disappears when none are returned. Reopen an extra to resume when supported. Plex can keep recent extra progress for this profile and server user on this device; older positions can be dropped as local history fills.
 
 Watching an extra or trailer does not mark the main movie or episode watched, copy progress to matching titles on other servers, or send a watch to connected trackers. Trailers never appear in Continue Watching.
 

@@ -97,6 +97,10 @@
         {
           "slug": "combined-libraries",
           "anchor": "choose-among-copies"
+        },
+        {
+          "slug": "combined-libraries",
+          "anchor": "results-are-missing"
         }
       ],
       "sources": [
@@ -113,9 +117,11 @@
         "Sources/FeatureHome/DetailHeroView.swift",
         "Sources/AppShelliOS/PlozziOSItemDetailView.swift",
         "Sources/FeatureSettings/ProfileSourcesView.swift",
-        "Sources/AppShelliOS/PlozziOSServerSettingsViews.swift"
+        "Sources/AppShelliOS/PlozziOSServerSettingsViews.swift",
+        "Sources/FeatureHomeCore/AggregatedLibraryQuery.swift",
+        "Sources/FeatureHomeCore/LibraryQuerySession.swift"
       ],
-      "answer": "All Libraries pages enabled non-music libraries across accounts on Apple TV, iPhone and iPad, preserving original-server ownership and merging matching identities where possible. More than one browsable library is required for its shortcut. All TV layouts support eligible shortcuts; mobile library shortcuts start hidden. In Screens & Navigation > App navigation > Hide or Reorder Navigation, hold All Libraries and choose Show, then open it from navigation. Compact native tabs can put it under More; the opaque bottom strip instead scrolls sideways. Individual mobile libraries can be shown there too; hiding shortcuts does not disable content. Choose an accessible copy through the title's server/version selector, in TV's header More actions when offered. Combined Home rows remain independent. Enable desired libraries within their connections under Settings > Sources before arranging shortcuts; this is separate from Screens & Navigation > Libraries styling."
+      "answer": "All Libraries pages enabled non-music libraries across accounts on Apple TV, iPhone and iPad, preserving original-server ownership and merging matching identities where possible. More than one browsable library is required for its shortcut. All TV layouts support eligible shortcuts; mobile library shortcuts start hidden. In Screens & Navigation > App navigation > Hide or Reorder Navigation, hold All Libraries and choose Show, then open it from navigation. Compact native tabs can put it under More; the opaque bottom strip instead scrolls sideways. Individual mobile libraries can be shown there too; hiding shortcuts does not disable content. Choose an accessible copy through the title's server/version selector, in TV's header More actions when offered. Combined Home rows remain independent. Enable desired libraries within their connections under Settings > Sources before arranging shortcuts; this is separate from Screens & Navigation > Libraries styling. Partial inventory/facet failures can preserve reachable sources, and an unpublished query can rebuild without unreachable sources; this is not a guarantee of complete results or an empty result for a failed source. Reconnect and reopen All Libraries for recovered titles; published-page failures retain their retry paths."
     },
     "continue-watching-retention": {
       "documents": [
@@ -266,7 +272,7 @@
         "Sources/ProviderSilo/SiloLibraryChannels.swift",
         "Sources/ProviderSilo/SiloPlayback.swift",
         "Sources/AppRuntime/AccountsProvidersModel.swift",
-        "Sources/AppRuntime/ManagedProviderRegistry.swift"
+        "Sources/FeatureLiveTV/LiveTVSetupWelcome.swift"
       ],
       "answer": "Choose the intended profile. Open Live TV > TV Sources > Plozz channels on Apple TV or Live TV > More > TV Sources > Plozz channels on iPhone/iPad; enable Auto-create channels from your libraries or choose Create custom channel. A Kids profile with a household Parental PIN requires local authorization to manage channels. Automatic channels are not individually editable; Retry Plozz channels recovers preparation errors and Refresh Plozz channels rebuilds lineups. Custom fields follow UI order: Channel name, Icon, Order, Movies/Episodes, Source libraries, then Rules. Shows in episode order alternates source/show queues without scrambling episode sequence; Seeded shuffle mixes individual videos and Movies excludes episodes. Schedule seed is a nonnegative UInt64 used for repeatable ordering in all modes; changing it changes shuffle or queue ordering, not access or history. Scheduling timezone starts from TimeZone.current.identifier, must be valid and formats preview times; it does not imply automatic location tracking or a daily schedule reset. Optional title/genre/rating rules use semicolon-separated complete names with case/diacritic-insensitive exact matching, not substring searches. Allowed ratings matches individual classifications, not a maximum age; Include unrated titles defaults on independently of that list. Preview schedule before Save channel; invalid durations exclude titles and blank rules allow all matches. Preview displays effectiveAt; edits start after already-published programs and catalogue sync is required to reproduce schedules elsewhere. Update watch history is profile-scoped, device-local and default-off; enabling it marks programs watched after 90% actual viewing, without resume writes. Authorized completion mutations follow cross-server history and eligible video/anime trackers. Playback uses accessible Plex/Jellyfin/Emby/Silo original files, not IPTV or network shares. Silo needs allowed, available protocol-3 original_http support and reliable single-file duration/size; disc images, multipart and multi-episode files are rejected and access is revalidated. Select a custom-channel name to edit; Delete channel removes its schedule/definition, not library media."
     },
@@ -651,6 +657,10 @@
     "library": {
       "documents": [
         {
+          "slug": "library",
+          "anchor": "browse-an-emby-mixed-content-library"
+        },
+        {
           "slug": "upcoming",
           "anchor": "choose-what-appears"
         },
@@ -758,6 +768,7 @@
         "Sources/FeatureHome/LibraryBrowseView.swift",
         "Sources/FeatureHomeCore/LibraryBrowseViewModel.swift",
         "Sources/FeatureSettings/LibraryPresentationSettingsView.swift",
+        "Sources/ProviderJellyfin/JellyfinProvider.swift",
         "Sources/CoreUI/LibraryFilterMenu.swift",
         "Sources/AppShelliOS/PlozziOSLibraryView.swift",
         "Sources/FeatureHome/WatchlistBrowseView.swift",
@@ -766,7 +777,6 @@
         "Sources/CoreUI/YouTubeTrailerOpening.swift",
         "Sources/FeatureHomeCore/HomeRowBrowseModel.swift",
         "Sources/FeatureHomeCore/DiscoverBrowseView.swift",
-        "Sources/FeatureHomeCore/DiscoverBrowseModel.swift",
         "Sources/AppRuntime/DiscoverRuntime.swift",
         "Sources/FeatureHomeCore/ContentRefresh/ContentRefreshModels.swift",
         "Sources/CoreUI/DetailInformationSections.swift",
@@ -2451,9 +2461,15 @@
         "Sources/ProviderJellyfin/JellyfinServerRatings.swift",
         "Sources/ProviderJellyfin/JellyfinClient.swift",
         "Sources/FeatureHomeCore/ItemDetailViewModel.swift",
-        "Sources/FeatureHomeCore/HeroMetadataEnricher.swift"
+        "Sources/FeatureHomeCore/HeroMetadataEnricher.swift",
+        "Sources/FeatureHomeCore/LibraryBrowseViewModel.swift",
+        "Sources/FeatureHomeCore/MediaFolderNavigation.swift",
+        "Sources/AppShelliOS/PlozziOSLibraryView.swift",
+        "Sources/FeatureHome/LibraryBrowseView.swift",
+        "Sources/AppShell/HomeTab.swift",
+        "Sources/FeatureHome/ItemDetailView.swift"
       ],
-      "summary": "Keep provider sign-in, library and music behavior in their tasks. The optional Jellyfin-only server-ratings seam reads same-origin authenticated MDBList Ratings CachedByItemId data without fetching upstream services or running plugin refresh/scripts. Detail enrichment prefers valid nonempty results with fallback on absence/failure; Home consumes already-cached results. No new Plozz token or switch is required, and this API must not be inferred for Emby."
+      "summary": "Keep provider sign-in, library and music behavior in their tasks. Emby CollectionFolder libraries with absent, empty or mixed CollectionType expose recursive Movie/Series Browse and immediate-child Folders, plus supported Recommended rows. This does not imply the same mixed-library classification for Jellyfin. Folders preserves nesting and does not collapse a single-movie folder. Mobile opens a child-library grid; Apple TV routes Emby folders through item details and its children rail rather than the media-share folder wrapper. The library guide explains the common workflow; library customization explains supported tab visibility. The optional Jellyfin-only server-ratings seam reads same-origin authenticated MDBList Ratings CachedByItemId data without fetching upstream services or running plugin refresh/scripts. Detail enrichment prefers valid nonempty results with fallback on absence/failure; Home consumes already-cached results. No new Plozz token or switch is required, and this API must not be inferred for Emby."
     },
     "ProviderPlex": {
       "areas": [
@@ -7860,6 +7876,8 @@
     "Sources/AppShelliOS/PlozziOSLibraryView.swift": {
       "sources": [
         "Sources/AppShelliOS/PlozziOSLibraryView.swift",
+        "Sources/ProviderJellyfin/JellyfinProvider.swift",
+        "Sources/FeatureHomeCore/MediaFolderNavigation.swift",
         "Sources/CoreModels/LibraryPresentationSettings.swift",
         "Sources/CoreModels/LibraryQuery.swift",
         "Sources/CoreModels/MediaProvider.swift",
@@ -7895,7 +7913,7 @@
       ],
       "navigation": "Choose an enabled library or All Libraries from mobile navigation.",
       "experience": "Browse its visible tabs and rows, filter video titles, open collections/playlists, or recover an empty presentation.",
-      "conditions": "iPhone/iPad. No Apple TV letter rail is exposed. All Libraries needs more than one eligible non-music library; music-library browsing is not supplied here. Available modes follow the profile's tab arrangement and source capabilities. The toolbar puts Filter before Sort. Quick filters precede conditional Genre/Year facets; Clear Filters appears only with a selection. Sort By fields and their order come from the provider, so the inventory is a union, not one universal menu. Recommended and collection-member scopes have no sort menu; collection browsing offers Name/Date Added and playlists Name. Ordinary Browse uses provider-supported fields; Your Rating requires Plex and Silo's Critic Rating requires its reported rating capability. Order offers Ascending/Descending; no caller supplies a Default reset. Shared card menus use the root action handler and a navigation router: actions vary by item kind, provider permissions, watchlist membership and resume position. Unaired placeholders have no actions; external discovery titles have no provider watch-state, refresh or download actions. These standalone card lists supply no ordered siblings, so they do not offer Mark Watched Up to Here. Download menu actions use the selected copy and its current transfer state, independently of whether the card draws a download badge. Its own library/Watchlist poster construction does not pass download state, so the cards do not show download badges. Descendant detail and Home destinations have their own records. Search/library results and person-credit shelves do not pass through the universal Watchlist attribution builder; merely inheriting the shared menu does not establish a reachable View on WeTrakr link here.",
+      "conditions": "iPhone/iPad. No Apple TV letter rail is exposed. All Libraries needs more than one eligible non-music library; music-library browsing is not supplied here. Available modes follow the profile's tab arrangement and source capabilities. Emby mixed libraries support Browse, Folders and Recommended: Browse recursively lists movies/shows; Folders lists immediate children. Selecting a folder pushes another library grid through childFolderLibrary and PlozziOSLibraryRoute, retaining account/profile identity without collapsing single-movie folders. Folders has Name sorting and no title filters; its captions use Browse preferences. The toolbar puts Filter before Sort. Quick filters precede conditional Genre/Year facets; Clear Filters appears only with a selection. Sort By fields and their order come from the provider, so the inventory is a union, not one universal menu. Recommended and collection-member scopes have no sort menu; collection browsing offers Name/Date Added and playlists Name. Ordinary Browse uses provider-supported fields; Your Rating requires Plex and Silo's Critic Rating requires its reported rating capability. Order offers Ascending/Descending; no caller supplies a Default reset. Shared card menus use the root action handler and a navigation router: actions vary by item kind, provider permissions, watchlist membership and resume position. Unaired placeholders have no actions; external discovery titles have no provider watch-state, refresh or download actions. These standalone card lists supply no ordered siblings, so they do not offer Mark Watched Up to Here. Download menu actions use the selected copy and its current transfer state, independently of whether the card draws a download badge. Its own library/Watchlist poster construction does not pass download state, so the cards do not show download badges. Descendant detail and Home destinations have their own records. Search/library results and person-credit shelves do not pass through the universal Watchlist attribution builder; merely inheriting the shared menu does not establish a reachable View on WeTrakr link here.",
       "controls": [
         {
           "text": "Recommended",
@@ -7911,6 +7929,10 @@
         },
         {
           "text": "Playlists",
+          "source": "Sources/CoreModels/LibraryPresentationSettings.swift"
+        },
+        {
+          "text": "Folders",
           "source": "Sources/CoreModels/LibraryPresentationSettings.swift"
         },
         {
@@ -8216,6 +8238,10 @@
         },
         {
           "slug": "combined-libraries"
+        },
+        {
+          "slug": "library",
+          "anchor": "browse-an-emby-mixed-content-library"
         }
       ]
     },
@@ -16395,6 +16421,10 @@
     "Sources/FeatureHome/ItemDetailView.swift": {
       "sources": [
         "Sources/FeatureHome/ItemDetailView.swift",
+        "Sources/AppShell/HomeTab.swift",
+        "Sources/FeatureHomeCore/MediaFolderNavigation.swift",
+        "Sources/FeatureHomeCore/ItemDetailViewModel.swift",
+        "Sources/ProviderJellyfin/JellyfinProvider.swift",
         "Sources/CoreModels/HeroCTA.swift",
         "Sources/CoreModels/MediaItem+Trailer.swift",
         "Sources/FeatureHome/DetailHeroView.swift",
@@ -16421,8 +16451,8 @@
       "platforms": [
         "Apple TV"
       ],
-      "navigation": "Open a movie or episode from Apple TV browsing or Search.",
-      "experience": "Play an authorized file/version or open a supported imported title link in its destination app; inspect extras and related titles, or use Watchlist/watched actions. The selected external source uses a destination-specific primary action or Open Link fallback, not built-in playback. The credit rail follows Related and precedes the information sections: Cast & Crew appears when any credit has a crew role, otherwise Cast. The rail is absent without credits.",
+      "navigation": "Open a movie or episode from Apple TV browsing or Search, or select a folder from an Emby mixed library's Folders tab.",
+      "experience": "Play an authorized file/version or open a supported imported title link in its destination app; inspect extras and related titles, or use Watchlist/watched actions. An Emby folder instead exposes its immediate children under Contents, before Extras/Related/cast when available; selecting a child opens its own destination. It does not collapse a single-movie folder or use the media-share folder wrapper. The selected external source uses a destination-specific primary action or Open Link fallback, not built-in playback. The credit rail follows Related and precedes the information sections: Cast & Crew appears when any credit has a crew role, otherwise Cast. The rail is absent without credits.",
       "conditions": "Apple TV. Actions follow media kind, provider support, profile authorization and current library availability. Extras belongs to the selected source: empty rows disappear, failed rows offer Try Again, and choosing a card plays that extra. Source resume support and Plex's device/profile/account/viewer-local fallback determine available extra progress. Extras/trailers do not complete the main title or fan out to peer servers/trackers. Discovery information does not itself supply playback. After eligible videos and cast, the shared information sections follow About, Ratings, Release & Availability, Details, Crew, Playback, omitting unavailable groups or facts. With exactly one rating and no family-guidance tile, Details is promoted beside Ratings before the remaining groups. About is omitted here when already in the header. Spoiler protection can conceal synopsis/scores; Show Ratings reveals the latter. Content Rating requires its classification preference. Series-only Total Seasons and Total Episodes are whole-title catalogue totals, never counts of available or unwatched files. Released replaces Year when a date exists; original title requires a distinct value. Playback facts describe the selected copy/file, not measured output or network speed. Long previews, overflowing groups and service-logo rows expose MORE; selection opens the whole relevant reader. Apple TV readers use remote Back, not the mobile Done control. A ready playing server trailer can expand full screen from the hero via Up; details require focus in the action row and show Up for playback controls when eligible. Home requires Pinned Sidebar and a frontmost visible hero, while other layouts retain ordinary navigation. Full-screen transport is inventoried on HeroTrailerFullscreen; it starts with sound and restores the former preview mute setting on return. This is not a YouTube or watch-history session. The detail play button has a separate held context menu: a selected BDMV version offers the alternative Disc playback behavior, or a source-backed unavailable reason. Play in requires authorized on-demand movies, episodes or videos, excluding external links and disc folders. Plex/Jellyfin/Emby are eligible, as are Silo, IPTV and media-share providers implementing external handoff; shares also require a compatible direct scheme or an available relay. The menu lists installed supported alternatives to the current default and can include Plozz, but not Custom templates. The choice is one-time. Launch separately checks the URL, headers and stream layout, including player-specific conversion compatibility; a listed player does not guarantee every file or converted stream will work. The topmost visible Home/detail surface receives lifecycle refresh requests on either platform. Home refreshes on app foreground return, and in-app returns refresh results after 15 seconds. After 300 seconds away, a series refreshes seasons/episodes while a movie/episode refreshes watch state. Hidden/covered pages, cancelled requests and changed profiles cannot consume another page’s refresh. Shared card menus use the root action handler and a navigation router: actions vary by item kind, provider permissions, watchlist membership and resume position. Unaired placeholders have no actions; external discovery titles have no provider watch-state, refresh or download actions. Mark Watched Up to Here requires the ordered episode context; other cards do not offer it.",
       "controls": [
         {
@@ -16590,6 +16620,10 @@
           "source": "Sources/FeatureHome/DetailHeroView.swift"
         },
         {
+          "text": "Contents",
+          "source": "Sources/FeatureHome/ItemDetailView.swift"
+        },
+        {
           "text": "Extras",
           "source": "Sources/FeatureHome/ExtrasRowView.swift"
         },
@@ -16658,12 +16692,21 @@
         {
           "slug": "library",
           "anchor": "catch-up-after-watching-elsewhere"
+        },
+        {
+          "slug": "library",
+          "anchor": "browse-an-emby-mixed-content-library"
         }
       ]
     },
     "Sources/FeatureHome/LibraryBrowseView.swift": {
       "sources": [
         "Sources/FeatureHome/LibraryBrowseView.swift",
+        "Sources/ProviderJellyfin/JellyfinProvider.swift",
+        "Sources/FeatureHomeCore/MediaFolderNavigation.swift",
+        "Sources/AppShell/HomeTab.swift",
+        "Sources/FeatureHome/ItemDetailView.swift",
+        "Sources/FeatureHomeCore/ItemDetailViewModel.swift",
         "Sources/CoreModels/LibraryPresentationSettings.swift",
         "Sources/CoreModels/LibraryQuery.swift",
         "Sources/CoreModels/MediaProvider.swift",
@@ -16698,7 +16741,7 @@
       ],
       "navigation": "Open an enabled library or All Libraries on Apple TV, then choose a visible tab.",
       "experience": "Browse/filter titles, choose collections/playlists, jump by letter, or restore hidden rows.",
-      "conditions": "Apple TV. Letter navigation requires Name sorting and enough rows; combined/deep results are loaded as supported. Tabs follow the profile's arrangement and source capabilities, followed by Browse Files when supported, Filter and Sort. Quick filters precede conditional Genre/Year facets; Clear Filters appears only with a selection. Sort By fields and their order come from the provider, so the inventory is a union, not one universal menu. Recommended and collection-member scopes have no sort menu; collection browsing offers Name/Date Added and playlists Name. Ordinary Browse uses provider-supported fields; Your Rating requires Plex and Silo's Critic Rating requires its reported rating capability. Order offers Ascending/Descending; no caller supplies a Default reset. Shared card menus use the root action handler and a navigation router: actions vary by item kind, provider permissions, watchlist membership and resume position. Unaired placeholders have no actions; external discovery titles have no provider watch-state, refresh or download actions. These standalone card lists supply no ordered siblings, so they do not offer Mark Watched Up to Here. The shared card context menu does not include View on WeTrakr on Apple TV; its QR link belongs to the separately inventoried title-information destination.",
+      "conditions": "Apple TV. Letter navigation requires Name sorting and enough rows; combined/deep results are loaded as supported. Tabs follow the profile's arrangement and source capabilities, followed by Browse Files when supported, Filter and Sort. Emby mixed libraries support recursive movie/show Browse, immediate-child Folders and Recommended. Folders has Name sorting and no title filters, with Browse caption preferences. Its selected folder passes through HomeTab's ordinary item route into ItemDetailView and a children rail loaded by ItemDetailViewModel/JellyfinProvider, not the mobile child-library grid or the media-share wrapper. Single-movie folders are not collapsed. Quick filters precede conditional Genre/Year facets; Clear Filters appears only with a selection. Sort By fields and their order come from the provider, so the inventory is a union, not one universal menu. Recommended and collection-member scopes have no sort menu; collection browsing offers Name/Date Added and playlists Name. Ordinary Browse uses provider-supported fields; Your Rating requires Plex and Silo's Critic Rating requires its reported rating capability. Order offers Ascending/Descending; no caller supplies a Default reset. Shared card menus use the root action handler and a navigation router: actions vary by item kind, provider permissions, watchlist membership and resume position. Unaired placeholders have no actions; external discovery titles have no provider watch-state, refresh or download actions. These standalone card lists supply no ordered siblings, so they do not offer Mark Watched Up to Here. The shared card context menu does not include View on WeTrakr on Apple TV; its QR link belongs to the separately inventoried title-information destination.",
       "controls": [
         {
           "text": "Recommended",
@@ -16714,6 +16757,10 @@
         },
         {
           "text": "Playlists",
+          "source": "Sources/CoreModels/LibraryPresentationSettings.swift"
+        },
+        {
+          "text": "Folders",
           "source": "Sources/CoreModels/LibraryPresentationSettings.swift"
         },
         {
@@ -17013,6 +17060,10 @@
         {
           "slug": "customize-libraries",
           "anchor": "arrange-library-tabs"
+        },
+        {
+          "slug": "library",
+          "anchor": "browse-an-emby-mixed-content-library"
         }
       ]
     },
@@ -17024,7 +17075,7 @@
         "Sources/AppShell/SearchTab.swift"
       ],
       "omitKind": "shared-component",
-      "omitReason": "Folder route wraps LibraryBrowseView with a share library/container. Its actual file-browse controls are inventoried on LibraryBrowseView; no duplicate constant folder names are invented."
+      "omitReason": "Apple TV's media-share folder route wraps LibraryBrowseView with a share library/container; its file-browse controls are inventoried there. HomeTab does not pass browsingKind for ordinary Emby folders, so those use ItemDetailView's children rail instead. Mobile Emby folders use PlozziOSLibraryView's child-library grid, not this wrapper. No constant folder names are invented."
     },
     "Sources/FeatureHome/NativeLibraryGrid.swift": {
       "sources": [
@@ -20004,6 +20055,8 @@
       "sources": [
         "Sources/FeatureLiveTV/LiveTVSetupWelcome.swift",
         "Sources/FeatureLiveTV/LiveTVPrototypeView.swift",
+        "Sources/FeatureLiveTV/LiveTVSourcesView.swift",
+        "Sources/FeatureLiveTV/LiveTVSourceAccessGate.swift",
         "Sources/CoreUI/CardStyleEnvironment.swift",
         "Sources/CoreUI/LiquidGlassCardStyle.swift",
         "Sources/CoreUI/SettingsCardButtonStyle.swift",
@@ -20014,8 +20067,7 @@
         "Sources/CoreUI/SettingsRowFocusStyle.swift",
         "Sources/FeatureLiveTV/LiveTVAutomaticChannelsState.swift",
         "Sources/CoreUI/TextTierStyle.swift",
-        "Sources/CoreUI/ThemePalette.swift",
-        "Sources/FeatureLiveTV/LiveTVPreparationProgressView.swift"
+        "Sources/CoreUI/ThemePalette.swift"
       ],
       "platforms": [
         "Apple TV",
@@ -20024,50 +20076,22 @@
       ],
       "navigation": "Open Live TV with no configured playlist/server sources and no loaded channels, after initial loading and higher-priority error/approval states resolve.",
       "experience": "Connect an IPTV provider, choose a media server, or open Plozz channel management for an automatic or custom library lineup.",
-      "conditions": "All platforms. The three cards are IPTV provider, Media server and, when library management is available, Plozz channels. Apple TV also shows action captions Connect provider, Choose server and Enable channels/Manage channels; mobile cards omit those action captions. Enable Plozz channels/Manage Plozz channels are accessibility labels, not the visible settings toggle. The library card opens management; Auto-create channels from your libraries there controls the lineup. Server status/retry follows enrollment failures. This welcome path supplies no retryLibrary callback, so its Retry Plozz channels branch is not shown; the channel-management page has its own recovery actions.",
+      "conditions": "All platforms share the same setup labels. Apple TV's wide layout splits Set up Live TV across two lines but keeps its full accessibility label. M3U playlist or Xtream opens the wired IPTV-account connection router, with a standalone editor fallback when that router is absent. Jellyfin, Emby, Plex opens connected-server setup. The library choice requires both library service and history dependencies: it reads Automatically generate channels from your libraries until automatic channels are enabled, then Manage Plozz channels. It opens management, not the enabling toggle; Auto-create channels from your libraries there controls the lineup. Enforced Kids profiles require the parental access gate for management. Authorization/content guidance follows the choices, then conditional automatic-channel and server enrollment feedback. The automatic-channel empty view normally takes priority; enrollment failures can leave its nonworking empty/error feedback on this welcome instead. isInitialCatalogLoading prevents the welcome during automatic preparation, so Preparing Plozz channels and the nested preparation stages/Waiting for server are not reachable here. Retry follows server enrollment failures. This caller supplies no retryLibrary callback, so its Retry Plozz channels branch is unreachable too.",
       "controls": [
         {
-          "text": "Live TV",
+          "text": "Set up Live TV",
           "source": "Sources/FeatureLiveTV/LiveTVSetupWelcome.swift"
         },
         {
-          "text": "Add your channels",
+          "text": "M3U playlist or Xtream",
           "source": "Sources/FeatureLiveTV/LiveTVSetupWelcome.swift"
         },
         {
-          "text": "Experimental",
+          "text": "Jellyfin, Emby, Plex",
           "source": "Sources/FeatureLiveTV/LiveTVSetupWelcome.swift"
         },
         {
-          "text": "IPTV provider",
-          "source": "Sources/FeatureLiveTV/LiveTVSetupWelcome.swift"
-        },
-        {
-          "text": "Connect provider",
-          "source": "Sources/FeatureLiveTV/LiveTVSetupWelcome.swift"
-        },
-        {
-          "text": "Media server",
-          "source": "Sources/FeatureLiveTV/LiveTVSetupWelcome.swift"
-        },
-        {
-          "text": "Choose server",
-          "source": "Sources/FeatureLiveTV/LiveTVSetupWelcome.swift"
-        },
-        {
-          "text": "Plozz channels",
-          "source": "Sources/FeatureLiveTV/LiveTVSetupWelcome.swift"
-        },
-        {
-          "text": "Enable channels",
-          "source": "Sources/FeatureLiveTV/LiveTVSetupWelcome.swift"
-        },
-        {
-          "text": "Manage channels",
-          "source": "Sources/FeatureLiveTV/LiveTVSetupWelcome.swift"
-        },
-        {
-          "text": "Enable Plozz channels",
+          "text": "Automatically generate channels from your libraries",
           "source": "Sources/FeatureLiveTV/LiveTVSetupWelcome.swift"
         },
         {
@@ -20075,26 +20099,38 @@
           "source": "Sources/FeatureLiveTV/LiveTVSetupWelcome.swift"
         },
         {
-          "text": "Retry",
+          "text": "Connect channels you are authorized to access. Plozz does not provide TV content or channel subscriptions.",
           "source": "Sources/FeatureLiveTV/LiveTVSetupWelcome.swift"
+        },
+        {
+          "text": "No Plozz channels yet",
+          "source": "Sources/FeatureLiveTV/LiveTVAutomaticChannelsState.swift"
+        },
+        {
+          "text": "Plozz channels need attention",
+          "source": "Sources/FeatureLiveTV/LiveTVAutomaticChannelsState.swift"
         },
         {
           "text": "Checking Live TV access...",
           "source": "Sources/FeatureLiveTV/LiveTVSetupWelcome.swift"
         },
         {
-          "text": "Preparing Plozz channels",
-          "source": "Sources/FeatureLiveTV/LiveTVAutomaticChannelsState.swift"
-        },
-        {
-          "text": "Waiting for server",
-          "source": "Sources/FeatureLiveTV/LiveTVPreparationProgressView.swift"
+          "text": "Retry",
+          "source": "Sources/FeatureLiveTV/LiveTVSetupWelcome.swift"
         }
       ],
       "documents": [
         {
           "slug": "live-tv",
-          "anchor": "make-channels-from-your-libraries"
+          "anchor": "add-iptv"
+        },
+        {
+          "slug": "live-tv",
+          "anchor": "use-a-connected-server"
+        },
+        {
+          "slug": "library-channels",
+          "anchor": "start-with-automatic-channels"
         }
       ]
     },
@@ -27254,6 +27290,7 @@
         "Sources/FeatureSettings/CardCaptionCustomizationContent.swift",
         "Sources/CoreUI/CollectionCoverLayoutPicker.swift",
         "Sources/CoreModels/LibraryPresentationSettings.swift",
+        "Sources/FeatureHomeCore/LibraryBrowseViewModel.swift",
         "Sources/CoreModels/CollectionCoverLayout.swift",
         "Sources/CoreUI/ContentStateView.swift",
         "Sources/CoreUI/LiftableReorderList.swift",
@@ -27278,12 +27315,8 @@
       ],
       "navigation": "Open Settings > Screens & Navigation > Libraries.",
       "experience": "Arrange library tabs and Recommended rows, edit collection covers, customize labels, or restore navigation/row defaults.",
-      "conditions": "All platforms. Music and provider/library capabilities affect available tabs/rows; hiding everything yields a recoverable no-visible-rows state rather than a permission boundary. Page appearance contains Recommended Page logo/text size on Apple TV only, then Customize labels on both platforms. Its Page picker offers Recommended, Browse, Collections, Playlists only. Recommended has Default with On/Off/Mixed and a Continue Watching override with Use default/On/Off; the other pages have Card labels with On/Off. Titles inside collections/playlists use Browse. Apple TV cycles row choices on selection; mobile uses a picker.",
+      "conditions": "All platforms. Library Navigation lists Recommended, Browse, Collections, Playlists and Folders in the saved order, with hide/show/move controls and Reset Navigation. Each library exposes only supported modes; Browse remains the fallback if all its supported alternatives are hidden. Emby mixed libraries support Browse/Folders/Recommended. Page appearance contains Recommended Page logo/text size on Apple TV only, then Customize labels on both platforms. Its Page picker offers Recommended, Browse, Collections, Playlists only; Folders and titles inside collections/playlists use Browse captions. Recommended has Default with On/Off/Mixed and a Continue Watching override with Use default/On/Off; the other pages have Card labels with On/Off. The following enabled non-share video/library list includes mixed libraries. Their Recommended rows are editable, but Collection covers appears only for collection directories or capable movie/series libraries, not mixed libraries. Hiding every Recommended row produces a recoverable no-visible-rows state rather than an access boundary. Apple TV cycles row cover choices on selection; mobile uses a picker.",
       "controls": [
-        {
-          "text": "Covers",
-          "source": "Sources/CoreUI/CollectionCoverLayoutPicker.swift"
-        },
         {
           "text": "Libraries",
           "source": "Sources/FeatureSettings/LibraryPresentationSettingsView.swift"
@@ -27293,12 +27326,80 @@
           "source": "Sources/FeatureSettings/LibraryPresentationSettingsView.swift"
         },
         {
+          "text": "Recommended",
+          "source": "Sources/CoreModels/LibraryPresentationSettings.swift"
+        },
+        {
+          "text": "Browse",
+          "source": "Sources/CoreModels/LibraryPresentationSettings.swift"
+        },
+        {
+          "text": "Collections",
+          "source": "Sources/CoreModels/LibraryPresentationSettings.swift"
+        },
+        {
+          "text": "Playlists",
+          "source": "Sources/CoreModels/LibraryPresentationSettings.swift"
+        },
+        {
+          "text": "Folders",
+          "source": "Sources/CoreModels/LibraryPresentationSettings.swift"
+        },
+        {
+          "text": "Hidden",
+          "source": "Sources/FeatureSettings/LibraryPresentationSettingsView.swift"
+        },
+        {
+          "text": "No hidden tabs",
+          "source": "Sources/FeatureSettings/LibraryPresentationSettingsView.swift"
+        },
+        {
+          "text": "Hide",
+          "source": "Sources/CoreUI/LiftableReorderList.swift"
+        },
+        {
+          "text": "Show",
+          "source": "Sources/CoreUI/LiftableReorderList.swift"
+        },
+        {
+          "text": "Move Up",
+          "source": "Sources/CoreUI/LiftableReorderList.swift"
+        },
+        {
+          "text": "Move Down",
+          "source": "Sources/CoreUI/LiftableReorderList.swift"
+        },
+        {
+          "text": "Move to top",
+          "source": "Sources/CoreUI/LiftableReorderList.swift"
+        },
+        {
+          "text": "Move to bottom",
+          "source": "Sources/CoreUI/LiftableReorderList.swift"
+        },
+        {
+          "text": "Reset Navigation",
+          "source": "Sources/FeatureSettings/LibraryPresentationSettingsView.swift"
+        },
+        {
           "text": "Page appearance",
           "source": "Sources/FeatureSettings/LibraryPresentationSettingsView.swift"
         },
         {
           "text": "Recommended Page",
           "source": "Sources/FeatureSettings/LibraryPresentationSettingsView.swift"
+        },
+        {
+          "text": "Logo size",
+          "source": "Sources/FeatureSettings/HeroLogoSizeControl.swift"
+        },
+        {
+          "text": "Text size",
+          "source": "Sources/FeatureSettings/HeroLogoSizeControl.swift"
+        },
+        {
+          "text": "Default",
+          "source": "Sources/FeatureSettings/HeroLogoSizeControl.swift"
         },
         {
           "text": "Customize labels",
@@ -27357,52 +27458,20 @@
           "source": "Sources/FeatureSettings/CardAppearanceControls.swift"
         },
         {
+          "text": "No libraries available.",
+          "source": "Sources/FeatureSettings/LibraryPresentationSettingsView.swift"
+        },
+        {
+          "text": "Some libraries couldn't be loaded.",
+          "source": "Sources/FeatureSettings/LibraryPresentationSettingsView.swift"
+        },
+        {
           "text": "Try Again",
-          "source": "Sources/FeatureSettings/LibraryPresentationSettingsView.swift"
-        },
-        {
-          "text": "Reset Navigation",
-          "source": "Sources/FeatureSettings/LibraryPresentationSettingsView.swift"
-        },
-        {
-          "text": "Recommended Page Rows",
-          "source": "Sources/FeatureSettings/LibraryPresentationSettingsView.swift"
-        },
-        {
-          "text": "Continue Watching",
-          "source": "Sources/FeatureSettings/LibraryPresentationSettingsView.swift"
-        },
-        {
-          "text": "Recently Added",
-          "source": "Sources/FeatureSettings/LibraryPresentationSettingsView.swift"
-        },
-        {
-          "text": "Reset Rows",
-          "source": "Sources/FeatureSettings/LibraryPresentationSettingsView.swift"
-        },
-        {
-          "text": "Hidden",
           "source": "Sources/FeatureSettings/LibraryPresentationSettingsView.swift"
         },
         {
           "text": "Collection covers",
           "source": "Sources/FeatureSettings/LibraryPresentationSettingsView.swift"
-        },
-        {
-          "text": "Recommended",
-          "source": "Sources/CoreModels/LibraryPresentationSettings.swift"
-        },
-        {
-          "text": "Browse",
-          "source": "Sources/CoreModels/LibraryPresentationSettings.swift"
-        },
-        {
-          "text": "Collections",
-          "source": "Sources/CoreModels/LibraryPresentationSettings.swift"
-        },
-        {
-          "text": "Playlists",
-          "source": "Sources/CoreModels/LibraryPresentationSettings.swift"
         },
         {
           "text": "Auto",
@@ -27417,6 +27486,18 @@
           "source": "Sources/CoreModels/CollectionCoverLayout.swift"
         },
         {
+          "text": "Recommended Page Rows",
+          "source": "Sources/FeatureSettings/LibraryPresentationSettingsView.swift"
+        },
+        {
+          "text": "Continue Watching",
+          "source": "Sources/FeatureSettings/LibraryPresentationSettingsView.swift"
+        },
+        {
+          "text": "Recently Added",
+          "source": "Sources/FeatureSettings/LibraryPresentationSettingsView.swift"
+        },
+        {
           "text": "Details",
           "source": "Sources/CoreUI/ContentStateView.swift"
         },
@@ -27425,44 +27506,16 @@
           "source": "Sources/CoreUI/ContentStateView.swift"
         },
         {
-          "text": "Hide",
-          "source": "Sources/CoreUI/LiftableReorderList.swift"
+          "text": "Reset Rows",
+          "source": "Sources/FeatureSettings/LibraryPresentationSettingsView.swift"
         },
         {
-          "text": "Show",
-          "source": "Sources/CoreUI/LiftableReorderList.swift"
-        },
-        {
-          "text": "Move Up",
-          "source": "Sources/CoreUI/LiftableReorderList.swift"
-        },
-        {
-          "text": "Move Down",
-          "source": "Sources/CoreUI/LiftableReorderList.swift"
-        },
-        {
-          "text": "Move to top",
-          "source": "Sources/CoreUI/LiftableReorderList.swift"
-        },
-        {
-          "text": "Move to bottom",
-          "source": "Sources/CoreUI/LiftableReorderList.swift"
+          "text": "Covers",
+          "source": "Sources/CoreUI/CollectionCoverLayoutPicker.swift"
         },
         {
           "text": "Back",
           "source": "Sources/CoreUI/SettingsPageHeader.swift"
-        },
-        {
-          "text": "Logo size",
-          "source": "Sources/FeatureSettings/HeroLogoSizeControl.swift"
-        },
-        {
-          "text": "Text size",
-          "source": "Sources/FeatureSettings/HeroLogoSizeControl.swift"
-        },
-        {
-          "text": "Default",
-          "source": "Sources/FeatureSettings/HeroLogoSizeControl.swift"
         }
       ],
       "documents": [
@@ -30829,6 +30882,8 @@
     "Sources/FeatureHomeCore/UpcomingView.swift": {
       "sources": [
         "Sources/FeatureHomeCore/UpcomingView.swift",
+        "Sources/CoreModels/NavigationContentAvailability.swift",
+        "Sources/CoreModels/MediaItem.swift",
         "Sources/FeatureHomeCore/UpcomingWeekCalendar.swift",
         "Sources/FeatureHomeCore/UpcomingFeedModel.swift",
         "Sources/FeatureHomeCore/UpcomingFeedCache.swift",
@@ -30851,8 +30906,8 @@
         "iPad"
       ],
       "navigation": "Choose Upcoming in Apple TV or iPhone/iPad navigation. Show hidden shortcuts under Settings > Screens & Navigation > App navigation > Hide or Reorder Navigation. Home's Coming Soon See all card on TV, or its heading chevron on mobile, opens this calendar rather than HomeRowBrowseView.",
-      "experience": "Open announced episodes and digital movie releases for Watching titles, saved movies/shows and this profile's own pending/approved movie/show requests on the selected Seerr connection. Apple TV's week strip changes the displayed week independently of the selected date; choosing a day moves to that agenda date. Use Calendar for a longer jump, narrow results, hide titles or retry failed sources.",
-      "conditions": "Apple TV displays Today through 90 days ahead. UpcomingTVAgenda embeds UpcomingWeekCalendar above the releases even during empty/loading/error states; dates and week arrows outside the interval are disabled. Selecting a day requests scrolling and focus at the first release on or after it; if none exists, the header regains focus. Calendar opens a separate month sheet, whose chosen date is applied on dismissal. Mobile retains 30 days of history as well: deliberate pull past Today reveals earlier dates, a short pull returns to Today, and reselecting Upcoming returns there. A regular mobile layout at least 800 points wide and 500 high can show an inline hideable month calendar; narrower layouts use a popover. Watching includes history-bearing shows and in-progress movies. Dates do not grant playback. Automatic visibility needs eligible video content, saved titles or Seerr; explicit Show overrides. Coming Soon shares hidden titles but not calendar filters.",
+      "experience": "Open announced episodes and digital movie releases for Watching titles, saved movies/shows and this profile's own pending/approved movie/show requests on the selected Seerr connection. Apple TV's week strip changes the displayed week independently of the selected date; choosing a day moves to that agenda date. Open Calendar for a longer jump on TV or a narrow mobile layout; on wide iPad, choose a day in the already-visible inline calendar. Narrow results, hide titles or retry failed sources.",
+      "conditions": "Apple TV displays Today through 90 days ahead. UpcomingTVAgenda embeds UpcomingWeekCalendar above the releases even during empty/loading/error states; dates and week arrows outside the interval are disabled. Selecting a day requests scrolling and focus at the first release on or after it; if none exists, the header regains focus. Calendar opens a separate month sheet, whose chosen date is applied on dismissal. Mobile retains 30 days of history as well: deliberate pull past Today reveals earlier dates, a short pull returns to Today, and reselecting Upcoming returns there. A regular mobile layout at least 800 points wide and 500 high starts with the inline month calendar visible. Its calendar button toggles Hide calendar/Show calendar instead of opening a popover; narrower layouts use Calendar to open the popover. Watching includes history-bearing shows even when caught up, and in-progress movies; mere library ownership does not add untouched shows. Dates do not grant playback. Automatic visibility follows eligible enabled video libraries, saved movie/show titles or Seerr; unresolved non-IPTV/non-Subsonic servers and remembered libraries preserve navigation during discovery/outages. Explicit Show overrides automatic hiding; an empty release result alone does not hide navigation. Coming Soon shares hidden titles but not calendar filters.",
       "controls": [
         {
           "text": "Upcoming",

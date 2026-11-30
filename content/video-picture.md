@@ -36,6 +36,6 @@ Choose Standard or Animation yourself if the metadata leads to the wrong choice.
 
 Enhancement needs AetherEngine, supported hardware, and a larger display. HDR and 4K are not enhanced. It does not apply to Apple's native player or another player app. Choose Off to compare the original appearance.
 
-Settings apply to new playback, including Live TV. During eligible seekable video, **More > Upscaling** on Apple TV or **Upscaling** in **Playback options**/**Playback settings** on mobile changes only the current session. Playback reloads around your position; this is not an instant comparison. Live TV, disc menus, separate-audio videos, and some share connections do not offer that switch.
+Settings apply to new playback, including Live TV. During playback, **More > Upscaling** on Apple TV or **Upscaling** in **Playback options**/**Playback settings** on mobile changes upscaling without changing your saved default. Playback reloads around your position; this is not an instant comparison. Live TV, disc menus, separate-audio videos, and some share connections do not offer that switch.
 
 If **Couldn't change upscaling** appears, choose **OK**, then try again or reopen the video.

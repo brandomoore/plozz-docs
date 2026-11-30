@@ -1,17 +1,17 @@
 # IPTV and Live TV
 
-Watch IPTV, server TV, or scheduled channels from your library. Live TV is experimental.
+Watch IPTV, server TV, or scheduled channels from your library.
 
 ## Add IPTV
 
-1. Choose **IPTV** during setup. Later, open Live TV's **TV Sources** on Apple TV or **More > TV Sources** on iPhone/iPad, then **IPTV provider**. **Settings > Live TV > Add TV Source > IPTV provider** also opens setup.
+1. Choose **IPTV** during setup, or **M3U playlist or Xtream** on the empty Live TV page. Later, open **TV Sources** on Apple TV or **More > TV Sources** on iPhone/iPad, then **IPTV provider**. **Settings > Live TV > Add TV Source > IPTV provider** also opens setup.
 2. Under **Connection type**, choose **Playlist** and enter **Playlist URL** for M3U, or **Xtream** for your server, username, and password.
 3. Enter your provider's XMLTV address in **EPG URL (optional)**. Playlist-declared guides or Xtream listings can load automatically. **Advanced options** adds guide URLs, playlist authentication, and separate playlist/stream and guide headers. Guide headers apply only to the first guide URL's server; leave them empty to use playlist credentials.
 4. Choose **Connect**, then **Live TV**. Channels may appear before listings; [check guide progress](/live-tv-channels/#wait-for-an-iptv-guide).
 
 On iPhone/iPad, **Choose playlist file** imports M3U from Files; reimport to update it. **Use URL instead** returns to a web address. [Live TV source sync](/profiles-and-sync/#sync-live-tv-deliberately) differs.
 
-Plozz supplies no channels or subscriptions. If import fails, use a direct M3U link, not a web page. Prefer HTTPS.
+Plozz supplies no channels or subscriptions. Use authorized sources and prefer HTTPS. For failed imports, check for a direct M3U link, not a web page.
 
 ## Find on-demand titles
 
@@ -33,7 +33,7 @@ Provider-supported formats can override this choice; direct links keep their sup
 
 ## Use a connected server
 
-In **TV Sources > Media server**, select a connected Jellyfin, Emby, or Plex server enabled for this Plozz profile. Choose **Add channels** when offered. **Add guide only** supplies listings without playback for that connection.
+Choose **Jellyfin, Emby, Plex** on the empty Live TV page, or **TV Sources > Media server** later. Select a connected server enabled for this profile, then **Add channels**. **Add guide only**, when offered, supplies listings without playback.
 
 Server permissions and subscription requirements apply. Silo has no native Live TV.
 
@@ -71,7 +71,7 @@ Under a standalone playlist in **TV Sources**, use **Check channel availability*
 
 ## Stop unexpected channel previews
 
-On Apple TV, the first-use prompt offers **Turn on previews** or **Keep previews off**.
+Apple TV's first-use prompt offers **Turn on previews** or **Keep previews off**.
 
 On Apple TV, **Settings > Live TV > Guide preferences > Auto preview** plays the focused channel as you browse. **Keep watching while browsing** keeps the watched channel instead of changing previews; it requires Auto preview.
 
@@ -79,8 +79,8 @@ On both platforms, **Preview after watching** keeps a channel behind the guide a
 
 ## Make channels from your libraries
 
-Open **TV Sources > Plozz channels** to build a scheduled lineup from accessible Plex, Jellyfin, Emby, or Silo libraries. This does not use IPTV or network shares.
+Open **TV Sources > Plozz channels** to schedule accessible Plex, Jellyfin, Emby, or Silo videos, not IPTV or network shares.
 
-[Create channels from your library](/library-channels/) explains automatic lineups, custom ordering and rules, previewing schedules, and optional watch-history updates.
+[Create library channels](/library-channels/) explains automatic lineups, custom rules, schedule previews, and watch-history choices.
 
-For channel controls, see [rewind and buffering](/platform-controls/#live-tv-remote-controls-and-rewind), [audio and **Volume Boost**](/audio/#make-a-quiet-video-louder), or [Troubleshooting](/troubleshooting/).
+See [rewind and buffering](/platform-controls/#live-tv-remote-controls-and-rewind), [audio and **Volume Boost**](/audio/#make-a-quiet-video-louder), or [Troubleshooting](/troubleshooting/).
