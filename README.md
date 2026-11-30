@@ -263,7 +263,7 @@ The footer date and publishing metadata will accurately describe the restored co
 ## Brand assets
 
 The docs header and mobile guide menu use `public/plozz-wordmark.svg`, and the
-favicon and homepage use the square `public/logo.svg`. Both are local copies of
+favicon uses the square `public/logo.svg`. Both are local copies of
 the approved plozz.app artwork from website commit `c01db771e1c159bb7053ab68f59bafb92178cc24`.
 The wordmark links to the docs home, not the marketing site. Manrope is bundled
 under the SIL Open Font License in `public/font-license.txt`. Reader pages make

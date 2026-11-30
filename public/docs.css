@@ -194,12 +194,9 @@ article [id] { scroll-margin-top: calc(var(--header-height) + 28px); }
 
 .home-article { max-width: 1040px; margin-inline: auto; }
 .home-intro { margin-bottom: clamp(32px, 4vw, 56px); }
-.home-cover { display: flex; align-items: center; gap: clamp(16px, 2.5vw, 36px); }
-.home-cover h1 { margin: 0 0 10px; font-size: clamp(36px, 4vw, 58px); font-weight: 600; letter-spacing: -.038em; line-height: 1.12; }
-.home-cover .article-lead { max-width: 46ch; text-wrap: pretty; }
-.home-cover p { margin: 0; }
-.home-mark { flex: none; }
-.home-mark img { display: block; width: clamp(64px, 7vw, 96px); height: auto; border-radius: var(--radius-surface); }
+.home-intro h1 { margin: 0 0 10px; font-size: clamp(36px, 4vw, 58px); font-weight: 600; letter-spacing: -.038em; line-height: 1.12; }
+.home-intro .article-lead { max-width: 46ch; text-wrap: pretty; }
+.home-intro p { margin: 0; }
 .home-routes { display: flex; flex-wrap: wrap; gap: 0 32px; border-block: 1px solid var(--line); margin-top: 28px; padding-block: 6px; }
 .home-routes a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; font-weight: 600; text-decoration: none; }
 .home-routes .icon:first-child { color: var(--muted); }
@@ -369,8 +366,6 @@ body:has(.search-dialog[open]) .search-trigger { opacity: 0; }
   .header-inner { gap: 8px; }
   .get-app { font-size: 12px; padding: 8px 10px; }
   .brand-divider { display: none; }
-  .home-cover { flex-direction: column; align-items: flex-start; }
-  .home-mark img { width: 52px; border-radius: var(--radius-control); }
   .home-routes { display: grid; }
   .home-routes .icon:last-child { margin-inline-start: auto; }
   .related-guides > div { grid-template-columns: 1fr; }

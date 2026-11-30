@@ -86,7 +86,7 @@ function homepage() {
   const bookmarks = [{ id: 'get-started', title: setup.title, href: setupPath },
     ...setup.sections.map(({ id, title }) => ({ id, title, href: `${setupPath}#${id}` }))];
   return `<article class="home-article"><header class="home-intro">
-    <div class="home-cover"><div class="home-mark" aria-hidden="true"><img src="${iconUrl}" alt="" width="96" height="96"></div><div><h1>${homeTitle}</h1><div class="article-lead"><p>${e(setup.introText)}</p></div></div></div>
+    <h1>${homeTitle}</h1><div class="article-lead"><p>${e(setup.introText)}</p></div>
     <nav class="home-routes" aria-label="Common tasks"><a href="${setupPath}">${icon('connect')}${e(setup.title)}${icon('arrow')}</a><a href="${formatsUrl}">${icon('playback')}Formats &amp; compatibility${icon('external')}</a>${help ? `<a href="${pagePath(help.slug)}">${icon('help')}${e(help.title)}${icon('arrow')}</a>` : ''}</nav>
   </header>${bookmarks.map(({ id, title, href }) => `<a class="setup-bookmark" id="${id}" href="${href}">Open guide: ${e(title)}</a>`).join('')}${directory()}</article>`;
 }

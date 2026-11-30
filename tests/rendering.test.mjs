@@ -142,6 +142,7 @@ test('the shared design preserves every guide, anchor, article date and searchab
   assert.match(home, /id="find-a-setting" href="\/getting-started\/#find-a-setting"/);
   assert.equal([...home.matchAll(/class="topic-card"/g)].length, 6);
   const intro = home.match(/<header class="home-intro">([\s\S]*?)<\/header>/)[1];
+  assert.doesNotMatch(intro, /\/logo\.svg\b/);
   assert.match(intro, /href="\/getting-started\/"/);
   assert.match(intro, /href="https:\/\/plozz\.app\/formats"/);
   assert.match(intro, /href="\/troubleshooting\/"/);
