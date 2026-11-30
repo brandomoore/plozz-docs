@@ -74,6 +74,9 @@ test('the shared design preserves every guide, anchor, article date and searchab
     const tokens = markdown.parse(readFileSync(resolve(ROOT, 'content', page.file), 'utf8'), { article: page.slug });
     const sectionCount = tokens.filter(token => token.type === 'heading_open' && token.tag === 'h2').length;
     const guidePath = pagePath(page.slug);
+    const topicLink = html.match(/<nav class="guide-path"[^>]*>[\s\S]*?<a href="\/#(guides-[^"]+)">([^<]+)<\/a><\/nav>/);
+    assert.equal(topicLink?.[2], escapeHtml(page.section), `Missing topic link in ${page.slug}`);
+    assert(home.includes(`<h3 id="${topicLink[1]}"`), `Broken topic link in ${page.slug}`);
     assert(indexedUrls.has(guidePath), `Unsearchable guide: ${page.slug}`);
     assert.equal([...html.matchAll(/<h1\b/g)].length, 1, page.slug);
     const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
@@ -139,6 +142,7 @@ test('the shared design preserves every guide, anchor, article date and searchab
   assert.match(home, /id="find-a-setting" href="\/getting-started\/#find-a-setting"/);
   assert.equal([...home.matchAll(/class="topic-card"/g)].length, 6);
   const intro = home.match(/<header class="home-intro">([\s\S]*?)<\/header>/)[1];
+  assert.match(intro, /href="\/getting-started\/"/);
   assert.match(intro, /href="https:\/\/plozz\.app\/formats"/);
   assert.match(intro, /href="\/troubleshooting\/"/);
   const directory = home.slice(home.indexOf('<section class="guide-directory"'), home.indexOf('</article>'));

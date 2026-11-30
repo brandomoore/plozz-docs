@@ -165,8 +165,11 @@ and `--radius-surface` for panels and cards. Where rounded edges run alongside
 one another, subtract the full edge inset (including the border) from the
 outer radius so the two curves have the same center.
 
-Article prose uses the reader's system font; headings and navigation use
-Manrope. In the device controls guide, the renderer lays out the diagnostic
+Use charcoal surfaces and neutral text for the reading layout. Reserve the
+wordmark's pale lavender for keyboard focus and small accents; warnings retain
+their own color and label. Article prose uses the reader's system font;
+headings and navigation use Manrope. A guide's breadcrumb links back to its
+topic in the homepage directory. In the device controls guide, the renderer lays out the diagnostic
 labels and their definitions as rows (stacked on phones) and keeps the Live TV
 limit beside the AirPlay instructions. The Markdown remains the source for both.
 

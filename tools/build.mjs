@@ -56,7 +56,7 @@ function navigation(current) {
   return policy.sections.map(section => {
     const members = pages.filter(page => page.section === section);
     if (!members.length) return '';
-    return `<details class="nav-group"${section === activeSection ? ' open' : ''}><summary>${e(section)}<span class="chevron" aria-hidden="true"></span></summary><div class="nav-items">${members.map(page =>
+    return `<details class="nav-group"${section === activeSection ? ' open' : ''}><summary>${icon(sectionInfo[section].icon)}${e(section)}<span class="chevron" aria-hidden="true"></span></summary><div class="nav-items">${members.map(page =>
       `<a href="${pagePath(page.slug)}" data-slug="${page.slug}" data-title="${e(page.title.toLowerCase())}"${page.slug === current ? ' aria-current="page"' : ''}>${e(page.title)}</a>`).join('')}</div></details>`;
   }).join('');
 }
@@ -86,8 +86,8 @@ function homepage() {
   const bookmarks = [{ id: 'get-started', title: setup.title, href: setupPath },
     ...setup.sections.map(({ id, title }) => ({ id, title, href: `${setupPath}#${id}` }))];
   return `<article class="home-article"><header class="home-intro">
-    <div class="home-cover"><div><h1>${homeTitle}</h1><div class="article-lead"><p>${e(setup.introText)}</p></div></div><div class="home-mark" aria-hidden="true"><img src="${iconUrl}" alt="" width="96" height="96"></div></div>
-    <nav class="home-routes" aria-label="Compatibility and help"><a href="${formatsUrl}">${icon('playback')}Formats &amp; compatibility${icon('external')}</a>${help ? `<a href="${pagePath(help.slug)}">${icon('help')}${e(help.title)}${icon('arrow')}</a>` : ''}</nav>
+    <div class="home-cover"><div class="home-mark" aria-hidden="true"><img src="${iconUrl}" alt="" width="96" height="96"></div><div><h1>${homeTitle}</h1><div class="article-lead"><p>${e(setup.introText)}</p></div></div></div>
+    <nav class="home-routes" aria-label="Common tasks"><a href="${setupPath}">${icon('connect')}${e(setup.title)}${icon('arrow')}</a><a href="${formatsUrl}">${icon('playback')}Formats &amp; compatibility${icon('external')}</a>${help ? `<a href="${pagePath(help.slug)}">${icon('help')}${e(help.title)}${icon('arrow')}</a>` : ''}</nav>
   </header>${bookmarks.map(({ id, title, href }) => `<a class="setup-bookmark" id="${id}" href="${href}">Open guide: ${e(title)}</a>`).join('')}${directory()}</article>`;
 }
 function article(page) {
@@ -99,7 +99,8 @@ function article(page) {
   const rest = markdown.renderer.render(tokens.slice(introEnd + 1), markdown.options, {});
   const platforms = page.platforms ? `<ul class="platform-labels" role="list" aria-label="Applies to">${page.platforms.map(platform =>
     `<li>${icon(platformIcons[platform])}${e(platform)}</li>`).join('')}</ul>` : '';
-  const title = `<header class="article-header"><div class="article-context"><p class="eyebrow">${e(page.section)}</p>${platforms}</div>${headingHtml}</header>`;
+  const path = `<nav class="guide-path" aria-label="Breadcrumb"><a href="/#all-guides">Guides</a><span aria-hidden="true">/</span><a href="/#guides-${headingSlug(page.section)}">${e(page.section)}</a></nav>`;
+  const title = `<header class="article-header"><div class="article-context">${path}${platforms}</div>${headingHtml}</header>`;
   return `<article class="article-body">${title}<div class="article-lead">${intro}</div>${page.sections.length > 1 ? contents(page) : ''}<div class="article-prose">${rest}</div></article>`;
 }
 function related(page) {
@@ -134,7 +135,7 @@ ${page ? '' : '<meta name="robots" content="noindex,follow">'}
 <meta property="og:image" content="${socialImage}"><meta property="og:image:alt" content="Plozz media and IPTV player for Apple TV, iPhone and iPad">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${e(title)}"><meta name="twitter:description" content="${e(description)}"><meta name="twitter:image" content="${socialImage}">
 <link rel="stylesheet" href="/docs.css?v=${cssVersion}"><link rel="preload" as="font" type="font/woff2" href="/manrope.woff2" crossorigin>
-<meta name="theme-color" content="#09090b">${structured.length ? `<script type="application/ld+json">${json(structured)}</script>` : ''}</head><body data-search-hash="${searchHash}">
+<meta name="theme-color" content="#101012">${structured.length ? `<script type="application/ld+json">${json(structured)}</script>` : ''}</head><body data-search-hash="${searchHash}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="header-inner"><a class="menu-trigger icon-button" href="/#all-guides" data-open-navigation aria-label="Open guides" aria-haspopup="dialog" aria-controls="docs-navigation-dialog">${icon('menu')}</a>${docsHomeLink}<a class="search-trigger" href="/#all-guides" data-open-search aria-label="Search documentation" aria-haspopup="dialog" aria-controls="docs-search-dialog">${icon('search')}<span>Search documentation</span><kbd>/</kbd></a><div class="header-links"><a href="https://plozz.app" class="website-link">Website${icon('external')}</a>${installLink ? `<a href="${e(installLink)}" class="button primary get-app">Get Plozz${icon('arrow')}</a>` : ''}</div></div></header>
 <div class="docs-shell"><aside class="sidebar" id="docs-sidebar"><p class="sidebar-heading">Guides</p><nav class="sidebar-nav" aria-label="Documentation">${navigation(page?.slug)}</nav>${resources()}</aside>
