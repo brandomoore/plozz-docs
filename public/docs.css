@@ -53,7 +53,8 @@ a > .brand-icon { margin-right: 8px; }
 .brand { display: inline-flex; align-items: center; justify-self: start; gap: 12px; font-size: 21px; font-weight: 700; white-space: nowrap; }
 .brand a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; text-decoration: none; }
 .brand a:hover { text-decoration: underline; }
-.brand img { width: 52px; height: auto; }
+/* Align the wordmark's o and z with the Docs baseline, not the p descender. */
+.brand img { width: 52px; height: auto; transform: translateY(10%); }
 .brand-name { display: none; }
 .brand-docs { gap: 12px; color: var(--text); font-size: 18px; font-weight: 600; letter-spacing: -.025em; }
 .brand-docs::before { content: ""; height: 18px; border-inline-start: 1px solid var(--line); }
