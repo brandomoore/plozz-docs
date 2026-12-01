@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { runInNewContext } from 'node:vm';
 import { pathToFileURL } from 'node:url';
-import { ROOT, readJson, markdown, pagePath, escapeHtml, validateEditorialScope } from '../tools/lib.mjs';
+import { ROOT, readJson, markdown, pagePath, escapeHtml, validateEditorialScope, sha256 } from '../tools/lib.mjs';
 import { diagramReferences, diagramFor } from '../tools/diagrams.mjs';
 import { handleRequest } from '../worker/handler.mjs';
 
@@ -52,6 +52,7 @@ test('the shared design preserves every guide, anchor, article date and searchab
     assert.match(match.snippet, excerpt, query);
   }
   let sharedSocialImage;
+  const wordmarkVersion = sha256(readFileSync(resolve(ROOT, 'public/plozz-wordmark.svg')));
   for (const path of ['404.html', 'index.html', ...pages.map(page => `${page.slug}/index.html`)]) {
     const html = readFileSync(resolve(ROOT, 'dist', path), 'utf8');
     validateEditorialScope(html, path);
@@ -59,7 +60,7 @@ test('the shared design preserves every guide, anchor, article date and searchab
     const brands = [...html.matchAll(/<div class="brand">([\s\S]*?)<\/div>/g)];
     assert.equal(brands.length, 2, `Missing header or menu branding in ${path}`);
     for (const [, brand] of brands) {
-      assert.match(brand, /<a href="https:\/\/plozz\.app\/" aria-label="Plozz homepage"><img src="\/plozz-wordmark\.svg" alt=""[^>]*><span class="brand-name">Plozz<\/span><\/a>/);
+      assert(brand.includes(`<a href="https://plozz.app/" aria-label="Plozz homepage"><img src="/plozz-wordmark.svg?v=${wordmarkVersion}" alt="" width="56" height="29"><span class="brand-name">Plozz</span></a>`), path);
       assert.match(brand, /<a class="brand-docs" href="\/" aria-label="Plozz Docs home">Docs<\/a>/);
     }
     assert.doesNotMatch(html, /\bredact(?:ed|ion)\b|patent|removed for legal reasons/i, path);

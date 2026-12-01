@@ -15,7 +15,8 @@ const displayDate = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone:
 const cssVersion = sha256(readFileSync(resolve(ROOT, 'public/docs.css')));
 const scriptVersion = sha256(readFileSync(resolve(ROOT, 'public/docs.js')));
 const iconUrl = `/logo.svg?v=${sha256(readFileSync(resolve(ROOT, 'public/logo.svg')))}`;
-const brandLinks = '<div class="brand"><a href="https://plozz.app/" aria-label="Plozz homepage"><img src="/plozz-wordmark.svg" alt="" width="64" height="44"><span class="brand-name">Plozz</span></a><a class="brand-docs" href="/" aria-label="Plozz Docs home">Docs</a></div>';
+const wordmarkUrl = `/plozz-wordmark.svg?v=${sha256(readFileSync(resolve(ROOT, 'public/plozz-wordmark.svg')))}`;
+const brandLinks = `<div class="brand"><a href="https://plozz.app/" aria-label="Plozz homepage"><img src="${wordmarkUrl}" alt="" width="56" height="29"><span class="brand-name">Plozz</span></a><a class="brand-docs" href="/" aria-label="Plozz Docs home">Docs</a></div>`;
 // Match plozz.app's content-versioned image URL, not the cached legacy URL.
 const socialImage = 'https://plozz.app/og-image.png?v=783203ae33600ae4';
 const formatsUrl = 'https://plozz.app/formats';
