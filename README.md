@@ -169,15 +169,20 @@ Use charcoal surfaces and neutral text for the reading layout. Reserve the
 wordmark's pale lavender for keyboard focus and small accents; warnings retain
 their own color and label. Article prose uses the reader's system font;
 headings and navigation use Manrope. A guide's breadcrumb links back to its
-topic in the homepage directory. In the device controls guide, the renderer lays out the diagnostic
+topic on the homepage. In the device controls guide, the renderer lays out the diagnostic
 labels and their definitions as rows (stacked on phones) and keeps the Live TV
 limit beside the AirPlay instructions. The Markdown remains the source for both.
 
 ### Navigation and search
 
-The homepage links directly to the formats reference and troubleshooting guide.
-Its topic directory comes from the guide manifest. **Get started** is a guide
-under Connect at `/getting-started/`. Old homepage setup bookmarks forward to
+The homepage leads with **Get started**. **How-to guides** groups direct answers
+for sources, profiles, library layout, and playback, with the formats reference
+alongside. A separate troubleshooting row links by symptom. The sidebar and mobile menu
+keep the full guide list above three bottom links: Format support, Discord, and GitHub.
+The **Setup** group links straight to the connection guides, including **Get started**
+at `/getting-started/`. **Using Plozz** groups the remaining guides by topic and opens
+the current topic. The list scrolls independently unless the viewport is too short.
+Old homepage setup bookmarks forward to
 the corresponding guide section (or offer a link without JavaScript). Keep compatibility details in their
 authoritative guides, not in a second homepage matrix.
 
@@ -192,8 +197,8 @@ horizontally centered panel at header height. Closing returns it to its
 original size. Reduced-motion mode skips the animations. Search loads
 on demand from a same-origin bundle versioned by guide content and paths.
 If the index is unavailable or updating, the dialog explains the problem and
-shows title-only matches. Navigation and the guide directory work without
-JavaScript. Stable heading anchors make reference material useful without
+shows title-only matches. Without JavaScript, the menu and search links lead to
+the current page’s guide navigation. Stable heading anchors make reference material useful without
 creating a thin page for every setting.
 
 Each page has unique titles/descriptions, canonical and social metadata, and
@@ -265,9 +270,16 @@ The footer date and publishing metadata will accurately describe the restored co
 The docs header and mobile guide menu use `public/plozz-wordmark.svg`, and the
 favicon uses the square `public/logo.svg`. Both are local copies of
 the approved plozz.app artwork from website commit `c01db771e1c159bb7053ab68f59bafb92178cc24`.
-The wordmark links to the docs home, not the marketing site. Manrope is bundled
+The wordmark links to [plozz.app](https://plozz.app/); **Docs** links to the documentation homepage. Manrope is bundled
 under the SIL Open Font License in `public/font-license.txt`. Reader pages make
 no third-party font or analytics requests.
+
+UI icons use [Phosphor Core 2.1.1](https://www.npmjs.com/package/@phosphor-icons/core/v/2.1.1),
+the same icon family as plozz.app. Topics use **Fill**; controls, devices, and
+callouts use **Regular**. `tools/phosphor-icons.json` contains just the selected
+SVG paths from the package's `assets/fill` and `assets/regular` directories,
+keyed by filename without `.svg`. The renderer preserves the 256-unit viewBox
+and includes the upstream MIT notice in each generated HTML file.
 
 The monochrome Discord and GitHub paths in `tools/visuals.mjs` come from
 [Simple Icons 13.21.0](https://github.com/simple-icons/simple-icons/tree/13.21.0/icons)

@@ -56,11 +56,11 @@ test('the shared design preserves every guide, anchor, article date and searchab
     const html = readFileSync(resolve(ROOT, 'dist', path), 'utf8');
     validateEditorialScope(html, path);
     assert.match(html, /<link rel="icon" href="\/logo\.svg\?v=[a-f0-9]{64}" type="image\/svg\+xml">/, path);
-    const homeLinks = [...html.matchAll(/<a class="brand" href="\/" aria-label="Plozz Docs home">([\s\S]*?)<\/a>/g)];
-    assert.equal(homeLinks.length, 2, `Missing header or menu home link in ${path}`);
-    for (const [, label] of homeLinks) {
-      assert.match(label, /<img src="\/plozz-wordmark\.svg" alt=""/);
-      assert.match(label, />Docs</);
+    const brands = [...html.matchAll(/<div class="brand">([\s\S]*?)<\/div>/g)];
+    assert.equal(brands.length, 2, `Missing header or menu branding in ${path}`);
+    for (const [, brand] of brands) {
+      assert.match(brand, /<a href="https:\/\/plozz\.app\/" aria-label="Plozz homepage"><img src="\/plozz-wordmark\.svg" alt=""[^>]*><span class="brand-name">Plozz<\/span><\/a>/);
+      assert.match(brand, /<a class="brand-docs" href="\/" aria-label="Plozz Docs home">Docs<\/a>/);
     }
     assert.doesNotMatch(html, /\bredact(?:ed|ion)\b|patent|removed for legal reasons/i, path);
     const socialImage = html.match(/<meta property="og:image" content="([^"]+)">/)?.[1];
@@ -76,7 +76,7 @@ test('the shared design preserves every guide, anchor, article date and searchab
     const guidePath = pagePath(page.slug);
     const topicLink = html.match(/<nav class="guide-path"[^>]*>[\s\S]*?<a href="\/#(guides-[^"]+)">([^<]+)<\/a><\/nav>/);
     assert.equal(topicLink?.[2], escapeHtml(page.section), `Missing topic link in ${page.slug}`);
-    assert(home.includes(`<h3 id="${topicLink[1]}"`), `Broken topic link in ${page.slug}`);
+    assert(home.includes(`id="${topicLink[1]}"`), `Broken topic link in ${page.slug}`);
     assert(indexedUrls.has(guidePath), `Unsearchable guide: ${page.slug}`);
     assert.equal([...html.matchAll(/<h1\b/g)].length, 1, page.slug);
     const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
@@ -105,11 +105,12 @@ test('the shared design preserves every guide, anchor, article date and searchab
     assert.doesNotMatch(html, /id="freshness"|class="source-status"/);
     assert.match(html, /id="docs-search-dialog"[^>]+aria-label="Search documentation"/);
     assert.match(html, /id="docs-navigation-dialog"[^>]+aria-label="Browse guides"/);
-    const resources = [...html.matchAll(/<div class="sidebar-resources">([\s\S]*?)<\/div>/g)];
+    const resources = [...html.matchAll(/<\/nav><nav class="sidebar-resources" aria-label="Resources">([\s\S]*?)<\/nav>/g)];
     assert.equal(resources.length, 2, `Missing desktop/mobile resources in ${page.slug}`);
     for (const [, links] of resources) {
-      assert.match(links, /href="https:\/\/plozz\.app\/discord"><span><svg class="brand-icon" data-brand="discord"/);
-      assert.match(links, /href="https:\/\/github\.com\/brandomoore\/Plozz"><span><svg class="brand-icon" data-brand="github"/);
+      assert.match(links, /href="https:\/\/plozz\.app\/formats"/);
+      assert.match(links, /href="https:\/\/plozz\.app\/discord"><svg class="brand-icon" data-brand="discord"/);
+      assert.match(links, /href="https:\/\/github\.com\/brandomoore\/Plozz"><svg class="brand-icon" data-brand="github"/);
       assert.equal([...links.matchAll(/class="brand-icon"[^>]+aria-hidden="true" focusable="false"/g)].length, 2);
     }
     if (page.platforms) {
@@ -140,13 +141,23 @@ test('the shared design preserves every guide, anchor, article date and searchab
   assert(!home.includes('Install Plozz.'));
   assert.match(home, /id="get-started" href="\/getting-started\/"/);
   assert.match(home, /id="find-a-setting" href="\/getting-started\/#find-a-setting"/);
-  assert.equal([...home.matchAll(/class="topic-card"/g)].length, 6);
-  const intro = home.match(/<header class="home-intro">([\s\S]*?)<\/header>/)[1];
-  assert.doesNotMatch(intro, /\/logo\.svg\b/);
-  assert.match(intro, /href="\/getting-started\/"/);
-  assert.match(intro, /href="https:\/\/plozz\.app\/formats"/);
-  assert.match(intro, /href="\/troubleshooting\/"/);
-  const directory = home.slice(home.indexOf('<section class="guide-directory"'), home.indexOf('</article>'));
-  for (const page of pages) assert(directory.includes(`href="${pagePath(page.slug)}"`));
+  const landing = home.match(/<article class="home-article">([\s\S]*?)<\/article>/)[1];
+  assert.doesNotMatch(landing, /\/logo\.svg\b/);
+  assert.match(landing, /id="all-guides"/);
+  assert.doesNotMatch(landing, /<details\b/);
+  const menus = [...home.matchAll(/<nav class="sidebar-nav"[^>]*>([\s\S]*?)<\/nav>/g)];
+  assert.equal(menus.length, 2);
+  for (const [, menu] of menus) {
+    const setupLinks = menu.match(/<section class="nav-section nav-setup">([\s\S]*?)<\/section>/)[1];
+    assert.doesNotMatch(setupLinks, /<details\b/);
+    assert.deepEqual([...setupLinks.matchAll(/data-slug="([^"]+)"/g)].map(m => m[1]), pages.filter(p => p.section === 'Connect').map(p => p.slug));
+    assert.deepEqual([...menu.matchAll(/<a href="([^"]+)"/g)].map(m => m[1]).sort(), pages.map(p => pagePath(p.slug)).sort());
+  }
+  const visible = landing.replace(/<a class="setup-bookmark"[^>]*>[^<]*<\/a>/g, '');
+  const routes = [...visible.matchAll(/<a href="([^"]+)"/g)].map(m => m[1]);
+  assert(routes.includes('/getting-started/') && routes.includes('https://plozz.app/formats') && routes.includes('/troubleshooting/'));
+  const answers = routes.filter(href => href.includes('#'));
+  assert(answers.some(href => href.startsWith('/troubleshooting/#')) && answers.some(href => !href.startsWith('/troubleshooting/#')));
+  for (const href of answers) assert(indexedUrls.has(href), `Homepage answer does not reach a guide section: ${href}`);
   assert.equal(readFileSync(resolve(ROOT, 'source-state.json'), 'utf8'), before);
 });

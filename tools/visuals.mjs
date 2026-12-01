@@ -1,30 +1,20 @@
 import { diagramReferences, renderDiagram } from './diagrams.mjs';
+import phosphor from './phosphor-icons.json' with { type: 'json' };
 
 const symbols = {
-  search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
-  menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
-  close: '<path d="m6 6 12 12M18 6 6 18"/>',
-  arrow: '<path d="M5 12h14m-5-5 5 5-5 5"/>',
-  external: '<path d="M14 4h6v6m0-6L10 14M9 5H5v14h14v-4"/>',
-  connect: '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><path d="M10 6h5a3 3 0 0 1 3 3v5M6 10v5a3 3 0 0 0 3 3h5"/>',
-  library: '<path d="m3 7 9-4 9 4-9 4-9-4Zm0 5 9 4 9-4M3 17l9 4 9-4"/>',
-  playback: '<circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4V8Z"/>',
-  personalize: '<path d="M4 7h5m4 0h7M4 17h9m4 0h3"/><circle cx="11" cy="7" r="2"/><circle cx="15" cy="17" r="2"/>',
-  accounts: '<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 4v2"/>',
-  help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.1 1.9c-1.1.8-1.6 1.1-1.6 2.6M12 17h.01"/>',
-  tv: '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/>',
-  phone: '<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>',
-  tablet: '<rect x="3" y="2" width="18" height="20" rx="2"/><path d="M11 18h2"/>',
-  server: '<rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/>',
-  note: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>',
-  tip: '<path d="M9 18h6m-5 3h4M9 15c0-2-3-3-3-6a6 6 0 0 1 12 0c0 3-3 4-3 6Z"/>',
-  warning: '<path d="m12 3 10 18H2L12 3ZM12 9v5m0 3h.01"/>',
+  search: 'magnifying-glass', menu: 'list', close: 'x', arrow: 'arrow-right', external: 'arrow-up-right',
+  start: 'compass-fill', folder: 'folder-open-fill', connect: 'plugs-connected-fill', library: 'stack-fill', playback: 'play-circle-fill',
+  personalize: 'faders-horizontal-fill', accounts: 'users-fill', help: 'question-fill', server: 'hard-drives-fill',
+  tv: 'television-simple', phone: 'device-mobile', tablet: 'device-tablet',
+  note: 'info', tip: 'lightbulb', warning: 'warning',
 };
+export const iconLicense = phosphor.license;
 export const platformIcons = { 'Apple TV': 'tv', iPhone: 'phone', iPad: 'tablet' };
 
 export function uiIcon(name) {
   if (!Object.hasOwn(symbols, name)) throw new Error(`Unknown UI icon: ${name}`);
-  return `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${symbols[name]}</svg>`;
+  const paths = phosphor.paths[symbols[name]];
+  return `<svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false">${paths.map(d => `<path d="${d}"/>`).join('')}</svg>`;
 }
 
 // Simple Icons 13.21.0, CC0. Sources and trademark guidance are in README.md.

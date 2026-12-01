@@ -7,14 +7,14 @@ const normalize = value => value.toLowerCase().normalize('NFKD').replace(/\p{M}/
 let indexRequest;
 let searchGeneration = 0;
 
-// URL fragments never reach the server. Forward only former setup headings.
+// URL fragments never reach the server. Preserve former homepage setup bookmarks.
 if (document.querySelector('.home-article')) {
-  const followSetupBookmark = () => {
+  const followBookmark = () => {
     const bookmark = document.getElementById(location.hash.slice(1));
     if (bookmark?.matches('.setup-bookmark')) location.replace(bookmark.href);
   };
-  window.addEventListener('hashchange', followSetupBookmark);
-  followSetupBookmark();
+  window.addEventListener('hashchange', followBookmark);
+  followBookmark();
 }
 
 function searchTerms(query) {

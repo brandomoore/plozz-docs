@@ -25,7 +25,7 @@ function fixture(t) {
   const root = mkdtempSync(resolve(ROOT, '.docs-work/pipeline-test-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   for (const path of ['tools', 'content', 'public', 'bin', 'config', '.docs-work', 'node_modules/.bin']) mkdirSync(resolve(root, path), { recursive: true });
-  for (const name of ['lib.mjs', 'visuals.mjs', 'diagrams.mjs', 'ui-audit.mjs', 'source.mjs', 'source-discovery.mjs', 'apply-proposal.mjs', 'run-agent.mjs', 'publish.mjs', 'build.mjs', 'check.mjs']) copyFileSync(resolve(ROOT, 'tools', name), resolve(root, 'tools', name));
+  for (const name of ['lib.mjs', 'visuals.mjs', 'phosphor-icons.json', 'diagrams.mjs', 'ui-audit.mjs', 'source.mjs', 'source-discovery.mjs', 'apply-proposal.mjs', 'run-agent.mjs', 'publish.mjs', 'build.mjs', 'check.mjs']) copyFileSync(resolve(ROOT, 'tools', name), resolve(root, 'tools', name));
   for (const name of ['docs.css', 'docs.js', 'logo.svg', 'plozz-wordmark.svg', 'manrope.woff2', 'font-license.txt']) copyFileSync(resolve(ROOT, 'public', name), resolve(root, 'public', name));
   const save = (path, value) => writeFileSync(resolve(root, path), typeof value === 'string' ? value : JSON.stringify(value));
   save('package.json', { type: 'module' });
@@ -93,14 +93,14 @@ globalThis.fetch=async input=>{
     env: { PATH: `${resolve(root, 'bin')}:${process.env.PATH}`, HOME: root,
       DOCS_WRITER_MODEL: 'gpt-6.1-sol', DOCS_REVIEW_MODEL: 'gpt-6-astra', ...extra },
   });
-  const state = () => {
+  const state = (pages = [page]) => {
     const value = {
       schemaVersion: 2, repository: 'brandomoore/Plozz', ref: 'main', commit: revision,
-      verifiedAt: new Date().toISOString(), contentHash: contentHash([page], root),
+      verifiedAt: new Date().toISOString(), contentHash: contentHash(pages, root),
       baselineReviewedAt: new Date(Date.now() - 1000).toISOString(),
       coverageHash: coverageHash(root), policyHash: baselineHash(root), discovery,
       sourceFiles, review: { kind: 'independent-review', model: 'gpt-6.1-sol', reasoningEffort: 'high', coverageReviewed: true },
-      pages: { [page.slug]: { contentHash: pageMaterialHash(page, root), updatedAt: new Date().toISOString() } },
+      pages: Object.fromEntries(pages.map(item => [item.slug, { contentHash: pageMaterialHash(item, root), updatedAt: new Date().toISOString() }])),
     };
     save('source-state.json', value);
     update({ liveHash: value.contentHash, liveVerifiedAt: value.verifiedAt });
@@ -344,7 +344,21 @@ test('existing gaps and newly discovered product modules require coverage review
 
 test('built search metadata and sitemap dates describe article changes, not source rechecks', t => {
   const f = fixture(t);
-  const state = f.state();
+  // The homepage resolves its curated links against real guide headings at build time.
+  const targets = {
+    servers: ['Add a connection'], 'network-shares': ['Connect a folder'],
+    'parental-controls': ['Set up a Kids profile'], 'profiles-and-sync': ['Restore an existing setup'],
+    library: ['Browse a library'], 'home-and-navigation': ['Choose Home rows'],
+    playback: ['Choose audio or a version'], subtitles: ['Choose a track'],
+    troubleshooting: ['Cannot connect or sign in', 'A library title or picture is wrong', 'Playback or downloads fail'],
+  };
+  const pages = [page, ...Object.entries(targets).map(([slug, headings]) => {
+    const item = { ...page, slug, file: `${slug}.md`, title: slug, seoTitle: `Guide to ${slug}`, description: `Plozz documentation for the ${slug} guide.` };
+    f.save(`content/${item.file}`, [`# ${item.title}`, ...headings.map(heading => `## ${heading}\n\nExample.`)].join('\n\n'));
+    return item;
+  })];
+  f.save('content/pages.json', pages);
+  const state = f.state(pages);
   state.verifiedAt = '2026-11-20T00:00:00Z';
   state.baselineReviewedAt = '2026-11-19T00:00:00Z';
   state.pages[page.slug].updatedAt = '2026-10-01T00:00:00Z';
@@ -375,7 +389,7 @@ test('built search metadata and sitemap dates describe article changes, not sour
   assert(!sitemap.includes('2026-11-20'));
   assert(sitemap.includes('<loc>https://docs.plozz.app/</loc>') && sitemap.includes('<loc>https://docs.plozz.app/getting-started/</loc>'));
   const search = f.read(`dist/pagefind/${searchHash}/pagefind-entry.json`);
-  assert.equal(search.languages.en.page_count, 1);
+  assert.equal(search.languages.en.page_count, pages.length + Object.values(targets).flat().length);
 });
 
 test('finalization requires a real matching review receipt or unchanged-content proof', t => {

@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync } from 'no
 import { resolve } from 'node:path';
 import * as pagefind from 'pagefind';
 import { ROOT, SITE, readJson, readBaseline, validatePages, validateState, markdown, escapeHtml as e, pagePath, headingSlug, sha256, plainText as plain } from './lib.mjs';
-import { brandIcon, uiIcon as icon, platformIcons } from './visuals.mjs';
+import { brandIcon, uiIcon as icon, platformIcons, iconLicense } from './visuals.mjs';
 
 const pages = validatePages(readJson('content/pages.json'));
 const state = validateState(readJson('source-state.json'), pages);
@@ -15,23 +15,20 @@ const displayDate = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone:
 const cssVersion = sha256(readFileSync(resolve(ROOT, 'public/docs.css')));
 const scriptVersion = sha256(readFileSync(resolve(ROOT, 'public/docs.js')));
 const iconUrl = `/logo.svg?v=${sha256(readFileSync(resolve(ROOT, 'public/logo.svg')))}`;
-const docsHomeLink = '<a class="brand" href="/" aria-label="Plozz Docs home"><img src="/plozz-wordmark.svg" alt="" width="64" height="44"><span class="brand-name">Plozz</span><span class="brand-divider" aria-hidden="true">/</span><small>Docs</small></a>';
+const brandLinks = '<div class="brand"><a href="https://plozz.app/" aria-label="Plozz homepage"><img src="/plozz-wordmark.svg" alt="" width="64" height="44"><span class="brand-name">Plozz</span></a><a class="brand-docs" href="/" aria-label="Plozz Docs home">Docs</a></div>';
 // Match plozz.app's content-versioned image URL, not the cached legacy URL.
 const socialImage = 'https://plozz.app/og-image.png?v=783203ae33600ae4';
 const formatsUrl = 'https://plozz.app/formats';
-const homeTitle = 'Explore Plozz';
+const homeTitle = 'Plozz Docs';
 const homeDescription = 'Browse Plozz guides for Apple TV, iPhone, and iPad. Check format compatibility, explore your library and playback options, or troubleshoot a problem.';
 const homePage = { title: homeTitle, seoTitle: 'Plozz Docs | Compatibility, playback and troubleshooting', description: homeDescription, sections: [] };
 // A route migration changes the search index even if no guide text changed.
 const searchHash = sha256(JSON.stringify([state.contentHash, pages.map(page => pagePath(page.slug))]));
 const json = value => JSON.stringify(value).replaceAll('<', '\\u003c').replaceAll('>', '\\u003e');
-const sectionInfo = {
-  Connect: { icon: 'connect', description: 'Bring your servers and network storage into Plozz.' },
-  Library: { icon: 'library', description: 'Find your media and organize the way you browse.' },
-  Playback: { icon: 'playback', description: 'Video, audio, subtitles, music and live channels.', featured: ['playback', 'live-tv', 'downloads'] },
-  Personalize: { icon: 'personalize', description: 'Make the picture and interface work for you.' },
-  'Accounts & sync': { icon: 'accounts', description: 'Profiles, connected services and your other devices.' },
-  Help: { icon: 'help', description: 'Find the cause of a problem and what to try next.' },
+const setupIcons = new Map([['getting-started', 'start'], ['servers', 'server'], ['network-shares', 'folder']]);
+const sectionIcons = {
+  Library: 'library', Playback: 'playback',
+  Personalize: 'personalize', 'Accounts & sync': 'accounts', Help: 'help',
 };
 const data = pages.map(page => {
   const source = readFileSync(resolve(ROOT, 'content', page.file), 'utf8');
@@ -53,26 +50,17 @@ const installLink = setup.tokens
   ?.attrGet('href');
 function navigation(current) {
   const activeSection = pages.find(page => page.slug === current)?.section;
-  return policy.sections.map(section => {
+  const link = (page, symbol) => `<a href="${pagePath(page.slug)}" data-slug="${page.slug}" data-title="${e(page.title.toLowerCase())}"${page.slug === current ? ' aria-current="page"' : ''}>${symbol ? icon(symbol) : ''}${e(page.title)}</a>`;
+  const setupLinks = pages.filter(page => page.section === 'Connect').map(page => link(page, setupIcons.get(page.slug) ?? 'connect')).join('');
+  const topics = policy.sections.filter(section => section !== 'Connect').map(section => {
     const members = pages.filter(page => page.section === section);
     if (!members.length) return '';
-    return `<details class="nav-group"${section === activeSection ? ' open' : ''}><summary>${icon(sectionInfo[section].icon)}${e(section)}<span class="chevron" aria-hidden="true"></span></summary><div class="nav-items">${members.map(page =>
-      `<a href="${pagePath(page.slug)}" data-slug="${page.slug}" data-title="${e(page.title.toLowerCase())}"${page.slug === current ? ' aria-current="page"' : ''}>${e(page.title)}</a>`).join('')}</div></details>`;
+    return `<details class="nav-group"${section === activeSection ? ' open' : ''}><summary>${icon(sectionIcons[section])}${e(section)}<span class="chevron" aria-hidden="true"></span></summary><div class="nav-items">${members.map(page => link(page)).join('')}</div></details>`;
   }).join('');
-}
-function directory() {
-  return `<section class="guide-directory" aria-labelledby="all-guides"><h2 id="all-guides">Browse by topic</h2><div class="topic-grid">${policy.sections.map(section => {
-    const members = pages.filter(page => page.section === section);
-    const info = sectionInfo[section];
-    const ordered = info.featured
-      ? [...info.featured.map(slug => members.find(page => page.slug === slug)).filter(Boolean), ...members.filter(page => !info.featured.includes(page.slug))]
-      : members;
-    const list = items => items.map(page => `<li><a href="${pagePath(page.slug)}">${e(page.title)}</a></li>`).join('');
-    return members.length ? `<section class="topic-card"><h3 id="guides-${headingSlug(section)}">${icon(info.icon)}${e(section)}</h3><p>${e(info.description)}</p><ul class="topic-links">${list(ordered.slice(0, 3))}</ul>${members.length > 3 ? `<details class="topic-more"><summary>${members.length - 3} more ${members.length === 4 ? 'guide' : 'guides'}<span class="chevron" aria-hidden="true"></span></summary><ul class="topic-links">${list(ordered.slice(3))}</ul></details>` : ''}</section>` : '';
-  }).join('')}</div></section>`;
+  return `${setupLinks ? `<section class="nav-section nav-setup"><h2>Setup</h2>${setupLinks}</section>` : ''}${topics ? `<section class="nav-section"><h2>Using Plozz</h2>${topics}</section>` : ''}`;
 }
 function resources() {
-  return `<div class="sidebar-resources"><p>Resources</p><a href="${formatsUrl}"><span>${icon('library')}Formats & compatibility</span>${icon('external')}</a><a href="https://plozz.app/discord"><span>${brandIcon('discord')}Discord community</span>${icon('external')}</a><a href="https://github.com/brandomoore/Plozz"><span>${brandIcon('github')}GitHub project</span>${icon('external')}</a></div>`;
+  return `<nav class="sidebar-resources" aria-label="Resources"><a href="${formatsUrl}">${icon('library')}Format support${icon('external')}</a><a href="https://plozz.app/discord">${brandIcon('discord')}Discord${icon('external')}</a><a href="https://github.com/brandomoore/Plozz">${brandIcon('github')}GitHub${icon('external')}</a></nav>`;
 }
 function contents(page, rail = false) {
   const links = page.sections.map(section => `<li><a href="#${section.id}" data-toc-link>${e(section.title)}</a></li>`).join('');
@@ -81,14 +69,39 @@ function contents(page, rail = false) {
     : `<details class="mobile-toc"><summary>On this page<span class="chevron" aria-hidden="true"></span></summary><ul>${links}</ul></details>`;
 }
 function homepage() {
-  const help = pages.find(page => page.slug === 'troubleshooting');
   const setupPath = pagePath(setup.slug);
   const bookmarks = [{ id: 'get-started', title: setup.title, href: setupPath },
     ...setup.sections.map(({ id, title }) => ({ id, title, href: `${setupPath}#${id}` }))];
+  const answer = (slug, anchor, label) => {
+    if (!data.find(page => page.slug === slug)?.sections.some(section => section.id === anchor)) {
+      throw new Error(`Missing homepage answer: ${slug}#${anchor}`);
+    }
+    return `<li><a href="${pagePath(slug)}#${anchor}">${e(label)}</a></li>`;
+  };
   return `<article class="home-article"><header class="home-intro">
-    <h1>${homeTitle}</h1><div class="article-lead"><p>${e(setup.introText)}</p></div>
-    <nav class="home-routes" aria-label="Common tasks"><a href="${setupPath}">${icon('connect')}${e(setup.title)}${icon('arrow')}</a><a href="${formatsUrl}">${icon('playback')}Formats &amp; compatibility${icon('external')}</a>${help ? `<a href="${pagePath(help.slug)}">${icon('help')}${e(help.title)}${icon('arrow')}</a>` : ''}</nav>
-  </header>${bookmarks.map(({ id, title, href }) => `<a class="setup-bookmark" id="${id}" href="${href}">Open guide: ${e(title)}</a>`).join('')}${directory()}</article>`;
+    <div><h1>${homeTitle}</h1><ul class="platform-labels" role="list" aria-label="Platforms">${Object.entries(platformIcons).map(([platform, symbol]) => `<li>${icon(symbol)}${e(platform)}</li>`).join('')}</ul></div>
+    <a href="${setupPath}" class="button primary">${e(setup.title)}${icon('arrow')}</a></header>
+    <section class="home-topics" id="all-guides" aria-labelledby="how-to-guides">
+    <div class="home-section-heading"><h2 id="how-to-guides">How-to guides</h2><a href="${formatsUrl}">Formats &amp; compatibility${icon('external')}</a></div>
+    <div class="home-answers"><nav aria-labelledby="guides-connect"><h3 id="guides-connect">${icon('server')}Connect a source</h3><ul>
+      ${answer('servers', 'add-a-connection', 'Media server')}
+      ${answer('network-shares', 'connect-a-folder', 'Network folder')}
+    </ul></nav><nav aria-labelledby="guides-accounts-sync"><h3 id="guides-accounts-sync">${icon('accounts')}Profiles and devices</h3><ul>
+      ${answer('parental-controls', 'set-up-a-kids-profile', 'Set up a Kids profile')}
+      ${answer('profiles-and-sync', 'restore-an-existing-setup', 'Restore from iCloud')}
+    </ul></nav><nav id="guides-personalize" aria-labelledby="guides-library"><h3 id="guides-library">${icon('library')}Library and Home</h3><ul>
+      ${answer('library', 'browse-a-library', 'Filter and sort')}
+      ${answer('home-and-navigation', 'choose-home-rows', 'Choose Home rows')}
+    </ul></nav><nav aria-labelledby="guides-playback"><h3 id="guides-playback">${icon('playback')}Playback settings</h3><ul>
+      ${answer('playback', 'choose-audio-or-a-version', 'Audio and versions')}
+      ${answer('subtitles', 'choose-a-track', 'Subtitle tracks')}
+    </ul></nav></div></section>
+    <nav class="home-help" aria-labelledby="guides-help"><h2 id="guides-help"><a href="${pagePath('troubleshooting')}">Troubleshooting${icon('arrow')}</a></h2><ul>
+      ${answer('troubleshooting', 'cannot-connect-or-sign-in', 'Connection or sign-in issues')}
+      ${answer('troubleshooting', 'a-library-title-or-picture-is-wrong', 'Missing titles')}
+      ${answer('troubleshooting', 'playback-or-downloads-fail', 'Video won’t play')}
+    </ul></nav>
+    ${bookmarks.map(({ id, title, href }) => `<a class="setup-bookmark" id="${id}" href="${href}">Open guide: ${e(title)}</a>`).join('')}</article>`;
 }
 function article(page) {
   const heading = page.tokens.findIndex(token => token.type === 'heading_open' && token.tag === 'h1');
@@ -126,6 +139,7 @@ function shell(page, content) {
     ] }]),
   ] : [];
   return `<!doctype html>
+<!-- ${iconLicense} -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${e(title)}</title><meta name="description" content="${e(description)}">
 ${page ? '' : '<meta name="robots" content="noindex,follow">'}
@@ -137,11 +151,11 @@ ${page ? '' : '<meta name="robots" content="noindex,follow">'}
 <link rel="stylesheet" href="/docs.css?v=${cssVersion}"><link rel="preload" as="font" type="font/woff2" href="/manrope.woff2" crossorigin>
 <meta name="theme-color" content="#101012">${structured.length ? `<script type="application/ld+json">${json(structured)}</script>` : ''}</head><body data-search-hash="${searchHash}">
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header"><div class="header-inner"><a class="menu-trigger icon-button" href="/#all-guides" data-open-navigation aria-label="Open guides" aria-haspopup="dialog" aria-controls="docs-navigation-dialog">${icon('menu')}</a>${docsHomeLink}<a class="search-trigger" href="/#all-guides" data-open-search aria-label="Search documentation" aria-haspopup="dialog" aria-controls="docs-search-dialog">${icon('search')}<span>Search documentation</span><kbd>/</kbd></a><div class="header-links"><a href="https://plozz.app" class="website-link">Website${icon('external')}</a>${installLink ? `<a href="${e(installLink)}" class="button primary get-app">Get Plozz${icon('arrow')}</a>` : ''}</div></div></header>
-<div class="docs-shell"><aside class="sidebar" id="docs-sidebar"><p class="sidebar-heading">Guides</p><nav class="sidebar-nav" aria-label="Documentation">${navigation(page?.slug)}</nav>${resources()}</aside>
+<header class="site-header"><div class="header-inner"><a class="menu-trigger icon-button" href="#docs-sidebar" data-open-navigation aria-label="Open guides" aria-haspopup="dialog" aria-controls="docs-navigation-dialog">${icon('menu')}</a>${brandLinks}<a class="search-trigger" href="#docs-sidebar" data-open-search aria-label="Search documentation" aria-haspopup="dialog" aria-controls="docs-search-dialog">${icon('search')}<span>Search documentation</span><kbd>/</kbd></a><div class="header-links">${installLink ? `<a href="${e(installLink)}" class="button primary get-app">Get Plozz${icon('arrow')}</a>` : ''}</div></div></header>
+<div class="docs-shell"><aside class="sidebar" id="docs-sidebar"><nav class="sidebar-nav" aria-label="Documentation">${navigation(page?.slug)}</nav>${resources()}</aside>
 <main id="main" class="docs-main${home ? ' home-main' : ''}"><div class="article-grid${(page?.sections.length ?? 0) < 2 ? ' no-rail' : ''}"><div class="article-content">${page ? content : `<article class="article-body"><header class="article-header"><p class="eyebrow">Plozz documentation</p><h1>Page not found</h1></header><p><a href="/">Open the guides.</a></p></article>`}${related(page)}<footer>${updatedAt ? `<p class="updated">Last updated <time datetime="${e(updatedAt)}">${displayDate.format(new Date(updatedAt))}</time>.</p>` : ''}<div class="footer-links"><a href="https://github.com/brandomoore/plozz-docs${page?.file ? `/blob/main/content/${page.file}` : ''}">Documentation source</a><a href="https://github.com/brandomoore/plozz-docs/issues">Report a docs problem</a></div></footer></div>${page && page.sections.length > 1 ? contents(page, true) : ''}</div></main></div>
 <dialog id="docs-search-dialog" class="search-dialog" aria-label="Search documentation"><div class="search-input-row">${icon('search')}<div class="search-field"><input id="guide-search" type="search" placeholder=" " autocomplete="off"><label for="guide-search">Search documentation</label></div><button class="icon-button" type="button" data-close-search aria-label="Close search"><kbd aria-hidden="true">/</kbd>${icon('close')}</button></div><div class="search-reveal"><div class="search-details"><div class="search-content"><p id="search-status" role="status" hidden></p><ul id="search-results" aria-label="Search results" hidden></ul></div><div class="search-hints"><span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span><span><kbd>Enter</kbd> Open</span><span><kbd>Esc</kbd> Close</span></div></div></div></dialog>
-<dialog id="docs-navigation-dialog" class="navigation-dialog" aria-label="Browse guides"><div class="navigation-panel"><div class="navigation-heading">${docsHomeLink}<button class="icon-button" type="button" data-close-navigation aria-label="Close guides">${icon('close')}</button></div><nav class="sidebar-nav" aria-label="Mobile documentation">${navigation(page?.slug)}</nav>${resources()}</div></dialog>
+<dialog id="docs-navigation-dialog" class="navigation-dialog" aria-label="Browse guides"><div class="navigation-panel"><div class="navigation-heading">${brandLinks}<button class="icon-button" type="button" data-close-navigation aria-label="Close guides">${icon('close')}</button></div><nav class="sidebar-nav" aria-label="Mobile documentation">${navigation(page?.slug)}</nav>${resources()}</div></dialog>
 <script src="/docs.js?v=${scriptVersion}" defer></script></body></html>`;
 }
 writeFileSync(resolve(output, 'index.html'), shell(homePage, homepage()));
