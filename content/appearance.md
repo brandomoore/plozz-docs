@@ -1,12 +1,23 @@
 # Appearance and language
 
-Choose readable cards and artwork in **Settings > Appearance**.
+Choose colors, readable cards, artwork, and Plozz's app icon in **Settings > Appearance**.
 
 ## Choose colors and transparency
 
 In **Theme**, choose **Black**, **Dark**, **Light**, or **System**. System follows the device's appearance. **Gradient Backgrounds** adds artwork-colored backgrounds; turn it off for flat colors. Under **Liquid Glass**, **Off** removes translucency; the system option follows Reduce Transparency.
 
 On iOS/iPadOS 26 or later, Off can also replace bottom tabs with an opaque, horizontally scrolling strip. See [mobile navigation](/home-and-navigation/#arrange-shortcuts-and-details) if you cannot find a shortcut.
+
+## Change the app icon
+
+Pick the look you recognize most easily on the Home Screen.
+
+1. On Apple TV, open **Settings > Appearance > Theme**. On iPhone/iPad, open **Settings > Appearance** and scroll to the bottom.
+2. Under **Plozz logo**, choose **Default**, **Plozzy**, or **Classic**.
+
+The icon choice applies to all Plozz profiles on this device, not your other devices. Classic also uses Plozz's older in-app logo and character artwork; Default and Plozzy share the same in-app artwork. Your theme, library, and progress stay unchanged.
+
+If **Couldn't change the app icon** appears, choose **OK** and try again. The selected card shows your current icon.
 
 ## Make cards easier to read
 

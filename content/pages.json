@@ -3316,19 +3316,19 @@
       "Sources/FeaturePlayback/SystemCaptionStyleConfirmation.swift",
       "Sources/AppShelliOS/PlozziOSSettingsView.swift",
       "Sources/CoreModels/SubtitleSearchPreference.swift",
-      "Sources/CoreUI/ProfileSettingsCategory.swift",
+      "Sources/CoreModels/SubtitlePrimitives.swift",
       "Sources/FeaturePlayback/SubtitleTrackController.swift",
       "Sources/FeaturePlayback/SubtitleDownloadPanel.swift",
-      "Sources/FeaturePlayback/SubtitleStyleSettingsView.swift",
       "Sources/FeaturePlayback/SubtitlePreviewControls.swift",
       "Sources/FeaturePlayback/SubtitleStylePreview.swift",
-      "Sources/EnginePlozzigen/PlozzigenVideoEngine.swift"
+      "Sources/EnginePlozzigen/PlozzigenVideoEngine.swift",
+      "Sources/CoreModels/SeriesTrackPreference.swift"
     ],
     "watch": [
       "Sources/FeaturePlayback/",
-      "Sources/AppShelliOS/PlozziOSPlayerControlsOverlay.swift",
       "Sources/FeatureSettings/PreferenceDetailViews.swift",
       "Sources/CoreModels/Subtitle",
+      "Sources/CoreModels/SeriesTrackPreference.swift",
       "Sources/EnginePlozzigen/PlozzigenVideoEngine.swift",
       "Sources/ProviderSilo/SiloSubtitles.swift"
     ],
@@ -3536,8 +3536,12 @@
           "source": "Sources/CoreModels/SubtitleSearchPreference.swift"
         },
         {
+          "text": "Forced Only",
+          "source": "Sources/CoreModels/SubtitlePrimitives.swift"
+        },
+        {
           "text": "Subtitles",
-          "source": "Sources/CoreUI/ProfileSettingsCategory.swift"
+          "source": "Sources/AppShelliOS/PlozziOSSettingsView.swift"
         },
         {
           "text": "Settings",
@@ -4949,8 +4953,8 @@
       "iPad"
     ],
     "title": "Appearance and language",
-    "seoTitle": "Change Plozz themes, cards, artwork, and interface language",
-    "description": "Choose readable card labels, Apple TV focus effects, frames, watch indicators, artwork, and interface language without changing your videos or progress.",
+    "seoTitle": "Change Plozz themes, app icons, cards, and language",
+    "description": "Choose Plozz's app icon, theme, readable card labels, focus effects, artwork, and interface language without changing your videos or progress.",
     "section": "Personalize",
     "kind": "reference",
     "file": "appearance.md",
@@ -4967,22 +4971,22 @@
       "Sources/AppShelliOS/PlozziOSSettingsView.swift",
       "Sources/CoreUI/ProfileSettingsCategory.swift",
       "Sources/CoreModels/CardFocusStyle.swift",
-      "Sources/FeatureSettings/AppLanguagePicker.swift",
       "Sources/CoreModels/ThemeSettings.swift",
       "Sources/CoreModels/CardStyle.swift",
       "Sources/CoreModels/WatchStatusIndicatorSettingsStore.swift",
       "Sources/FeatureSettings/HomeRowStylePicker.swift",
-      "Sources/MetadataKit/WikipediaLocalizedText.swift",
       "Sources/MetadataKit/DetailMetadataResolver.swift",
-      "Sources/CoreUI/AppLanguageScope.swift"
+      "Sources/CoreUI/AppLanguageScope.swift",
+      "Sources/CoreUI/PlozzBrand.swift",
+      "Sources/FeatureSettings/PlozzLogoPicker.swift"
     ],
     "watch": [
       "Sources/FeatureSettings/Card",
       "Sources/CoreModels/Card",
-      "Sources/CoreModels/ThemeSettings.swift",
       "Sources/CoreModels/WatchStatusIndicator",
-      "Sources/CoreModels/AppLanguage.swift",
-      "Sources/FeatureSettings/AppLanguagePicker.swift"
+      "Sources/FeatureSettings/AppLanguagePicker.swift",
+      "Sources/CoreUI/PlozzBrand.swift",
+      "Sources/FeatureSettings/PlozzLogoPicker.swift"
     ],
     "ui": {
       "references": [
@@ -5021,6 +5025,34 @@
         {
           "text": "Liquid Glass",
           "source": "Sources/FeatureSettings/PreferenceDetailViews.swift"
+        },
+        {
+          "text": "Plozz logo",
+          "source": "Sources/FeatureSettings/PreferenceDetailViews.swift"
+        },
+        {
+          "text": "Plozz logo",
+          "source": "Sources/AppShelliOS/PlozziOSSettingsView.swift"
+        },
+        {
+          "text": "Default",
+          "source": "Sources/CoreUI/PlozzBrand.swift"
+        },
+        {
+          "text": "Plozzy",
+          "source": "Sources/CoreUI/PlozzBrand.swift"
+        },
+        {
+          "text": "Classic",
+          "source": "Sources/CoreUI/PlozzBrand.swift"
+        },
+        {
+          "text": "Couldn't change the app icon",
+          "source": "Sources/FeatureSettings/PlozzLogoPicker.swift"
+        },
+        {
+          "text": "OK",
+          "source": "Sources/FeatureSettings/PlozzLogoPicker.swift"
         },
         {
           "text": "Artwork",
@@ -5672,7 +5704,7 @@
     "seoTitle": "Configure Plozz metadata, artwork sources, and ratings",
     "description": "Choose metadata sources and rating order, verify a TMDB token, use local NFO or Jellyfin plugin ratings, and understand family guidance.",
     "section": "Personalize",
-    "kind": "guide",
+    "kind": "reference",
     "file": "metadata-and-ratings.md",
     "sources": [
       "Sources/FeatureSettings/SettingsView.swift",
@@ -5686,23 +5718,23 @@
       "Sources/ProviderShare/ShareNFOParser.swift",
       "Sources/AppShelliOS/PlozziOSMetadataSettingsView.swift",
       "Sources/ProviderJellyfin/JellyfinProvider.swift",
-      "Sources/ProviderJellyfin/JellyfinClient.swift",
-      "Sources/CoreModels/ContentRatingSettings.swift",
       "Sources/ProviderJellyfin/JellyfinServerRatings.swift",
       "Sources/FeatureHomeCore/ItemDetailViewModel.swift",
       "Sources/ProviderShare/ShareLocalArtwork.swift",
       "Sources/ProviderShare/ShareMetadataPipeline.swift",
       "Sources/MetadataKit/TMDBKeyValidator.swift",
       "Sources/RatingsService/RatingsServiceFactory.swift",
-      "Sources/CoreModels/DetailPageSettings.swift"
+      "Sources/CoreModels/DetailPageSettings.swift",
+      "Sources/CoreUI/LiftableReorderList.swift",
+      "Sources/AppShelliOS/PlozziOSMetadataDiagnosticsView.swift"
     ],
     "watch": [
       "Sources/MetadataKit/",
       "Sources/FeatureSettings/Metadata",
       "Sources/AppShelliOS/PlozziOSMetadata",
-      "Sources/AppShelliOS/PlozziOSSettingsView.swift",
       "Sources/CoreModels/DetailPageSettings.swift",
-      "Sources/ProviderJellyfin/JellyfinServerRatings.swift"
+      "Sources/ProviderJellyfin/JellyfinServerRatings.swift",
+      "Sources/CoreUI/LiftableReorderList.swift"
     ],
     "platforms": [
       "Apple TV",
@@ -5728,6 +5760,14 @@
           "source": "Sources/FeatureSettings/MetadataSettingsDetailView.swift"
         },
         {
+          "text": "Optional: Use your own TMDB key",
+          "source": "Sources/AppShelliOS/PlozziOSMetadataSettingsView.swift"
+        },
+        {
+          "text": "Reset to Recommended",
+          "source": "Sources/FeatureSettings/MetadataSettingsDetailView.swift"
+        },
+        {
           "text": "TMDB v4 API Read Access Token",
           "source": "Sources/FeatureSettings/MetadataSettingsDetailView.swift"
         },
@@ -5738,6 +5778,22 @@
         {
           "text": "Save Key",
           "source": "Sources/FeatureSettings/MetadataSettingsDetailView.swift"
+        },
+        {
+          "text": "Replace Key",
+          "source": "Sources/FeatureSettings/MetadataSettingsDetailView.swift"
+        },
+        {
+          "text": "Remove Key",
+          "source": "Sources/FeatureSettings/MetadataSettingsDetailView.swift"
+        },
+        {
+          "text": "Disable",
+          "source": "Sources/CoreUI/LiftableReorderList.swift"
+        },
+        {
+          "text": "Enable",
+          "source": "Sources/CoreUI/LiftableReorderList.swift"
         },
         {
           "text": "Disabled",
@@ -5754,6 +5810,14 @@
         {
           "text": "Lookups",
           "source": "Sources/FeatureSettings/MetadataSettingsDetailView.swift"
+        },
+        {
+          "text": "Artwork limit",
+          "source": "Sources/AppShelliOS/PlozziOSMetadataDiagnosticsView.swift"
+        },
+        {
+          "text": "Lookups limit",
+          "source": "Sources/AppShelliOS/PlozziOSMetadataDiagnosticsView.swift"
         },
         {
           "text": "Clear Cache",

@@ -6,20 +6,24 @@ For regional dates and watch offers, see [Release & Availability](/media-request
 
 ## Choose information sources
 
-Open **Settings > Metadata Providers**, or follow **Metadata Providers (TMDB, TheTVDB…)** from Artwork settings.
+From a non-Kids Plozz profile, open **Settings > Metadata Providers**. **Metadata Providers (TMDB, TheTVDB…)** in Artwork settings is a shortcut when available.
 
-These choices are **shared by all profiles**, unlike [artwork preferences](/artwork/).
+These choices are **shared by all profiles** on this device, unlike [artwork preferences](/artwork/).
 
 - **Recommended**: lets Plozz choose sources for each kind of information.
-- **Custom**: reorder sources; move one below **Disabled** to disable it.
+- **Custom**: choose which sources to try first and which to leave out.
 
-Switching back to Recommended keeps your custom order saved. Results depend on correct title matching and available sources.
+Choose **Custom** to reveal the list. On Apple TV, click a provider, move it up or down, then click again to finish. On iPhone/iPad, drag its handle. Higher sources have priority; move one below **Disabled** to stop using it. You can also press and hold a provider for **Disable** or **Enable**.
+
+Switching back to Recommended keeps your custom order saved. Apple TV's **Reset to Recommended** discards it. Results depend on correct title matching and available sources.
 
 ## Use your own TMDB token
 
-Under **Your Own TMDB Key**, enter a **TMDB v4 API Read Access Token**, choose **Save Key**, then **Verify Key**. It stays on this device.
+1. Find **Your Own TMDB Key** on Apple TV, or **Optional: Use your own TMDB key** on iPhone/iPad.
+2. Enter a **TMDB v4 API Read Access Token** and choose **Save Key**.
+3. Choose **Verify Key**. The result distinguishes a rejected token from a connection failure; saving alone does not verify it.
 
-This optional token uses your TMDB rate limit. Never share it publicly.
+The optional token stays on this device and uses your TMDB rate limit. Never share it publicly. **Replace Key** changes a saved token; **Remove Key** removes it from this device.
 
 ## Use local metadata for network shares
 
@@ -45,4 +49,6 @@ Under **Settings > Screens & Navigation > All screens**, turn off **Show content
 
 Check the title, year, episode, and source. Correct server mismatches on the server. **Refresh Metadata**, when offered, asks the provider to refresh.
 
-For shares, check [content type and scanning](/network-shares/). Metadata Providers' **Diagnostics** shows provider health and cached data. **Artwork** and **Lookups** set cache budgets, not video storage limits. **Clear Cache** rebuilds saved lookups and artwork as you browse; it cannot repair incorrect matches or remove downloads.
+For shares, check [content type and scanning](/network-shares/). Metadata Providers' **Diagnostics** shows provider health and cached data.
+
+Its **Artwork** and **Lookups** controls on Apple TV, or **Artwork limit** and **Lookups limit** on iPhone/iPad, set cache budgets, not video storage limits. Lowering a budget immediately removes excess cached data. **Clear Cache** rebuilds saved lookups and artwork as you browse; it cannot repair incorrect matches or remove downloads.

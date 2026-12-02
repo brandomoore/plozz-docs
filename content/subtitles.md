@@ -54,7 +54,7 @@ Turn it off to restore the file's styling. **Reset to App Default** restores Plo
 
 ## Set automatic choices
 
-**Settings > Subtitles** controls automatic display, language, downloads, and SDH preferences. Remembered series choices, including Off, can override these rules.
+**Settings > Subtitles** controls automatic display, language, downloads, and SDH preferences.
 
 On iPhone/iPad, **Preferred language code** accepts a code such as `en` for English; leave it blank to follow the device language.
 
@@ -62,7 +62,9 @@ Enable **Set separately for movies, TV shows & anime** to give each its own rule
 
 Forced tracks cover selected dialogue/signs; SDH includes sound descriptions. **Prefer SDH** allows regular fallback. **Only SDH** leaves automatic subtitles off when unavailable and excludes non-SDH search/download results.
 
-To stop reusing series choices, turn off **Remember subtitles per series** in **Settings > Subtitles**. On iPhone/iPad, it is under **Behavior**.
+**Remember subtitles per series** reuses a language or **Off**, not a particular file. On iPhone/iPad, it is under **Behavior**. Turn it off to stop reusing choices.
+
+When playback starts, a remembered forced choice or **Forced Only** needs a matching forced track; otherwise captions stay off. **Only SDH** still applies.
 
 For mistimed text, use the **Subtitle Sync** clock button on Apple TV or **Subtitles > Advanced… > Subtitle Delay** on mobile. Increase delay for early captions; decrease it for late ones. On Apple TV, **Reset** returns to zero. Some embedded tracks cannot shift and have no timing control.
 

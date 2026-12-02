@@ -489,7 +489,8 @@
         "live-tv",
         "music",
         "platforms",
-        "playback"
+        "playback",
+        "appearance"
       ],
       "sources": [
         "App/Resources/Info.plist",
@@ -503,9 +504,13 @@
         "Sources/AppShell/PlayerPresentation.swift",
         "Sources/AppRuntime/ExternalPlaybackRuntime.swift",
         "Sources/CoreModels/ExternalPlayer.swift",
-        "Sources/CoreUI/DiscPlaybackAction.swift"
+        "Sources/CoreUI/DiscPlaybackAction.swift",
+        "Sources/CoreUI/PlozzBrand.swift",
+        "Sources/FeatureSettings/PlozzLogoPicker.swift",
+        "Sources/FeatureSettings/PreferenceDetailViews.swift",
+        "App/Plozz/PlozzApp.swift"
       ],
-      "summary": "The declared Guide-button activity is consumed by MainTabView only when Live TV is enabled, then opens the full-screen channel player's guide. Background audio uses the music controller and Now Playing session for screensaver listening and Control Center commands. External-app query schemes detect Native Player/Infuse/VLC; RootView routes the registered callback into nonce-, URL-, age- and authorization-validated receipts before AppState writes viewer-owned progress. External handoff is separate from AirPlay and Apple's in-app native engine. Native Player/Infuse/VLC scheme checks support the Apple TV detail Play in alternatives; Plozz can be chosen when another player is the default."
+      "summary": "The declared Guide-button activity is consumed by MainTabView only when Live TV is enabled, then opens the full-screen channel player's guide. Background audio uses the music controller and Now Playing session for screensaver listening and Control Center commands. External-app query schemes detect Native Player/Infuse/VLC; RootView routes the registered callback into nonce-, URL-, age- and authorization-validated receipts before AppState writes viewer-owned progress. External handoff is separate from AirPlay and Apple's in-app native engine. Native Player/Infuse/VLC scheme checks support the Apple TV detail Play in alternatives; Plozz can be chosen when another player is the default. Mascot and Classic alternate-icon declarations are consumed through the shared PlozzBrandSelection and the reachable Appearance > Theme > Plozz logo picker. Its Default/Plozzy/Classic choices use the system's actual icon selection; errors produce an alert, not an assumed successful change. The app root injects the shared selection for in-app branding."
     },
     "App/Resources/Plozz.branded.entitlements": {
       "omitReason": "Empty entitlements belong to internal side-by-side development builds; production Apple TV user management and Top Shelf use the canonical entitlements instead.",
@@ -891,6 +896,10 @@
           "slug": "appearance"
         },
         {
+          "slug": "appearance",
+          "anchor": "change-the-app-icon"
+        },
+        {
           "slug": "artwork",
           "anchor": "choose-the-main-source"
         },
@@ -933,8 +942,6 @@
       ],
       "sources": [
         "Sources/CoreModels/ThemeSettings.swift",
-        "Sources/FeatureSettings/CompactThemePicker.swift",
-        "Sources/FeatureSettings/CompactMusicStylePicker.swift",
         "Sources/FeatureSettings/CardAppearanceControls.swift",
         "Sources/FeatureSettings/ArtworkSettingsControls.swift",
         "Sources/CoreModels/AppLanguage.swift",
@@ -951,7 +958,9 @@
         "Sources/CoreModels/CardStyle.swift",
         "Sources/CoreModels/CardFocusStyle.swift",
         "Sources/AppShelliOS/PlozziOSSettingsView.swift",
-        "Sources/CoreModels/ProfileSettingsSnapshot.swift"
+        "Sources/CoreModels/ProfileSettingsSnapshot.swift",
+        "Sources/CoreUI/PlozzBrand.swift",
+        "Sources/FeatureSettings/PlozzLogoPicker.swift"
       ],
       "summary": "Keep theme/cards/language orientation in Appearance, with a focused artwork guide for source selection, per-view scope, localized posters and missing download pictures. Artwork > Customize by view offers per-area Library/Metadata providers choices, plus Mixed for title details; selecting another preset replaces overrides. Apple TV's contextual help illustrations are reachable and informational, not an omitted destination. Customize labels selects Page; Home/Recommended have page Default plus row Overrides. Mixed hides captions on series artwork and in TV Showcase. Continue Watching's Use default inherits its context; On/Off applies to both Home and Recommended. Home Libraries has its own override; contextual editors share the same preference store and collection/playlist members use Browse. On Apple TV only, Page > Movie & show details offers Only show descriptions on focus after Episodes; it defaults off, needs episode labels on and collapses unfocused episode synopses without relaxing spoiler policy. Watch indicators distinguish unstarted flags, completed checks and Hidden, separately from episode counts, count style and Show progress bars. Hiding marks/bars neither changes history nor clears resume; these profile-owned settings are transfer-allowlisted. Retain Liquid Glass, independent header sizes, profile artwork versus shared metadata sources, saved download artwork, and interface language versus media language/device region. Interface language also requests localized external metadata/biographies where supported, with original/English fallback; server/NFO text is unchanged. Provider-specific poster locale/fallback evidence is recorded in MetadataKit and Language; download repair is recorded on the Downloads screen. The non-English Language feedback action is a separate GitHub translation report, not mobile Help & Diagnostics email."
     },
@@ -1231,6 +1240,10 @@
         {
           "slug": "subtitles",
           "anchor": "use-your-style-instead-of-file-formatting"
+        },
+        {
+          "slug": "subtitles",
+          "anchor": "set-automatic-choices"
         }
       ],
       "sources": [
@@ -1255,7 +1268,7 @@
         "Sources/FeaturePlayback/RemoteSubtitleAcquisition.swift",
         "Sources/ProviderSilo/SiloSubtitles.swift"
       ],
-      "summary": "Select/search tracks, distinguish forced/SDH and per-content policies, enter mobile language codes or follow device language, style text or Live TV, and manage second tracks. Mobile Subtitles > Advanced… contains Second Track, Subtitle Delay and Appearance > Style; Search & Download… opens search separately. Portrait starts in Playback options. Search needs account permission and configured server providers; unavailable/incomplete searches are not empty results. Expired results require another search; uncertain downloads require checking the track list before retry. Silo acquisition is bound to the active item/file/play session. Prefer SDH permits fallback; Only SDH makes automatic/search/download choices strict without overriding manual or remembered choices. Matching device caption style replaces custom appearance after confirmation; appearance edits leave matching, but changes only to control avoidance or ASS/SSA override preserve it. Position selects Bottom of screen or Bottom of video, and Vertical offset measures upward from that reference; Extra Line Position offers Above/Center/Below for wrapped-line growth, not second-track placement. Default-on Auto-Move Away from Controls follows those placement controls in both editors, lifts colliding Plozz-rendered text/eligible image captions while controls are visible, and returns them when controls disappear; disabling allows overlap. The picture-placement section retains active-picture detection with video-frame fallback and lower-dialogue image movement preserving size/fixed artwork. Use your style instead of file formatting explains source-position/color/font choices and the default-off ASS/SSA override, available only in ordinary video Settings, not in-player or Live TV style. It replaces authored signs/karaoke where Plozz draws captions; turn it off to restore them because Reset to App Default preserves the override. Change appearance explains the platform-specific sample preview navigation. Explain embedded AetherEngine versus fetchable native text, image-primary exclusion, secondary Off, timing and AirPlay limits. External apps receive eligible fetchable SRT sidecars without Plozz styling/dual guarantees; custom templates receive no subtitle links. Choose a track explains retained source-authored names for same-language versions and the auto qualifier for an inferred language, not translated captions."
+      "summary": "Select/search tracks, distinguish forced/SDH and per-content policies, enter mobile language codes or follow device language, style text or Live TV, and manage second tracks. Mobile Subtitles > Advanced… contains Second Track, Subtitle Delay and Appearance > Style; Search & Download… opens search separately. Portrait starts in Playback options. Search needs account permission and configured server providers; unavailable/incomplete searches are not empty results. Expired results require another search; uncertain downloads require checking the track list before retry. Silo acquisition is bound to the active item/file/play session. Prefer SDH permits fallback; Only SDH filters automatic selection and subtitle search/downloads to SDH tracks without preventing a manual track choice. Remembered languages still pass through automatic track eligibility on later episodes. Matching device caption style replaces custom appearance after confirmation; appearance edits leave matching, but changes only to control avoidance or ASS/SSA override preserve it. Position selects Bottom of screen or Bottom of video, and Vertical offset measures upward from that reference; Extra Line Position offers Above/Center/Below for wrapped-line growth, not second-track placement. Default-on Auto-Move Away from Controls follows those placement controls in both editors, lifts colliding Plozz-rendered text/eligible image captions while controls are visible, and returns them when controls disappear; disabling allows overlap. The picture-placement section retains active-picture detection with video-frame fallback and lower-dialogue image movement preserving size/fixed artwork. Use your style instead of file formatting explains source-position/color/font choices and the default-off ASS/SSA override, available only in ordinary video Settings, not in-player or Live TV style. It replaces authored signs/karaoke where Plozz draws captions; turn it off to restore them because Reset to App Default preserves the override. Change appearance explains the platform-specific sample preview navigation. Explain embedded AetherEngine versus fetchable native text, image-primary exclusion, secondary Off, timing and AirPlay limits. External apps receive eligible fetchable SRT sidecars without Plozz styling/dual guarantees; custom templates receive no subtitle links. Choose a track explains retained source-authored names for same-language versions and the auto qualifier for an inferred language, not translated captions."
     },
     "music": {
       "documents": [
@@ -2711,9 +2724,11 @@
         "Sources/FeatureSettings/CardCaptionCustomizationContent.swift",
         "Sources/CoreModels/WatchStatusIndicatorSettingsStore.swift",
         "Sources/FeatureSettings/ArtworkSettingsControls.swift",
-        "Sources/CoreModels/ArtworkSettings.swift"
+        "Sources/CoreModels/ArtworkSettings.swift",
+        "Sources/FeatureSettings/PlozzLogoPicker.swift",
+        "Sources/CoreUI/PlozzBrand.swift"
       ],
-      "summary": "Keep theme/cards orientation in Appearance, with linked focused artwork and Circadian tasks. The artwork guide follows preset selection and Home, Libraries, Across the app in UI order, explains source tradeoffs and platform-specific rows, and links safe download image recovery. Labels presets replace custom page defaults/row overrides; contextual editors share those preferences. Watch marks, episode counts and progress bars have independent controls without changing history. Spoiler Protection remains in Screens & Navigation > All screens, not Appearance."
+      "summary": "Keep theme/cards orientation in Appearance, with linked focused artwork and Circadian tasks. Plozz logo is inside Theme on Apple TV and the final group of mobile Appearance. Its Default, Plozzy and Classic choices change the system app icon on this device, not a synced profile preference; Classic also selects older in-app artwork while Default/Plozzy share the modern artwork. The guide explains the visible error alert and retry without adding a separate page. The artwork guide follows preset selection and Home, Libraries, Across the app in UI order, explains source tradeoffs and platform-specific rows, and links safe download image recovery. Labels presets replace custom page defaults/row overrides; contextual editors share those preferences. Watch marks, episode counts and progress bars have independent controls without changing history. Spoiler Protection remains in Screens & Navigation > All screens, not Appearance."
     },
     "language": {
       "areas": [
@@ -2876,9 +2891,11 @@
         "Sources/FeaturePlayback/SubtitleStyleEditingContext.swift",
         "Sources/FeaturePlayback/SubtitlePreviewControls.swift",
         "Sources/FeaturePlayback/SubtitleStylePreview.swift",
-        "Sources/EnginePlozzigen/PlozzigenVideoEngine.swift"
+        "Sources/EnginePlozzigen/PlozzigenVideoEngine.swift",
+        "Sources/CoreModels/SeriesTrackPreference.swift",
+        "Sources/FeaturePlayback/SeriesTrackMemory.swift"
       ],
-      "summary": "Combine language codes/device fallback, per-content policies, SDH/search, remembered series choices and text/image styling limits rather than separate pages per preference. Explain Prefer SDH fallback versus strict Only SDH selection and matching device caption appearance with replacement confirmation. Appearance edits leave matching; changing only Auto-Move Away from Controls or Override ASS/SSA styling preserves it. Keep captions near the picture explains default-on control avoidance and the overlap tradeoff. Use your style instead of file formatting explains the three source-formatting toggles, the default-off ASS/SSA override in Settings-only non-Live-TV styling, loss of authored signs/karaoke and explicit restoration. Reset to App Default preserves that override. Change appearance explains Apple TV's full-screen preview and focused sample options versus mobile Preview options; the sample is not the reader's video."
+      "summary": "Combine language codes/device fallback, per-content policies, SDH/search, remembered series choices and text/image styling limits rather than separate pages per preference. Series memory retains language and forced-track intent, not an exact subtitle file; a missing forced track can leave automatic captions off rather than substitute full dialogue. The guide explains this beside automatic choices and the existing per-series memory switch. Explain Prefer SDH fallback versus strict Only SDH selection and matching device caption appearance with replacement confirmation. Appearance edits leave matching; changing only Auto-Move Away from Controls or Override ASS/SSA styling preserves it. Keep captions near the picture explains default-on control avoidance and the overlap tradeoff. Use your style instead of file formatting explains the three source-formatting toggles, the default-off ASS/SSA override in Settings-only non-Live-TV styling, loss of authored signs/karaoke and explicit restoration. Reset to App Default preserves that override. Change appearance explains Apple TV's full-screen preview and focused sample options versus mobile Preview options; the sample is not the reader's video."
     },
     "trackers": {
       "areas": [
@@ -4440,7 +4457,7 @@
       ],
       "navigation": "Enter browsing after selecting a Plozz profile; use the sidebar or top bar.",
       "experience": "Open Home, Search, libraries, Watchlist, Upcoming, Discover, Live TV, Music, Settings, or profile switching. Upcoming opens the shared calendar rather than Discover or a Home row grid.",
-      "conditions": "Apple TV. Destination order follows the active profile's saved local layout; Music requires accessible music, combined libraries require multiple eligible video libraries, and Live TV follows enabled sources. Discover is excluded for Kids profiles; otherwise it is automatically shown with Seerr or hidden without it until an explicit Show/Hide choice overrides automatic visibility. Its shared destination owns feed/filter controls rather than adding them to navigation.",
+      "conditions": "Apple TV. Destination order follows the active profile's saved local layout; Music requires accessible music, combined libraries require multiple eligible video libraries, and Live TV follows enabled sources. Discover is excluded for Kids profiles; otherwise it is automatically shown with Seerr or hidden without it until an explicit Show/Hide choice overrides automatic visibility. Its shared destination owns feed/filter controls rather than adding them to navigation. PlayerPresentation shows Source Unavailable or Couldn't load versions when preparing playback or switching versions/titles fails. Try Again is offered only for a rate-limited preparation before a player exists; Close player remains available. A source-access failure asks the viewer to connect or enable that source rather than retrying unavailable authorization.",
       "controls": [
         {
           "text": "Movies",
@@ -4505,6 +4522,18 @@
         {
           "text": "Profile access changed",
           "source": "Sources/AppShell/LiveTVShellDestination.swift"
+        },
+        {
+          "text": "Source Unavailable",
+          "source": "Sources/AppShell/PlayerPresentation.swift"
+        },
+        {
+          "text": "Couldn't load versions",
+          "source": "Sources/AppShell/PlayerPresentation.swift"
+        },
+        {
+          "text": "Try Again",
+          "source": "Sources/AppShell/PlayerPresentation.swift"
         },
         {
           "text": "Close player",
@@ -8279,6 +8308,10 @@
     "Sources/AppShelliOS/PlozziOSMetadataDiagnosticsView.swift": {
       "sources": [
         "Sources/AppShelliOS/PlozziOSMetadataDiagnosticsView.swift",
+        "Sources/AppShelliOS/PlozziOSMetadataSettingsView.swift",
+        "Sources/AppRuntime/MediaShareRuntime.swift",
+        "Sources/MetadataKit/MetadataDiskCache.swift",
+        "Sources/CoreUI/ArtworkImageCache.swift",
         "Sources/CoreUI/AmbientGradientBackground.swift",
         "Sources/CoreUI/SettingsSurfaces.swift",
         "Sources/CoreUI/SettingsPageSurface.swift",
@@ -8294,22 +8327,10 @@
       ],
       "navigation": "Open Diagnostics within mobile Metadata Providers settings.",
       "experience": "Inspect artwork/lookup state and clear rebuildable metadata caches.",
-      "conditions": "iPhone/iPad; provider counters and cache entries may be absent until lookups occur. Clearing these caches is not deleting media.",
+      "conditions": "iPhone/iPad; provider counters and cache entries may be absent until lookups occur. Overview contains artwork/URL cache sizes, results, work and provider health, then Refresh; its footer shows Loading… or the captured update time. Running/Idle are fixed work states, while queue counts and unavailable-provider reasons are data. Stored Fields follows, with None yet or source counts and conditional unavailable sources. Cache then offers Artwork limit and Lookups limit before Clear Cache and its confirmation. Lowering a budget immediately evicts excess cached data. Clearing these rebuildable caches does not delete media or downloads.",
       "controls": [
         {
           "text": "Diagnostics",
-          "source": "Sources/AppShelliOS/PlozziOSMetadataDiagnosticsView.swift"
-        },
-        {
-          "text": "Clear cached metadata and artwork?",
-          "source": "Sources/AppShelliOS/PlozziOSMetadataDiagnosticsView.swift"
-        },
-        {
-          "text": "Clear Cache",
-          "source": "Sources/AppShelliOS/PlozziOSMetadataDiagnosticsView.swift"
-        },
-        {
-          "text": "Cancel",
           "source": "Sources/AppShelliOS/PlozziOSMetadataDiagnosticsView.swift"
         },
         {
@@ -8333,7 +8354,19 @@
           "source": "Sources/AppShelliOS/PlozziOSMetadataDiagnosticsView.swift"
         },
         {
+          "text": "Running",
+          "source": "Sources/AppShelliOS/PlozziOSMetadataDiagnosticsView.swift"
+        },
+        {
+          "text": "Idle",
+          "source": "Sources/AppShelliOS/PlozziOSMetadataDiagnosticsView.swift"
+        },
+        {
           "text": "Provider health",
+          "source": "Sources/AppShelliOS/PlozziOSMetadataDiagnosticsView.swift"
+        },
+        {
+          "text": "All sources healthy",
           "source": "Sources/AppShelliOS/PlozziOSMetadataDiagnosticsView.swift"
         },
         {
@@ -8369,7 +8402,15 @@
           "source": "Sources/AppShelliOS/PlozziOSMetadataDiagnosticsView.swift"
         },
         {
-          "text": "All sources healthy",
+          "text": "Clear Cache",
+          "source": "Sources/AppShelliOS/PlozziOSMetadataDiagnosticsView.swift"
+        },
+        {
+          "text": "Clear cached metadata and artwork?",
+          "source": "Sources/AppShelliOS/PlozziOSMetadataDiagnosticsView.swift"
+        },
+        {
+          "text": "Cancel",
           "source": "Sources/AppShelliOS/PlozziOSMetadataDiagnosticsView.swift"
         }
       ],
@@ -8383,6 +8424,12 @@
     "Sources/AppShelliOS/PlozziOSMetadataSettingsView.swift": {
       "sources": [
         "Sources/AppShelliOS/PlozziOSMetadataSettingsView.swift",
+        "Sources/CoreUI/LiftableReorderList.swift",
+        "Sources/CoreModels/MetadataSourceAttribution.swift",
+        "Sources/MetadataKit/MetadataEnrichmentConfig.swift",
+        "Sources/FeatureSettings/MetadataSettingsDetailView.swift",
+        "Sources/AppShelliOS/PlozziOSMetadataSettingsWiring.swift",
+        "Sources/AppShelliOS/PlozziOSSettingsView.swift",
         "Sources/CoreModels/TMDBUserKeyModel.swift",
         "Sources/CoreUI/AmbientGradientBackground.swift",
         "Sources/CoreUI/SettingsSurfaces.swift",
@@ -8399,12 +8446,8 @@
       ],
       "navigation": "From an adult mobile profile, open Settings > Metadata Providers or its Artwork shortcut.",
       "experience": "Choose recommended/custom sources, order or disable providers, verify a personal TMDB token, and inspect cache use.",
-      "conditions": "iPhone/iPad; shared across profiles. Available rating and metadata fields depend on providers and supplied data, not a guaranteed value for every title. Order offers Recommended or Custom. Custom shows the draggable provider Priority list and Disabled divider; provider names come from MetadataSourceAttribution. The TMDB action reads Save Key until configured, then Replace Key, and is disabled while the draft is blank. Saving a nonblank key does not establish that it authenticates; Verify Key checks that separately.",
+      "conditions": "iPhone/iPad; shared across profiles on this device. The root Manage Plozz entry is hidden for Kids profiles; the Artwork shortcut instead follows canManageProviders and is hidden while Kids parental access is sealed. A Kids profile without a household PIN, or an unlocked parental settings session, can expose that mobile shortcut. The guide uses the unambiguous non-Kids root route. Available rating and metadata fields depend on providers and supplied data, not a guaranteed value for every title. Order offers Recommended or Custom. Custom shows the provider Priority list, then Disabled and its empty-list drop hint; drag handles reorder providers and a held provider offers Disable/Enable plus move actions through LiftableReorderList's enableDisable mode, not Hide/Show. Provider names come from MetadataSourceAttribution and initially follow MetadataEnrichmentConfig's baseline order; saved ordering/disablement changes their placement. Artwork follows the provider group, then Optional: Use your own TMDB key and Diagnostics. The TMDB action reads Save Key until configured, then Replace Key, and is disabled while the draft is blank. Verification status precedes the actions; saving a nonblank key does not establish that it authenticates. Verify Key distinguishes authentication failure from unavailable connectivity, and the token remains on this device.",
       "controls": [
-        {
-          "text": "Artwork",
-          "source": "Sources/AppShelliOS/PlozziOSMetadataSettingsView.swift"
-        },
         {
           "text": "Metadata Providers",
           "source": "Sources/AppShelliOS/PlozziOSMetadataSettingsView.swift"
@@ -8430,6 +8473,70 @@
           "source": "Sources/AppShelliOS/PlozziOSMetadataSettingsView.swift"
         },
         {
+          "text": "TheTVDB",
+          "source": "Sources/CoreModels/MetadataSourceAttribution.swift"
+        },
+        {
+          "text": "TMDB",
+          "source": "Sources/CoreModels/MetadataSourceAttribution.swift"
+        },
+        {
+          "text": "AniList",
+          "source": "Sources/CoreModels/MetadataSourceAttribution.swift"
+        },
+        {
+          "text": "TVmaze",
+          "source": "Sources/CoreModels/MetadataSourceAttribution.swift"
+        },
+        {
+          "text": "Kitsu",
+          "source": "Sources/CoreModels/MetadataSourceAttribution.swift"
+        },
+        {
+          "text": "Wikidata",
+          "source": "Sources/CoreModels/MetadataSourceAttribution.swift"
+        },
+        {
+          "text": "Wikipedia",
+          "source": "Sources/CoreModels/MetadataSourceAttribution.swift"
+        },
+        {
+          "text": "OMDb",
+          "source": "Sources/CoreModels/MetadataSourceAttribution.swift"
+        },
+        {
+          "text": "Deezer",
+          "source": "Sources/CoreModels/MetadataSourceAttribution.swift"
+        },
+        {
+          "text": "MusicBrainz",
+          "source": "Sources/CoreModels/MetadataSourceAttribution.swift"
+        },
+        {
+          "text": "Disable",
+          "source": "Sources/CoreUI/LiftableReorderList.swift"
+        },
+        {
+          "text": "Enable",
+          "source": "Sources/CoreUI/LiftableReorderList.swift"
+        },
+        {
+          "text": "Move Up",
+          "source": "Sources/CoreUI/LiftableReorderList.swift"
+        },
+        {
+          "text": "Move Down",
+          "source": "Sources/CoreUI/LiftableReorderList.swift"
+        },
+        {
+          "text": "Move to top",
+          "source": "Sources/CoreUI/LiftableReorderList.swift"
+        },
+        {
+          "text": "Move to bottom",
+          "source": "Sources/CoreUI/LiftableReorderList.swift"
+        },
+        {
           "text": "Disabled",
           "source": "Sources/AppShelliOS/PlozziOSMetadataSettingsView.swift"
         },
@@ -8438,7 +8545,11 @@
           "source": "Sources/AppShelliOS/PlozziOSMetadataSettingsView.swift"
         },
         {
-          "text": "Your Own TMDB Key",
+          "text": "Artwork",
+          "source": "Sources/AppShelliOS/PlozziOSMetadataSettingsView.swift"
+        },
+        {
+          "text": "Optional: Use your own TMDB key",
           "source": "Sources/AppShelliOS/PlozziOSMetadataSettingsView.swift"
         },
         {
@@ -8447,22 +8558,6 @@
         },
         {
           "text": "TMDB v4 API Read Access Token",
-          "source": "Sources/AppShelliOS/PlozziOSMetadataSettingsView.swift"
-        },
-        {
-          "text": "Save Key",
-          "source": "Sources/AppShelliOS/PlozziOSMetadataSettingsView.swift"
-        },
-        {
-          "text": "Replace Key",
-          "source": "Sources/AppShelliOS/PlozziOSMetadataSettingsView.swift"
-        },
-        {
-          "text": "Verify Key",
-          "source": "Sources/AppShelliOS/PlozziOSMetadataSettingsView.swift"
-        },
-        {
-          "text": "Remove Key",
           "source": "Sources/AppShelliOS/PlozziOSMetadataSettingsView.swift"
         },
         {
@@ -8479,6 +8574,22 @@
         },
         {
           "text": "Couldn't reach TMDB to check the key. Try again in a moment.",
+          "source": "Sources/AppShelliOS/PlozziOSMetadataSettingsView.swift"
+        },
+        {
+          "text": "Save Key",
+          "source": "Sources/AppShelliOS/PlozziOSMetadataSettingsView.swift"
+        },
+        {
+          "text": "Replace Key",
+          "source": "Sources/AppShelliOS/PlozziOSMetadataSettingsView.swift"
+        },
+        {
+          "text": "Verify Key",
+          "source": "Sources/AppShelliOS/PlozziOSMetadataSettingsView.swift"
+        },
+        {
+          "text": "Remove Key",
           "source": "Sources/AppShelliOS/PlozziOSMetadataSettingsView.swift"
         },
         {
@@ -10261,6 +10372,8 @@
     "Sources/AppShelliOS/PlozziOSSettingsView.swift": {
       "sources": [
         "Sources/AppShelliOS/PlozziOSSettingsView.swift",
+        "Sources/CoreUI/PlozzBrand.swift",
+        "Sources/FeatureSettings/PlozzLogoPicker.swift",
         "Sources/AppShelliOS/PlozziOSPlayerControlsOverlay.swift",
         "Sources/CoreUI/ProfileSettingsCategory.swift",
         "Sources/CoreUI/SettingsCopy.swift",
@@ -10301,8 +10414,8 @@
         "iPhone",
         "iPad"
       ],
-      "navigation": "Open Settings from iPhone/iPad navigation. The control inventory walks the root first, then Playback, Subtitles, Live TV/Sources, Appearance, Screens & Navigation, Language, Profiles and source details. Within each destination it follows visible order, placing nested picker choices and conditional branches beside their parent. Playback uses the shared form sections; Streaming quality follows Resuming playback, while buffers are later in Video. Other child pages retain their own screen records. A busy share's scan status appears above the profile header; guide-preparation notices can overlay the root or a destination. Search can open child settings directly, subject to their normal authorization.",
-      "experience": "Change playback, captions, Live TV, libraries, presentation, trackers, language and authorized household services. Playback follows the shared form order, with mobile Streaming quality after Resuming playback. In Player, default zoom, phone-only orientation, automatic hiding and volume/brightness gestures precede the Player tabs link. That child destination offers independent default-on Chapters, Cast, Episodes, Playlist and Continue Watching switches; tabs still need corresponding content and Info remains available. Audio places Identify songs after Prefer lossless audio and Background Audio; recognition defaults on, needs internet and supported playback, and uses Shazam with playback audio rather than the microphone. Version selection offers Choose on first play while unset, then Ask every time, Choose automatically and Use first from server in enum order; its How automatic selection works action appears only with automatic mode selected and closes with Done. Focus-only episode descriptions are Apple TV-only and absent here.",
+      "navigation": "Open Settings from iPhone/iPad navigation. The control inventory walks the root first, then Playback, Subtitles, Live TV/Sources, Appearance, Screens & Navigation, Language, Profiles and source details. Within each destination it follows visible order, placing nested picker choices and conditional branches beside their parent. Playback uses the shared form sections; Streaming quality follows Resuming playback, while buffers are later in Video. Appearance ends with the Plozz logo group, after Cards, Artwork and the nested Circadian Mode controls; unlike Apple TV, there is no Theme subpage for logo selection. Other child pages retain their own screen records. A busy share's scan status appears above the profile header; guide-preparation notices can overlay the root or a destination. Search can open child settings directly, subject to their normal authorization.",
+      "experience": "Change playback, captions, Live TV, libraries, presentation, trackers, language and authorized household services. Playback follows the shared form order, with mobile Streaming quality after Resuming playback. In Player, default zoom, phone-only orientation, automatic hiding and volume/brightness gestures precede the Player tabs link. That child destination offers independent default-on Chapters, Cast, Episodes, Playlist and Continue Watching switches; tabs still need corresponding content and Info remains available. Audio places Identify songs after Prefer lossless audio and Background Audio; recognition defaults on, needs internet and supported playback, and uses Shazam with playback audio rather than the microphone. Version selection offers Choose on first play while unset, then Ask every time, Choose automatically and Use first from server in enum order; its How automatic selection works action appears only with automatic mode selected and closes with Done. Focus-only episode descriptions are Apple TV-only and absent here. Plozz logo offers Default, Plozzy and Classic in that order, independently of beta music or provider permissions. The shared system icon selection applies across Plozz profiles on this device and is not synced. Classic also changes in-app branding; Default/Plozzy share modern in-app artwork. Choices disable while changing; failure presents Couldn't change the app icon with OK and refreshes the actual selected icon.",
       "conditions": "iPhone/iPad compact and regular-width layouts. Category order is Playback, Subtitles, Live TV, Sources, Downloads, Appearance, Screens & Navigation, Trackers, Seerr, Language. Downloads requires the mobile offline feature; Downloads and Seerr are hidden in Kids profiles. Player orientation appears only on iPhone, in enum order: Follow device orientation, Portrait, Landscape auto, Landscape left, Landscape right. Runtime enforcement requires a full-screen compact-phone window. Follow device orientation respects system rotation lock; Landscape auto leases motion updates only for the active eligible player and can follow sideways direction despite rotation lock. Fixed landscape choices refer to the top of the phone; iPad uses system rotation with no picker. Manage Plozz is absent for Kids. Only Kids profiles with a household Parental PIN replace the ordinary Sources category with Name & Avatar and move Sources/Manage Profile into Parental Controls, where they require unlock. Without that PIN, Kids retains ordinary Sources and Manage Profile. Edit/Done reflects SwiftUI list-editing state on Rating sources & order; profile management instead uses the app's Edit Profiles/Done Editing. Internal developer actions require deliberate version-based activation and are not reader setup steps. Appearance starts with Theme: CompactThemePicker uses AppTheme.pickerOrder (Black, Dark, Light, System), then Gradient Backgrounds and Liquid Glass (System, On, Off). Only builds with the beta mobile music runtime expose Music player next in that group. Its nested picker uses Match App Theme, Artwork, Black, Dark, Light; Match follows the app palette and gradients, while overrides affect the full player only. Mobile has no Show album, quality & lyrics source switch. Cards, Artwork and Circadian Mode follow the Theme group. Cards contains Labels, Watch indicators, Style, Display Size; Focus is Apple TV-only. Label presets replace overrides; Custom is a readout in the compact picker when no preset matches. Customize labels from Cards offers all nine Page choices; from Movie & show details it contains Episodes, Related titles and Extras without a Page picker. Home/Recommended use Default with On/Off/Mixed, followed by Overrides; Continue Watching and Home's Libraries use Use default/On/Off. Other pages use On/Off only. The color picker is hidden with Hidden watch indicators; Episode count style appears only with episode counts enabled. Circadian Mode has a master switch followed by Schedule (Auto, Manual, Always On). With the switch off, Schedule is disabled and the other controls are hidden. Auto reveals Location; Manual reveals Turns on/Turns off in device-local time. Region names and clock values are data, not fixed captions. Picture then shows Warmth, Dimness and Fade; Fade is hidden for Always On. Preview has Preview at Full Strength, Preview a Day and a conditional Simulated time readout. Turning the mode off or leaving stops preview. Separate audio/subtitle rules replace the base picker with Movies, TV Shows, Anime and Everything else; language names are supplied by the language catalogue. Time before the end needs Show Up Next card; Customize Live TV subtitles needs a separate Live TV style. Subtitle download settings remain visible, but downloads still need a supported server. Skip-marker Customize requires skipping enabled; its content-category switches gate each marker's overrides, and Use default/Off are per-marker choices. Settings search is available from the root; selecting a result briefly highlights the control and still checks parental authorization. It never enables a prerequisite automatically. After explicit IPTV setup/refresh, a shared guide notice can remain across navigation while the account is authorized. It is hidden behind another transient message. Dismiss hides only the notice; terminal notices also auto-dismiss after five seconds. Percentages describe the current stage, not total work. Profile/account authorization changes cancel and remove scoped work; this does not promise OS background execution. Trailers & music is the shared nested destination, reached from Movie & show details or an enabled Home hero. Nested controls are audited here and on HeroSettingsControls in UI order: Trailers policy (Off, Server only, Server + YouTube), Home autoplay with its conditional Start muted, then Details with Detail background (Off, Trailer, Theme music), its separate conditional Start muted, or Theme music volume and preview controls. Off disables trailers/autoplay but not music or other extras; YouTube is manual/external only. The settings are profile-specific and the Home/detail choices are independent. Playback exposes Discs before Advanced. Disc playback defaults to Play video and is a profile preference; Open disc menu affects attemptable network-share BDMV folders only. The helper warns that only HDMV menus are supported and menu videos do not update watch progress. Unsupported menu metadata selects video instead; the DEBUG-only BD-J switch is not production support. Default player zoom is profile-scoped, with independent phone/tablet/television values initially Normal. Custom reveals Zoom at 50%-200%; TV uses an accelerating stepper and mobile a slider. Explicit movie/series choices override the default; unidentified disc timelines use Normal, while a new live channel restores the platform default. Video upscaling is profile-scoped and defaults to Automatic, then resolves Animation from animation/anime metadata or Standard otherwise. Off, Automatic, Standard and Animation are in that order. Hardware, SDR, source dimensions, display size and engine eligibility determine actual enhancement; the saved preference applies to new playback, including Live TV. Session-only changes belong to the player, not these defaults. The mobile Playback section order is Autoplay & Up Next, Intros, credits & more, Resuming playback, Streaming quality, Seeking, Player, Audio, Video, Versions, Discs and Advanced. Subtitle memory is now in Subtitles > Behavior, after per-category Show subtitles rules and before Download subtitles automatically. Cross-server history moved out of Playback to the separately audited Trackers page. Auto-hide controls is profile-scoped and defaults to While playing, followed by While playing or paused and Never. VoiceOver and Switch Control prevent automatic hiding in the movie/episode overlay. This does not configure the separate music player. Sources lists only the active profile’s included connections and routes to ProfileSourcesView; Manage Plozz has no household source-removal row. Screens & Navigation > Libraries still controls presentation. The uninstantiated PlozziOSAccountDetailView is not a reachable mobile destination.",
       "controls": [
         {
@@ -11052,6 +11165,30 @@
         {
           "text": "Simulated time",
           "source": "Sources/AppShelliOS/PlozziOSSettingsView.swift"
+        },
+        {
+          "text": "Plozz logo",
+          "source": "Sources/AppShelliOS/PlozziOSSettingsView.swift"
+        },
+        {
+          "text": "Default",
+          "source": "Sources/CoreUI/PlozzBrand.swift"
+        },
+        {
+          "text": "Plozzy",
+          "source": "Sources/CoreUI/PlozzBrand.swift"
+        },
+        {
+          "text": "Classic",
+          "source": "Sources/CoreUI/PlozzBrand.swift"
+        },
+        {
+          "text": "Couldn't change the app icon",
+          "source": "Sources/FeatureSettings/PlozzLogoPicker.swift"
+        },
+        {
+          "text": "OK",
+          "source": "Sources/FeatureSettings/PlozzLogoPicker.swift"
         },
         {
           "text": "Screens & Navigation",
@@ -14178,6 +14315,20 @@
       ],
       "omitKind": "shared-component",
       "omitReason": "Reusable PlexHomeUserRow.swift is wired into Sources/CoreUI/PlexHomeOnboardingView.swift, Sources/AppShell/ProfileServerIdentityPromptView.swift, Sources/CoreUI/PlexHomeOnboardingView.swift, Sources/FeatureSettings/PlexLinkedUserDetailView.swift through the cited construction paths. Visible controls are inventoried on those parents, not a separate destination."
+    },
+    "Sources/CoreUI/PlozzBrand.swift": {
+      "sources": [
+        "Sources/CoreUI/PlozzBrand.swift",
+        "Sources/FeatureSettings/PlozzLogoPicker.swift",
+        "Sources/FeatureSettings/PreferenceDetailViews.swift",
+        "Sources/AppShelliOS/PlozziOSSettingsView.swift",
+        "App/Plozz/PlozzApp.swift",
+        "App/PlozziOS/PlozziOSApp.swift",
+        "App/Resources/Info.plist",
+        "project.yml"
+      ],
+      "omitKind": "shared-component",
+      "omitReason": "Shared Default/Plozzy/Classic label definitions, system alternate-icon selection, environment scope and branding artwork do not form another destination. Both app roots inject the selection. PlozzLogoPicker exposes the choices in PreferenceDetailViews' Appearance > Theme and the final group of PlozziOSSettingsView's Appearance; their ordered controls and failure alert are inventoried on those parents. Selection reads the actual system icon and is device-wide rather than profile-synced. Classic uses older in-app artwork; Default and Plozzy intentionally share modern artwork. Icon declarations and target build settings confirm the alternate names on both platforms."
     },
     "Sources/CoreUI/PlozzChannelWordmark.swift": {
       "sources": [
@@ -27761,6 +27912,9 @@
     "Sources/FeatureSettings/MetadataSettingsDetailView.swift": {
       "sources": [
         "Sources/FeatureSettings/MetadataSettingsDetailView.swift",
+        "Sources/FeatureSettings/SettingsView.swift",
+        "Sources/CoreModels/MetadataSourceAttribution.swift",
+        "Sources/MetadataKit/MetadataEnrichmentConfig.swift",
         "Sources/CoreUI/LabeledSettingRow.swift",
         "Sources/CoreUI/SettingsStepper.swift",
         "Sources/CoreUI/LiftableReorderList.swift",
@@ -27780,7 +27934,7 @@
       ],
       "navigation": "From an adult Apple TV profile, open Metadata Providers in Settings or its Artwork shortcut.",
       "experience": "Choose recommended/custom field sources, disable/order providers, verify a personal token, or inspect/rebuild caches.",
-      "conditions": "Apple TV household-wide settings. Main-page order is Providers, Artwork, Your Own TMDB Key, Diagnostics; Diagnostics contains Overview, Stored Fields and Cache. Custom shows provider ordering/Disabled and the Apple TV-only Reset to Recommended action. Selecting Recommended preserves the custom lists, whereas Reset to Recommended discards overrides. Provider credentials and returned metadata govern fields; disabled providers cannot supply missing ratings.",
+      "conditions": "Apple TV household-wide settings. Main-page order is Providers, Artwork, Your Own TMDB Key, Diagnostics; Diagnostics contains Overview, Stored Fields and Cache. Custom shows the provider list in MetadataEnrichmentConfig's baseline order until customized, with names from MetadataSourceAttribution; stored order and disabled choices change their placement. Click lifts a provider, up/down moves it and another click drops it; holding exposes Disable/Enable and move actions through LiftableReorderList's enableDisable mode, not Hide/Show. Other page controls disable while a provider is lifted. The Disabled divider has a drop hint when empty, followed by the Apple TV-only Reset to Recommended action. Selecting Recommended preserves the custom lists, whereas Reset to Recommended discards overrides. Provider credentials and returned metadata govern fields; disabled providers cannot supply missing ratings. Verification status precedes token actions; Verify Key distinguishes rejection from unreachable TMDB. Diagnostics cache budgets evict excess data immediately when lowered; they do not set video/download limits.",
       "controls": [
         {
           "text": "Metadata Providers",
@@ -27799,7 +27953,79 @@
           "source": "Sources/FeatureSettings/MetadataSettingsDetailView.swift"
         },
         {
+          "text": "Selected",
+          "source": "Sources/FeatureSettings/SettingsSegmentedPicker.swift"
+        },
+        {
+          "text": "TheTVDB",
+          "source": "Sources/CoreModels/MetadataSourceAttribution.swift"
+        },
+        {
+          "text": "TMDB",
+          "source": "Sources/CoreModels/MetadataSourceAttribution.swift"
+        },
+        {
+          "text": "AniList",
+          "source": "Sources/CoreModels/MetadataSourceAttribution.swift"
+        },
+        {
+          "text": "TVmaze",
+          "source": "Sources/CoreModels/MetadataSourceAttribution.swift"
+        },
+        {
+          "text": "Kitsu",
+          "source": "Sources/CoreModels/MetadataSourceAttribution.swift"
+        },
+        {
+          "text": "Wikidata",
+          "source": "Sources/CoreModels/MetadataSourceAttribution.swift"
+        },
+        {
+          "text": "Wikipedia",
+          "source": "Sources/CoreModels/MetadataSourceAttribution.swift"
+        },
+        {
+          "text": "OMDb",
+          "source": "Sources/CoreModels/MetadataSourceAttribution.swift"
+        },
+        {
+          "text": "Deezer",
+          "source": "Sources/CoreModels/MetadataSourceAttribution.swift"
+        },
+        {
+          "text": "MusicBrainz",
+          "source": "Sources/CoreModels/MetadataSourceAttribution.swift"
+        },
+        {
+          "text": "Disable",
+          "source": "Sources/CoreUI/LiftableReorderList.swift"
+        },
+        {
+          "text": "Enable",
+          "source": "Sources/CoreUI/LiftableReorderList.swift"
+        },
+        {
+          "text": "Move Up",
+          "source": "Sources/CoreUI/LiftableReorderList.swift"
+        },
+        {
+          "text": "Move Down",
+          "source": "Sources/CoreUI/LiftableReorderList.swift"
+        },
+        {
+          "text": "Move to top",
+          "source": "Sources/CoreUI/LiftableReorderList.swift"
+        },
+        {
+          "text": "Move to bottom",
+          "source": "Sources/CoreUI/LiftableReorderList.swift"
+        },
+        {
           "text": "Disabled",
+          "source": "Sources/FeatureSettings/MetadataSettingsDetailView.swift"
+        },
+        {
+          "text": "Move a provider here to stop using it.",
           "source": "Sources/FeatureSettings/MetadataSettingsDetailView.swift"
         },
         {
@@ -27823,22 +28049,6 @@
           "source": "Sources/FeatureSettings/MetadataSettingsDetailView.swift"
         },
         {
-          "text": "Save Key",
-          "source": "Sources/FeatureSettings/MetadataSettingsDetailView.swift"
-        },
-        {
-          "text": "Replace Key",
-          "source": "Sources/FeatureSettings/MetadataSettingsDetailView.swift"
-        },
-        {
-          "text": "Verify Key",
-          "source": "Sources/FeatureSettings/MetadataSettingsDetailView.swift"
-        },
-        {
-          "text": "Remove Key",
-          "source": "Sources/FeatureSettings/MetadataSettingsDetailView.swift"
-        },
-        {
           "text": "Checking…",
           "source": "Sources/FeatureSettings/MetadataSettingsDetailView.swift"
         },
@@ -27852,6 +28062,22 @@
         },
         {
           "text": "Couldn't reach TMDB to check the key. Try again in a moment.",
+          "source": "Sources/FeatureSettings/MetadataSettingsDetailView.swift"
+        },
+        {
+          "text": "Save Key",
+          "source": "Sources/FeatureSettings/MetadataSettingsDetailView.swift"
+        },
+        {
+          "text": "Replace Key",
+          "source": "Sources/FeatureSettings/MetadataSettingsDetailView.swift"
+        },
+        {
+          "text": "Verify Key",
+          "source": "Sources/FeatureSettings/MetadataSettingsDetailView.swift"
+        },
+        {
+          "text": "Remove Key",
           "source": "Sources/FeatureSettings/MetadataSettingsDetailView.swift"
         },
         {
@@ -27891,6 +28117,14 @@
           "source": "Sources/FeatureSettings/MetadataSettingsDetailView.swift"
         },
         {
+          "text": "Running",
+          "source": "Sources/FeatureSettings/MetadataSettingsDetailView.swift"
+        },
+        {
+          "text": "Idle",
+          "source": "Sources/FeatureSettings/MetadataSettingsDetailView.swift"
+        },
+        {
           "text": "Provider health",
           "source": "Sources/FeatureSettings/MetadataSettingsDetailView.swift"
         },
@@ -27915,6 +28149,10 @@
           "source": "Sources/FeatureSettings/MetadataSettingsDetailView.swift"
         },
         {
+          "text": "Artwork",
+          "source": "Sources/FeatureSettings/MetadataSettingsDetailView.swift"
+        },
+        {
           "text": "Lookups",
           "source": "Sources/FeatureSettings/MetadataSettingsDetailView.swift"
         },
@@ -27929,34 +28167,6 @@
         {
           "text": "Cancel",
           "source": "Sources/FeatureSettings/MetadataSettingsDetailView.swift"
-        },
-        {
-          "text": "Hide",
-          "source": "Sources/CoreUI/LiftableReorderList.swift"
-        },
-        {
-          "text": "Show",
-          "source": "Sources/CoreUI/LiftableReorderList.swift"
-        },
-        {
-          "text": "Move Up",
-          "source": "Sources/CoreUI/LiftableReorderList.swift"
-        },
-        {
-          "text": "Move Down",
-          "source": "Sources/CoreUI/LiftableReorderList.swift"
-        },
-        {
-          "text": "Move to top",
-          "source": "Sources/CoreUI/LiftableReorderList.swift"
-        },
-        {
-          "text": "Move to bottom",
-          "source": "Sources/CoreUI/LiftableReorderList.swift"
-        },
-        {
-          "text": "Selected",
-          "source": "Sources/FeatureSettings/SettingsSegmentedPicker.swift"
         }
       ],
       "documents": [
@@ -28539,9 +28749,21 @@
         }
       ]
     },
+    "Sources/FeatureSettings/PlozzLogoPicker.swift": {
+      "sources": [
+        "Sources/FeatureSettings/PlozzLogoPicker.swift",
+        "Sources/CoreUI/PlozzBrand.swift",
+        "Sources/FeatureSettings/PreferenceDetailViews.swift",
+        "Sources/AppShelliOS/PlozziOSSettingsView.swift"
+      ],
+      "omitKind": "shared-component",
+      "omitReason": "Three preview cards are embedded under Plozz logo in PreferenceDetailViews' Apple TV Appearance > Theme pane and PlozziOSSettingsView's final mobile Appearance group, not a separate screen. Default, Plozzy and Classic are defined by PlozzBrand; the failure alert and OK are defined here and inventoried on both parents. Mobile scrolls the choices horizontally. There is no provider, profile or beta-music prerequisite; choices disable only during the system icon change, and errors retain an explicit alert and refreshed actual selection."
+    },
     "Sources/FeatureSettings/PreferenceDetailViews.swift": {
       "sources": [
         "Sources/FeatureSettings/PreferenceDetailViews.swift",
+        "Sources/CoreUI/PlozzBrand.swift",
+        "Sources/FeatureSettings/PlozzLogoPicker.swift",
         "Sources/FeaturePlayback/ControlsAutoHidePolicy.swift",
         "Sources/FeaturePlayback/CustomPlayerContainer.swift",
         "Sources/CoreModels/SubtitlePolicy.swift",
@@ -28578,8 +28800,8 @@
       "platforms": [
         "Apple TV"
       ],
-      "navigation": "Choose Playback, Subtitles, Appearance, Screens & Navigation or Language in Apple TV Settings. The control inventory walks those workspaces in that order, keeping nested picker choices beside their parent and alternative branches together. Appearance's Circadian Mode opens the separately inventoried NightShiftDetailView pane; Home, Libraries, artwork customization and other child screens retain their own records. Row-builder titles that are not rendered by the active workspace are not extra visible headings.",
-      "experience": "Navigate profile settings workspaces in visible order. Playback follows the shared form order: Autoplay & Up Next, Intros, credits & more, Resuming playback, Seeking, Player, Audio, Video, Versions, Discs and Advanced. Player tabs is in Player. Player tabs lists Chapters, Cast, Episodes, Playlist and Continue Watching, default on per profile; usable content still gates tabs and Info is always retained. Audio places Identify songs after Prefer lossless audio; default-on Shazam recognition needs internet and supported playback and does not use microphone capture. Version selection offers Choose on first play while unset, then Ask every time, Choose automatically and Use first from server in enum order; its information accessory always opens How automatic selection works on Apple TV and the alert closes with Done. In Customize labels, Only show descriptions on focus follows Episodes only on Apple TV's Movie & show details page; it starts off, is disabled when episode labels are off, and changes synopsis visibility without changing spoiler policy.",
+      "navigation": "Choose Playback, Subtitles, Appearance, Screens & Navigation or Language in Apple TV Settings. The control inventory walks those workspaces in that order, keeping nested picker choices beside their parent and alternative branches together. Appearance > Theme places Plozz logo after the theme choices, Gradient Backgrounds and Liquid Glass; the logo picker is not a top-level Appearance row. Appearance's Circadian Mode opens the separately inventoried NightShiftDetailView pane; Home, Libraries, artwork customization and other child screens retain their own records. Row-builder titles that are not rendered by the active workspace are not extra visible headings.",
+      "experience": "Navigate profile settings workspaces in visible order. Playback follows the shared form order: Autoplay & Up Next, Intros, credits & more, Resuming playback, Seeking, Player, Audio, Video, Versions, Discs and Advanced. Player tabs is in Player. Player tabs lists Chapters, Cast, Episodes, Playlist and Continue Watching, default on per profile; usable content still gates tabs and Info is always retained. Audio places Identify songs after Prefer lossless audio; default-on Shazam recognition needs internet and supported playback and does not use microphone capture. Version selection offers Choose on first play while unset, then Ask every time, Choose automatically and Use first from server in enum order; its information accessory always opens How automatic selection works on Apple TV and the alert closes with Done. In Customize labels, Only show descriptions on focus follows Episodes only on Apple TV's Movie & show details page; it starts off, is disabled when episode labels are off, and changes synopsis visibility without changing spoiler policy. Plozz logo offers Default, Plozzy and Classic in that order without provider/profile prerequisites. The shared system icon choice applies across Plozz profiles on this device and is not synced; Classic also changes in-app branding while Default/Plozzy share modern artwork. Choices disable during the change. Failure presents Couldn't change the app icon with OK and refreshes the selected card from the actual system icon.",
       "conditions": "Apple TV uses PlaybackFormSection order and omits the mobile-only Streaming quality section. Resuming playback contains Ask to resume or start over then Rewind on resume. Seeking contains Skip backward, Skip forward then Seek without pausing. Player contains Default player zoom, Auto-hide controls then Player tabs. Audio contains preferred language and separate category rules, series language memory, Prefer lossless audio and Identify songs. Video contains upscaling, Video buffer, Live TV buffer and display fades; Versions follows it. Auto-hide controls is profile-scoped and defaults to While playing, followed by While playing or paused and Never. Shared movie/episode controls stay visible during scrubbing or open panels; VoiceOver and Switch Control prevent automatic hiding. This does not configure the separate music player. Audio defaults, Autoplay and Skip Intervals are internal row-builder titles, not separate headings in this workspace. Separate audio/subtitle rules replace the base picker with Movies, TV Shows, Anime and Everything else; language names come from the language catalogue. Time before the end needs Show Up Next card. Subtitle order is Show subtitles, Subtitle style, Live TV subtitle style, Subtitle language, SDH subtitles, Downloading subtitles, Remember subtitles per series. Customize Live TV subtitles requires a separate style. Downloading subtitles appears for supported server profiles; unsupported profiles see its prerequisite only through a matching search. Skip-marker Customize requires skipping enabled; category switches gate marker-specific rules, where Use default and Off appear. Appearance has Theme, Cards, Artwork, Circadian Mode; Screens & Navigation has App navigation, All screens, Home, Libraries, Movie & show details, Music player. Theme uses AppTheme.pickerOrder: Black, Dark, Light, System. Music player uses Match App Theme, Artwork, Black, Dark, Light, followed by Show album, quality & lyrics source. Match follows app colors and Gradient Backgrounds; Artwork forces cover colors. Overrides affect the full player, not browsing pages. Provider management shortcuts are hidden without permission; engine/platform conditions gate playback and subtitle options. Cards contains Labels, Watch indicators, Focus, Style, Display Size; Focus choices are System, Highlight, Outline. Presets replace label overrides; the compact Custom readout is iOS-only. Customize labels from Cards offers all nine Page choices; from Movie & show details it contains Episodes, Related titles and Extras without a Page picker. Home/Recommended use Default with On/Off/Mixed, followed by Overrides; Continue Watching and Home's Libraries use Use default/On/Off. Other pages use On/Off only. Apple TV cycles these row choices on selection; mobile presents a picker. The color picker is hidden with Hidden watch indicators; Episode count style appears only with episode counts enabled. Trailers & music is the shared nested destination, reached from Movie & show details or an enabled Home hero. Nested controls are audited here and on HeroSettingsControls in UI order: Trailers policy (Off, Server only, Server + YouTube), Home autoplay with its conditional Start muted, then Details with Detail background (Off, Trailer, Theme music), its separate conditional Start muted, or Theme music volume and preview controls. Off disables trailers/autoplay but not music or other extras; YouTube is manual/external only. The settings are profile-specific and the Home/detail choices are independent. Playback exposes Discs before Advanced. Disc playback defaults to Play video and is a profile preference; Open disc menu affects attemptable network-share BDMV folders only. The helper warns that only HDMV menus are supported and menu videos do not update watch progress. Unsupported menu metadata selects video instead; the DEBUG-only BD-J switch is not production support. Default player zoom is profile-scoped, with independent phone/tablet/television values initially Normal. Custom reveals Zoom at 50%-200%; TV uses an accelerating stepper and mobile a slider. Explicit movie/series choices override the default; unidentified disc timelines use Normal, while a new live channel restores the platform default. Video upscaling is profile-scoped and defaults to Automatic, then resolves Animation from animation/anime metadata or Standard otherwise. Off, Automatic, Standard and Animation are in that order. Hardware, SDR, source dimensions, display size and engine eligibility determine actual enhancement; the saved preference applies to new playback, including Live TV. Session-only changes belong to the player, not these defaults. Remember series version choices is the switch in Versions; subtitle memory is a different Remember subtitles per series switch in Subtitles, not a nested Remember per series control. The in-scope frame-rate transition switch is Fade when switching frame rates. No source-only audit implies a running-app inspection.",
       "controls": [
         {
@@ -28989,6 +29211,30 @@
         {
           "text": "Off",
           "source": "Sources/CoreModels/ThemeSettings.swift"
+        },
+        {
+          "text": "Plozz logo",
+          "source": "Sources/FeatureSettings/PreferenceDetailViews.swift"
+        },
+        {
+          "text": "Default",
+          "source": "Sources/CoreUI/PlozzBrand.swift"
+        },
+        {
+          "text": "Plozzy",
+          "source": "Sources/CoreUI/PlozzBrand.swift"
+        },
+        {
+          "text": "Classic",
+          "source": "Sources/CoreUI/PlozzBrand.swift"
+        },
+        {
+          "text": "Couldn't change the app icon",
+          "source": "Sources/FeatureSettings/PlozzLogoPicker.swift"
+        },
+        {
+          "text": "OK",
+          "source": "Sources/FeatureSettings/PlozzLogoPicker.swift"
         },
         {
           "text": "Cards",
