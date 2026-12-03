@@ -26,6 +26,16 @@ function searchTerms(query) {
   return query;
 }
 
+async function searchIndex(engine, query) {
+  const terms = searchTerms(query);
+  const exact = await engine.search(terms);
+  if (exact.results.length || terms.includes('"')) return exact;
+  // Pagefind matches every term. Missing "for" shouldn't hide a bug-report answer.
+  const words = terms.split(/\s+/);
+  const keywords = words.filter(word => !/^(?:a|an|the|for|of)$/i.test(word));
+  return keywords.length && keywords.length < words.length ? engine.search(keywords.join(' ')) : exact;
+}
+
 async function loadIndex(importModule = path => import(path)) {
   const basePath = `/pagefind/${searchHash}/`;
   const { createInstance } = await importModule(`${basePath}pagefind.js`);
@@ -82,7 +92,7 @@ search?.addEventListener('input', async () => {
     indexRequest ??= loadIndex().catch(error => { indexRequest = null; throw error; });
     const engine = await indexRequest;
     if (generation !== searchGeneration) return;
-    const { results: hits } = await engine.search(searchTerms(query));
+    const { results: hits } = await searchIndex(engine, query);
     if (generation !== searchGeneration) return;
     const matches = await Promise.all(hits.slice(0, 12).map(async hit => sectionMatch(await hit.data())));
     if (generation !== searchGeneration) return;

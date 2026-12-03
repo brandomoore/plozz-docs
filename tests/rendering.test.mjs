@@ -45,7 +45,7 @@ test('the shared design preserves every guide, anchor, article date and searchab
     ['app version for a bug report', '/feedback-and-bugs/#report-a-bug', /Plozz version and build/i],
     ['conversion', '/streaming-quality/#buffering-or-unavailable-choices', /conversion/i],
   ]) {
-    const hits = (await engine.search(context.searchTerms(query))).results;
+    const hits = (await context.searchIndex(engine, query)).results;
     assert(hits.length, query);
     const match = context.sectionMatch(await hits[0].data());
     assert.equal(match.path, expected, query);

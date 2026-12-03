@@ -148,6 +148,27 @@ test('full-text results are keyboard-accessible links and closing clears the que
   assert.equal(r.status.hidden, true);
 });
 
+test('search retries without filler only when the original unquoted query has no hits', async () => {
+  const queries = [];
+  const hit = { data: async () => ({ url: '/feedback-and-bugs/#report-a-bug', meta: { title: 'Report a bug' }, plain_excerpt: 'Plozz version and build' }) };
+  const r = reader(async () => ({ search: async query => {
+    queries.push(query);
+    return { results: ['app version bug report', 'the original'].includes(query) ? [hit] : [] };
+  } }));
+  for (const [query, expected] of [
+    ['app version for a bug report', ['app version for a bug report', 'app version bug report']],
+    ['the original', ['the original']],
+    ['"version for a bug report"', ['"version for a bug report"']],
+    ['for a', ['for a']],
+  ]) {
+    queries.length = 0;
+    r.input.value = query;
+    await r.input.emit('input');
+    assert.deepEqual(queries, expected);
+    if (expected.length > 1) assert.equal(r.results.querySelectorAll('a')[0].href, '/feedback-and-bugs/#report-a-bug');
+  }
+});
+
 test('failed full-text search shows usable title matches inside the dialog', async () => {
   const r = reader(async () => { throw new Error('Index unavailable'); });
   r.input.value = 'subtitles';
