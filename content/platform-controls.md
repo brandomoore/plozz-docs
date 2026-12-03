@@ -24,9 +24,9 @@ For a channel with a usable rewind window, reveal controls and use the timeline 
 
 ## Launch from Apple TV Top Shelf
 
-1. Put Plozz in the Apple TV Home Screen's top row. Under each Apple TV user, open Plozz, select their profile, and let **Home** load.
-2. From a non-Kids Plozz profile, open **Settings > Top Shelf** under **Manage Plozz**. **Show Top Shelf** is on by default.
-3. Choose **Posters** (the default) or **Full Screen**, then set separate **Continue Watching** and **Recently Added** counts: four each by default, adjustable from one to 20.
+Put Plozz in the Apple TV Home Screen's top row. For each Apple TV user, open Plozz, select their profile, and let **Home** load. **Show Top Shelf** is on by default.
+
+To customize it, open **Settings > Top Shelf** under **Manage Plozz** from a non-Kids profile. Switch from **Posters** to **Full Screen**, or change the **Continue Watching** and **Recently Added** counts (four each by default, one to 20 per group).
 
 Select a poster to start watching. With Full Screen, swipe up to expand. Continue Watching precedes Recently Added without same-source repeats. Use the first button to watch or the second for details. Format badges describe the file, not your TV's output.
 

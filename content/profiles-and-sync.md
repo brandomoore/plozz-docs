@@ -68,7 +68,7 @@ Open **Settings > Trackers** and find **Sync across servers**. On Apple TV, it i
 
 Updates wait while offline or a source is unreachable. Turn **Offline Mode** off on mobile and reconnect with the original profile and server user to retry. A changed card isn't confirmation from every server.
 
-[Share history](/network-shares/#keep-your-place) and Plex's fallback progress for extras stay local. [Tracker reporting and optional share-history sync](/trackers/#bring-tracker-history-to-network-shares) are separate from iCloud; enable them on each device.
+[Share history](/network-shares/#keep-your-place) and Plex's fallback progress for extras stay local. Connecting a tracker starts playback reporting; [importing history to shares](/trackers/#bring-tracker-history-to-network-shares) is optional, separate from iCloud.
 
 ## Understand sync data sizes
 

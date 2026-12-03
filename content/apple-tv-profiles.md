@@ -12,10 +12,10 @@ apple-tv-profiles
 
 1. **Choose the Apple TV user.** Select the person's user in Apple TV Control Center.
 2. **Choose their Plozz profile.** Open Plozz and select the profile they should use. Complete any Profile Lock or Plex PIN check.
-3. **Enable automatic sign-in.** Open **Settings > Profiles** and enable **Automatically Sign In** for this Apple TV user, not each Plozz profile.
-4. **Repeat for each person.** Switch to their Apple TV user first.
 
-Automatic sign-in starts off. Plozz remembers your profile choice either way; enabling it also restores authorized access at startup. Choosing another profile updates the remembered selection.
+Plozz remembers the choice even with automatic sign-in off. To set up another person, switch Apple TV users and choose their profile.
+
+To restore authorized access at startup, turn on **Automatically Sign In** in **Settings > Profiles**. It's off by default. You don't need to turn it on for every Plozz profile.
 
 ## What stays shared
 
