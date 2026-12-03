@@ -9,9 +9,9 @@ Save videos on iPhone/iPad for offline viewing. Apple TV has no offline download
 3. Open **Downloads** and wait for **Downloaded**, not just a full progress bar.
 4. Play it from Downloads.
 
-For shows, open **Manage Seasons**, then choose **Download All Available Episodes**, a season, or an episode. Only available videos download, not [streaming-service links](/network-shares/#open-links-to-streaming-services).
+For shows, open the detail page's arrow-down **Downloads** button, then choose **Download All**, a season, or an episode. **Season Requests** asks Seerr for missing media instead. Only available videos download, not [streaming-service links](/network-shares/#open-links-to-streaming-services).
 
-While online, Plozz prefers a usable matching download even if you select another server/version. Changing servers does not force streaming. In Offline Mode, an explicitly selected version needs its own saved copy.
+While online, Plozz prefers a usable matching download even if you select another server/version. In Offline Mode, an explicitly selected version needs its own saved copy.
 
 > [!TIP]
 > Before travelling, test the completed copy offline, including audio and subtitles.
@@ -39,7 +39,7 @@ Use an episode's circle to select it; open its row to change versions.
 
 One recommended version starts selected per episode; selecting more uses more storage. Movies allow one version. On a saved episode's details, hold the download button for **Choose Versions** to add another copy.
 
-Check **Selected** and free device space under **Available**. **Size** appears for Original when all selected file sizes are known. Smaller quality choices appear only when all listed items support them.
+Check **Selected** and free space under **Available**. **Size** appears for Original when all file sizes are known. Smaller quality choices need support from every listed item.
 
 If preparation fails, check the connection and choose **Try Again**. **Cancel** starts no download.
 

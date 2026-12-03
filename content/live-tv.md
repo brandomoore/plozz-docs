@@ -1,35 +1,45 @@
 # IPTV and Live TV
 
-Watch IPTV, server TV, or scheduled channels from your library.
+Watch live channels or scheduled videos from your library.
 
 ## Add IPTV
 
 1. Choose **IPTV** during setup, or **M3U playlist or Xtream** on the empty Live TV page. Later, open **TV Sources** on Apple TV or **More > TV Sources** on iPhone/iPad, then **IPTV provider**. **Settings > Live TV > Add TV Source > IPTV provider** also opens setup.
 2. Under **Connection type**, choose **Playlist** and enter **Playlist URL** for M3U, or **Xtream** for your server, username, and password.
-3. Enter your provider's XMLTV address in **EPG URL (optional)**. Playlist-declared guides or Xtream listings can load automatically. **Advanced options** adds guide URLs, playlist authentication, and separate playlist/stream and guide headers. Guide headers apply only to the first guide URL's server; leave them empty to use playlist credentials.
+3. Enter an XMLTV address in **EPG URL (optional)**, or use automatically supplied listings. **Advanced options** adds guide URLs, authentication, backup addresses, and playlist/stream and guide headers. Guide headers apply to the first guide URL's server; empty fields use playlist credentials.
 4. Choose **Connect**, then **Live TV**. Channels may appear before listings; [check guide progress](/live-tv-channels/#wait-for-an-iptv-guide).
 
-On iPhone/iPad, **Choose playlist file** imports M3U from Files; reimport to update it. **Use URL instead** returns to a web address. [Live TV source sync](/profiles-and-sync/#sync-live-tv-deliberately) differs.
+On iPhone/iPad, **Choose playlist file** imports M3U from Files; reimport to update it. **Use URL instead** returns to a web address. Imported files [stay local](/profiles-and-sync/#sync-live-tv-deliberately).
 
-Plozz supplies no channels or subscriptions. Use authorized sources and prefer HTTPS. For failed imports, check for a direct M3U link, not a web page.
+Use authorized sources and prefer HTTPS. Plozz supplies no channels or subscriptions. If import fails, check for a direct M3U link, not a web page.
 
 ## Find on-demand titles
 
-Providers may supply **Movies** and **TV Shows** libraries. Open **Settings > Sources**, select the account, and check its libraries, then [browse normally](/library/). Channel access does not guarantee an on-demand catalogue.
+Enable any provider-supplied **Movies** or **TV Shows** libraries under the account in **Settings > Sources**, then [browse normally](/library/).
 
 ## Manage a connected account
 
 Open **Settings > Sources** and select the IPTV or media-server connection. In **Live TV**, **Show in guide** controls its channel lineup, independently of library browsing.
 
-With it on, **Manage channels** lets you search with **Find a channel** and check stations to show them. **Refresh channels** reloads the lineup; **Refresh guide**, when offered, reloads listings. **TV Sources** opens these same controls.
+With it on, **Manage channels** lets you find and check stations to show. **Find a channel** searches the list. **Refresh channels** reloads the lineup; **Refresh guide**, when offered, reloads listings. **TV Sources** opens these controls too.
 
-For supported media servers, Plozz checks for TV service first. Enable Show in guide when offered; checking alone adds nothing.
+For media servers, Plozz checks TV support first; enable Show in guide afterward.
+
+## Add backup IPTV addresses
+
+For unreliable URL-based IPTV accounts, try your provider's backup addresses. Imported files and standalone playlists do not offer this.
+
+1. On the account's source page, enable **Show in guide**, then open **Alternate server addresses**.
+2. Enter **Server address**, including `https://`, then choose **Add**. Use **Edit > Remove selected** to remove backups and confirm **Remove**.
+
+> [!IMPORTANT]
+> Only add trusted addresses: they receive your credentials. Plozz prefers responsive addresses and tries alternatives after connection failures, not rejected logins or provider limits.
 
 ## Try another Xtream live format
 
-In the same source page, **Live stream format** offers **HLS** (the default) or **MPEG-TS**. Try the other format if channels fail to start. It applies the next time a channel opens, not to the current picture or on-demand videos.
+In the source page, **Live stream format** offers **HLS** (default) or **MPEG-TS**. Switch if channels fail. It applies to newly opened channels, not on-demand videos.
 
-Provider-supported formats can override this choice; direct links keep their supplied format. The preference stays on this device for this profile's account.
+Provider support can override this; direct links keep their format. The preference stays local to this profile's account.
 
 ## Use a connected server
 
@@ -39,25 +49,25 @@ Server permissions and subscription requirements apply. Silo has no native Live 
 
 ## Search the guide
 
-Open Live TV's **Search**. On Apple TV, choose **Channels** or **Programs**; iPhone/iPad combines matching categories, channels, and programs. Program results cover current and upcoming retained listings, not an archive. **Watch channel** tunes live, not from the program's beginning.
+Open **Search**. Apple TV offers **Channels** or **Programs**; mobile combines categories, channels, and programs. Results cover retained current/upcoming listings. **Watch channel** tunes live, not the program's beginning.
 
 ## Approve playlist sources for Kids
 
-Approvals protect standalone playlists, not accounts connected through **IPTV provider**. For accounts, [choose suitable sources for the Kids profile](/parental-controls/#choose-suitable-media-sources).
+Approvals protect standalone playlists, not **IPTV provider** accounts; [choose suitable accounts](/parental-controls/#choose-suitable-media-sources).
 
 Set a [Parental PIN](/parental-controls/), switch to the Kids profile, and open **TV Sources**. Enter the PIN when prompted; choose **Unlock TV sources** first if offered. Select an enabled standalone playlist, choose **Approve this source**, and enter the PIN again.
 
-Approval allows every channel in that source, not age-filtered programs. It stays on this device; choose **Revoke source approval** to undo it. Source or profile-identity changes can require approval again.
+Approval allows every channel, not age-filtered programs, on this device. **Revoke source approval** undoes it. Source or profile-identity changes can require reapproval.
 
 ## Watch several channels
 
-While watching, open **Multiview**. Choose **Add channel** on Apple TV or **Add** on iPhone/iPad. You can show **four pictures**, subject to provider stream/tuner limits.
+While watching, open **Multiview**, then **Add channel** on Apple TV or **Add** on mobile. Show up to **four pictures**, subject to provider stream/tuner limits.
 
 On Apple TV, controls fade after inactivity; on mobile, choose **Watch** to leave editing. [Arrange pictures, choose sound, and save layouts](/live-tv-channels/#arrange-and-save-a-multiview).
 
 ## Organize channels and listings
 
-Hold a channel to favorite or hide it. [Organize channels and fix listings](/live-tv-channels/) covers categories, visibility, and guide tools. After changes, use **Refresh sources**; for errors, choose **Retry**.
+Hold a channel to favorite or hide it. [Organize channels and fix listings](/live-tv-channels/) explains filters and guide tools. Use **Refresh sources** after changes; **Retry** handles errors.
 
 On mobile, **Stop without Wi-Fi or Ethernet** in **Settings > Live TV** stops playback after detected network changes; brief cellular use remains possible. Low Data Mode pauses Live TV even on Wi-Fi; use an unrestricted connection.
 
@@ -83,4 +93,4 @@ Open **TV Sources > Plozz channels** to schedule accessible Plex, Jellyfin, Emby
 
 [Create library channels](/library-channels/) explains automatic lineups, custom rules, schedule previews, and watch-history choices.
 
-See [rewind and buffering](/platform-controls/#live-tv-remote-controls-and-rewind), [audio and **Volume Boost**](/audio/#make-a-quiet-video-louder), or [Troubleshooting](/troubleshooting/).
+See [rewind and buffering](/platform-controls/#live-tv-remote-controls-and-rewind), [audio controls](/audio/), or [Troubleshooting](/troubleshooting/).

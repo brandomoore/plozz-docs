@@ -127,7 +127,7 @@
     "slug": "servers",
     "title": "Connect a server",
     "seoTitle": "Connect video servers or Navidrome music to Plozz",
-    "description": "Connect your media servers, choose libraries and server users, manage connection addresses, and rename or remove a source from your Plozz profile.",
+    "description": "Connect media servers or Emby Connect, choose libraries and users, restore sign-ins, and manage source names and addresses in your Plozz profile.",
     "section": "Connect",
     "kind": "reference",
     "file": "servers.md",
@@ -140,26 +140,26 @@
       "Sources/CoreModels/ProviderKind.swift",
       "Sources/AppShelliOS/PlozziOSSettingsView.swift",
       "Sources/CoreUI/SettingsCopy.swift",
-      "Sources/CoreNetworking/ServerAddressResolver.swift",
       "Sources/CoreModels/ProfileStore.swift",
       "Sources/FeatureAuthCore/AccountReauthenticationModel.swift",
       "Sources/FeatureAuth/AuthView.swift",
       "Sources/FeatureAuth/SiloSignInView.swift",
       "Sources/AppShelliOS/AddServerView.swift",
-      "Sources/FeatureAuth/SavedServerSignInChoices.swift",
       "Sources/FeatureDiscovery/ServerPickerView.swift",
       "Sources/FeatureLiveTV/LiveTVSourcesView.swift",
       "Sources/CoreNetworking/ServerURLNormalizer.swift",
       "Sources/AppRuntime/AccountsProvidersModel.swift",
-      "Sources/AppRuntime/ProviderCredentialSync.swift"
+      "Sources/FeatureAuth/PlexMobileLinkView.swift",
+      "Sources/FeatureAuth/EmbyConnectView.swift",
+      "Sources/FeatureAuthCore/EmbyConnectService.swift"
     ],
     "watch": [
       "Sources/FeatureAuth/",
+      "Sources/FeatureAuthCore/",
       "Sources/FeatureDiscovery/",
       "Sources/FeatureSettings/ProfileSourcesView.swift",
-      "Sources/AppShelliOS/ServerOnboarding",
-      "Sources/ProviderSubsonic/",
-      "Sources/AppRuntime/AccountsProvidersModel.swift"
+      "Sources/AppShelliOS/AddServerView.swift",
+      "Sources/AppRuntime/AccountsProvidersModel"
     ],
     "platforms": [
       "Apple TV",
@@ -202,7 +202,7 @@
         },
         {
           "text": "Continue",
-          "source": "Sources/AppShelliOS/AddServerView.swift"
+          "source": "Sources/FeatureAuth/PlexMobileLinkView.swift"
         },
         {
           "text": "Jellyfin",
@@ -269,16 +269,24 @@
           "source": "Sources/FeatureSettings/ProfileSourcesView.swift"
         },
         {
-          "text": "Saved Sign-ins",
-          "source": "Sources/FeatureAuth/SavedServerSignInChoices.swift"
-        },
-        {
           "text": "Restore playlists",
           "source": "Sources/FeatureLiveTV/LiveTVSourcesView.swift"
         },
         {
           "text": "Restore",
           "source": "Sources/FeatureLiveTV/LiveTVSourcesView.swift"
+        },
+        {
+          "text": "Sign in with Emby Connect",
+          "source": "Sources/AppShelliOS/AddServerView.swift"
+        },
+        {
+          "text": "Open Emby Connect",
+          "source": "Sources/FeatureAuth/EmbyConnectView.swift"
+        },
+        {
+          "text": "Try Again",
+          "source": "Sources/FeatureAuth/EmbyConnectView.swift"
         }
       ],
       "emphasis": []
@@ -637,11 +645,11 @@
           "source": "Sources/CoreUI/DetailInformationSections.swift"
         },
         {
-          "text": "Manage Seasons",
+          "text": "Downloads",
           "source": "Sources/AppShelliOS/PlozziOSItemDetailView.swift"
         },
         {
-          "text": "Refresh Episodes and Season Status",
+          "text": "Refresh Episodes",
           "source": "Sources/AppShelliOS/PlozziOSItemDetailView.swift"
         },
         {
@@ -3101,7 +3109,7 @@
       "Sources/AppShelliOS/PlozziOSPlayerControlsOverlay.swift",
       "Sources/CoreModels/PlaybackSettings.swift",
       "Sources/FeaturePlayback/TrackMenuBuilder.swift",
-      "Sources/FeaturePlayback/VideoEngine.swift"
+      "Sources/CoreModels/SeriesTrackPreference.swift"
     ],
     "watch": [
       "Sources/FeatureHomeCore/ThemeMusic",
@@ -3109,7 +3117,7 @@
       "Sources/FeatureSettings/LosslessAudioControl.swift",
       "Sources/EnginePlozzigen/PlozzigenVideoEngine.swift",
       "Sources/AppShelliOS/PlozziOSPlayerControlsOverlay.swift",
-      "Sources/CoreModels/TrackLabeling.swift"
+      "Sources/CoreModels/SeriesTrackPreference.swift"
     ],
     "platforms": [
       "Apple TV",
@@ -3826,21 +3834,21 @@
       "Sources/FeatureSettings/LiveTVSettingsView.swift",
       "Sources/FeatureLiveTV/LiveTVPreviewIntroductionView.swift",
       "Sources/FeatureLiveTV/LiveTVSourceAccessGate.swift",
-      "Sources/FeaturePlayback/PlayerMoreMenu.swift",
       "Sources/FeatureLiveTV/LiveTVAccountChannels.swift",
       "Sources/FeatureSettings/ProfileSourcesView.swift",
       "Sources/AppShelliOS/PlozziOSSettingsView.swift",
       "Sources/CoreUI/SettingsCopy.swift",
       "Sources/CoreModels/XtreamLiveFormat.swift",
-      "Sources/FeatureLiveTV/LiveTVSetupWelcome.swift"
+      "Sources/FeatureLiveTV/LiveTVSetupWelcome.swift",
+      "Sources/FeatureLiveTV/LiveTVAlternateAddressesPage.swift"
     ],
     "watch": [
+      "Sources/FeatureAuth/IPTV",
       "Sources/FeatureLiveTV/",
       "Sources/FeatureLiveTVCore/",
-      "Sources/CoreModels/XtreamLiveFormat",
-      "Sources/FeatureSettings/ProfileSourcesView.swift",
       "Sources/ProviderIPTV/",
-      "Sources/AppRuntime/LiveTV"
+      "Sources/AppRuntime/AccountsProvidersModel+AlternateAddresses.swift",
+      "Sources/CoreModels/IPTVCredential.swift"
     ],
     "platforms": [
       "Apple TV",
@@ -4018,10 +4026,6 @@
           "source": "Sources/CoreUI/SettingsCopy.swift"
         },
         {
-          "text": "Volume Boost",
-          "source": "Sources/FeaturePlayback/PlayerMoreMenu.swift"
-        },
-        {
           "text": "Sources",
           "source": "Sources/CoreUI/SettingsCopy.swift"
         },
@@ -4076,6 +4080,30 @@
         {
           "text": "MPEG-TS",
           "source": "Sources/CoreModels/XtreamLiveFormat.swift"
+        },
+        {
+          "text": "Alternate server addresses",
+          "source": "Sources/FeatureLiveTV/LiveTVAlternateAddressesPage.swift"
+        },
+        {
+          "text": "Server address",
+          "source": "Sources/FeatureLiveTV/LiveTVAlternateAddressesPage.swift"
+        },
+        {
+          "text": "Add",
+          "source": "Sources/FeatureLiveTV/LiveTVAlternateAddressesPage.swift"
+        },
+        {
+          "text": "Edit",
+          "source": "Sources/FeatureLiveTV/LiveTVAlternateAddressesPage.swift"
+        },
+        {
+          "text": "Remove selected",
+          "source": "Sources/FeatureLiveTV/LiveTVAlternateAddressesPage.swift"
+        },
+        {
+          "text": "Remove",
+          "source": "Sources/FeatureLiveTV/LiveTVAlternateAddressesPage.swift"
         }
       ],
       "emphasis": [
@@ -4425,6 +4453,10 @@
         },
         {
           "text": "Categories",
+          "source": "Sources/FeatureLiveTV/LiveTVChannelOrganizationView.swift"
+        },
+        {
+          "text": "Favorite category",
           "source": "Sources/FeatureLiveTV/LiveTVChannelOrganizationView.swift"
         },
         {
@@ -4872,12 +4904,16 @@
           "source": "Sources/CoreModels/MediaItemAction.swift"
         },
         {
-          "text": "Manage Seasons",
+          "text": "Season Requests",
           "source": "Sources/AppShelliOS/PlozziOSItemDetailView.swift"
         },
         {
-          "text": "Download All Available Episodes",
-          "source": "Sources/CoreModels/SeriesDownloadPresentation.swift"
+          "text": "Downloads",
+          "source": "Sources/AppShelliOS/PlozziOSItemDetailView.swift"
+        },
+        {
+          "text": "Download All",
+          "source": "Sources/AppShelliOS/PlozziOSItemDetailView.swift"
         },
         {
           "text": "Settings",
@@ -6008,7 +6044,7 @@
           "source": "Sources/AppShelliOS/PlozziOSSettingsView.swift"
         },
         {
-          "text": "Done",
+          "text": "Continue",
           "source": "Sources/AppShelliOS/PlozziOSProfileSetupView.swift"
         },
         {
@@ -6066,6 +6102,14 @@
         {
           "text": "Sign in as another user",
           "source": "Sources/FeatureSettings/ProfileSourcesView.swift"
+        },
+        {
+          "text": "Back",
+          "source": "Sources/AppShelliOS/PlozziOSProfileSetupView.swift"
+        },
+        {
+          "text": "Close",
+          "source": "Sources/AppShelliOS/PlozziOSProfileSetupView.swift"
         }
       ],
       "emphasis": [
@@ -6556,7 +6600,7 @@
     "slug": "media-requests",
     "title": "Request movies and shows",
     "seoTitle": "Request movies and TV seasons through Seerr in Plozz",
-    "description": "Connect Seerr accounts to a Plozz profile, choose request destinations, request movies or seasons, and recover sign-in or permission problems.",
+    "description": "Connect Seerr, choose a request account, request missing movies or seasons, and distinguish request status from offline Downloads on iPhone and iPad.",
     "section": "Accounts & sync",
     "kind": "reference",
     "file": "media-requests.md",
@@ -6579,8 +6623,8 @@
       "Sources/CoreUI/SeasonEpisodeActions.swift",
       "Sources/CoreUI/DetailInformationSections.swift",
       "Sources/FeatureHome/SeriesDetailView.swift",
-      "Sources/CoreModels/SeasonRequestPresentation.swift",
-      "Sources/MetadataKit/ExternalTitleMetadataResolver.swift"
+      "Sources/MetadataKit/ExternalTitleMetadataResolver.swift",
+      "Sources/CoreUI/SeriesDownloadActions.swift"
     ],
     "watch": [
       "Sources/SeerService/",
@@ -6588,7 +6632,7 @@
       "Sources/CoreUI/Season",
       "Sources/FeatureSettings/ProfileSeerrSetupView.swift",
       "Sources/AppRuntime/SeerProfileAuthentication.swift",
-      "Sources/FeatureSyncSetup/SyncSecrets.swift"
+      "Sources/AppShelliOS/PlozziOSItemDetailView.swift"
     ],
     "platforms": [
       "Apple TV",
@@ -6614,7 +6658,7 @@
           "source": "Sources/FeatureHome/DetailHeroView.swift"
         },
         {
-          "text": "Manage Seasons",
+          "text": "Season Requests",
           "source": "Sources/AppShelliOS/PlozziOSItemDetailView.swift"
         },
         {
@@ -6728,6 +6772,22 @@
         {
           "text": "Choose the request account again.",
           "source": "Sources/FeatureSettings/ProfileSeerrSetupView.swift"
+        },
+        {
+          "text": "Requests",
+          "source": "Sources/AppShelliOS/PlozziOSItemDetailView.swift"
+        },
+        {
+          "text": "Downloads",
+          "source": "Sources/AppShelliOS/PlozziOSItemDetailView.swift"
+        },
+        {
+          "text": "Requests Unavailable",
+          "source": "Sources/AppShelliOS/PlozziOSItemDetailView.swift"
+        },
+        {
+          "text": "Refresh Season Status",
+          "source": "Sources/CoreUI/SeriesDownloadActions.swift"
         }
       ],
       "emphasis": [
@@ -6989,7 +7049,7 @@
     "slug": "feedback-and-bugs",
     "title": "Feedback and bug reports",
     "seoTitle": "Send Plozz feedback, report bugs, or request features",
-    "description": "Send feedback through Discord or GitHub, choose optional diagnostics sharing, and understand automatic reports, recent logs, and message privacy.",
+    "description": "Get help on Discord or GitHub, choose diagnostics sharing, send a private diagnostic report, and include its report code in a public bug report.",
     "section": "Help",
     "kind": "guide",
     "file": "feedback-and-bugs.md",
@@ -7075,11 +7135,11 @@
           "source": "Sources/CoreUI/SettingsCopy.swift"
         },
         {
-          "text": "Send to Developer",
+          "text": "Send",
           "source": "Sources/FeatureSettings/DiagnosticsSendButton.swift"
         },
         {
-          "text": "Submitted",
+          "text": "Sent",
           "source": "Sources/FeatureSettings/DiagnosticsSendButton.swift"
         },
         {
@@ -7105,6 +7165,18 @@
         {
           "text": "Send Feedback",
           "source": "Sources/FeatureSettings/AppLanguagePicker.swift"
+        },
+        {
+          "text": "Report code",
+          "source": "Sources/FeatureSettings/SendDiagnosticsCard.swift"
+        },
+        {
+          "text": "Copy code",
+          "source": "Sources/FeatureSettings/SendDiagnosticsCard.swift"
+        },
+        {
+          "text": "Create bug report on GitHub",
+          "source": "Sources/FeatureSettings/SendDiagnosticsCard.swift"
         }
       ],
       "emphasis": [
@@ -7134,14 +7206,14 @@
       "Sources/FeatureLiveTV/LiveTVCatalogStorageView.swift",
       "Sources/AppShelliOS/PlozziOSOfflineModeView.swift",
       "Sources/FeatureLiveTV/LiveTVServerSetupView.swift",
-      "Sources/CoreModels/PlaybackDiagnosticReport.swift",
       "Sources/CoreModels/LibraryLoadDiagnostic.swift",
       "Sources/CoreUI/ContentStateView.swift",
       "Sources/AppRuntime/PlexHomeUsersModel.swift",
       "Sources/CoreModels/StreamingQuality.swift",
       "Sources/CoreUI/SettingsCopy.swift",
       "Sources/CoreUI/HomeSectionStatusView.swift",
-      "Sources/FeatureLiveTV/LiveTVPrototypeControls.swift"
+      "Sources/FeatureLiveTV/LiveTVPrototypeControls.swift",
+      "Sources/CoreUI/ManagedProviderSetupRouter.swift"
     ],
     "watch": [
       "Sources/CoreUI/Playback",
@@ -7149,7 +7221,7 @@
       "Sources/FeatureHomeCore/ItemDetailViewModel.swift",
       "Sources/FeatureHomeCore/HomeViewModel.swift",
       "Sources/FeatureHome/LibraryBrowseView.swift",
-      "Sources/FeaturePlayback/PlaybackDiagnostics"
+      "Sources/CoreUI/ManagedProviderSetupRouter.swift"
     ],
     "platforms": [
       "Apple TV",
@@ -7281,6 +7353,10 @@
         {
           "text": "Sources",
           "source": "Sources/CoreUI/SettingsCopy.swift"
+        },
+        {
+          "text": "Unlock profile",
+          "source": "Sources/CoreUI/ManagedProviderSetupRouter.swift"
         }
       ],
       "emphasis": []

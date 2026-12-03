@@ -1,14 +1,14 @@
 # Profiles, kids, and locks
 
-Your Plozz profile keeps preferences, libraries, Home layout, and trackers. A **server user** controls access and history; creating a Plozz profile does not add one.
+Your Plozz profile keeps preferences, libraries, Home layout, and trackers. A **server user** controls access and history; a Plozz profile does not create one.
 
 ## Choose who is watching
 
 Use the profile header in **Settings** to switch. To edit on iPhone/iPad, hold a profile and choose **Edit Profile**, or use **More > Edit Profiles** in the picker.
 
-Complete any PIN prompts; **Cancel** returns to the picker on mobile.
+Complete PIN prompts; **Cancel** returns to the mobile picker.
 
-From a non-Kids profile, open **Settings > Profiles > Add Profile**. Name it and choose servers, users, and libraries. On iPhone/iPad, **Done** continues through Seerr, appearance, and optional lock setup. Interrupted setup resumes when that profile opens.
+From a non-Kids profile, open **Settings > Profiles > Add Profile**. Name it, connect sources, then choose server users and libraries. **Continue** leads through Seerr, appearance, and optional lock setup. **Back** revisits a step; **Close** pauses setup. Opening the profile resumes it before browsing.
 
 **Automatically Sign In** restores verified Profile Lock or Plex PIN access at startup. Turn it off for startup prompts; manual switches check locks. Each [Apple TV user](/apple-tv-profiles/) can remember a profile.
 

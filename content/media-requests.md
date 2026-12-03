@@ -40,10 +40,12 @@ Requests use that account's Seerr defaults, not a separate 4K choice.
 
 With Seerr connected, open a library show's details. Request actions appear when Plozz can match the show to TMDB:
 
-1. **Apple TV:** enter the season row, then open **Request Seasons** or its current-status button. **iPhone/iPad:** tap the download-arrow **Manage Seasons** button.
+1. **Apple TV:** enter the season row, then open **Request Seasons** or its current-status button. **iPhone/iPad:** tap the plus-circle **Season Requests** button to open **Requests**. Its icon can change to show progress or availability.
 2. Select a season, or request all missing seasons with the button showing their total.
 
-Use **Refresh Status** or refresh to recheck progress. Failed or declined requests need attention in Seerr; an already-managed season can offer a link there. Mobile downloads save existing episodes, not requested seasons.
+Use **Refresh Status** on Apple TV or **Refresh Season Status** on mobile to recheck progress. Failed or declined requests need attention in Seerr; an already-managed season can offer a link there.
+
+Mobile's separate arrow-down **Downloads** button saves existing episodes on this device. A request does not start an offline download. **Requests Unavailable** can mean Seerr is not connected or the show has no matching TMDB identifier.
 
 ## Read release and availability information
 

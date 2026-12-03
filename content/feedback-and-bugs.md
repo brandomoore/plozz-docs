@@ -1,56 +1,60 @@
 # Feedback and bug reports
 
-Get help or send a report.
+Get help, suggest improvements, or report a problem.
 
 ## Choose where to post
 
 - **[Plozz on Discord](https://plozz.app/discord):** ask questions or discuss an idea before writing a report.
 - **[Plozz on GitHub](https://github.com/brandomoore/Plozz/issues/new/choose):** report a bug or suggest a feature (sign-in required).
 
-[Search existing issues](https://github.com/brandomoore/Plozz/issues) before opening a duplicate.
+[Search existing issues](https://github.com/brandomoore/Plozz/issues) first.
 
 Mobile **Settings > Help & Diagnostics > Send Feedback** opens email, not a tracked issue.
 
 ## Report a bug
 
-Describe what happened, what you expected, and:
+Include what happened, what you expected, and:
 
 - Steps to reproduce.
 - Plozz version and build, device model, and operating-system version.
 - Affected sources, or whether setup is incomplete.
-- Error message, frequency, and last working build if known.
+- Error, frequency, and last working build if known.
 
 **Settings > Help & Diagnostics > Report a Problem** provides the link; scan its code on Apple TV.
 
-For logs, follow [Report a problem](/troubleshooting/#report-a-problem).
+See [Troubleshooting](/troubleshooting/#report-a-problem) for error details.
 
 ## Choose diagnostics sharing
 
-When **Help improve Plozz?** appears, choose **Share Diagnostics** or **Don't Share**. Reporting stays off until you consent, including after an upgrade asks again. Either choice continues setup without changing app features.
+When **Help improve Plozz?** appears, choose **Share Diagnostics** or **Don't Share**. Both continue setup. Reporting stays off until you agree, including when an upgrade asks again.
 
-Change it in **Settings > Help & Diagnostics > Share Diagnostics**. Consent is device-wide, neither synced nor transferred. Builds without a reporting endpoint cannot upload.
+Change this in **Settings > Help & Diagnostics > Share Diagnostics**. Your choice applies only to this device. Builds without diagnostics reporting configured cannot upload.
 
-Sharing sends crash/failure diagnostics through Sentry, including app/device information and performance measurements. Automatic reports exclude logins, server addresses, media titles, and viewing history.
+Sharing sends crash/failure diagnostics through Sentry, including app/device information and performance measurements. Automatic reports exclude logins, server addresses, titles, and viewing history.
 
-Use **Send Diagnostics** here, or in an error's **Details** to include its captured report. Choose **Enable Sharing** if needed; consenting does not submit it. Enter **Message (required)**, then **Send to Developer**. Submissions include filtered technical activity, search, connection, and playback evidence, not Recent Activity's messages or search-query text. Reproduce the problem and send promptly. Your message is sent as written: exclude secrets/personal details.
+Use **Send Diagnostics** here, or in an error's **Details**. If asked, choose **Enable Sharing**, then reproduce the problem. Enter **Message (required)** and choose **Send** to submit this report.
 
-**Submitted** means accepted for delivery, not confirmed receipt. If submission fails, check sharing and retry.
+Reports include filtered search, connection, and playback evidence, not Recent Activity messages or search-query text. Leave secrets and personal details out of your message: it is sent unchanged.
 
-Read the [Privacy Policy](https://plozz.app/privacy/); Apple TV shows a code.
+Wait for **Sent** to confirm delivery. Include the **Report code** in your bug report; mobile offers **Copy code**. **Create bug report on GitHub** opens a public draft with only the code, not diagnostics. Add your reproduction steps there.
+
+If delivery is unconfirmed, check your connection and resend; a code alone doesn't confirm delivery.
+
+Read the [Privacy Policy](https://plozz.app/privacy/).
 
 ## Diagnose Apple TV Home stutter
 
-Enable **Settings > Help & Diagnostics > Home Performance Overlay**, reproduce scrolling stutter, and report FPS, hitches, and thermal state. Turn it off afterward.
+Enable **Settings > Help & Diagnostics > Home Performance Overlay**, reproduce stutter, and report FPS, hitches, and thermal state. Disable it afterward.
 
 ## Read what's new
 
-Open **Settings > Release Notes** to read changes. **Show release notes on startup for new versions** controls notices; **Don’t Show Again** disables them after confirmation. Notes remain in Settings.
+Open **Settings > Release Notes** for changes. **Show release notes on startup for new versions** controls notices; **Don’t Show Again** disables them after confirmation.
 
 ## Suggest an improvement
 
-Describe your task, obstacle, device, and workarounds in a feature request.
+Describe your task, obstacle, device, and workarounds.
 
-For a translation correction, choose **Settings > Language > Send Feedback** when using a non-English interface. This opens a GitHub report, or a QR code on Apple TV. Include the screen and current/suggested wording.
+For translations, choose **Settings > Language > Send Feedback** in a non-English interface. This opens GitHub, or a QR code on Apple TV. Include the screen and current/suggested wording.
 
 ## Share safely
 

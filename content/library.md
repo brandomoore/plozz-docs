@@ -75,4 +75,4 @@ Check the [profile and server user](/profiles-and-locks/), library checkmarks in
 
 If you watched elsewhere or changed your server's library, return to Plozz while connected. Home refreshes when you return to the app; revisiting Home within Plozz refreshes older results after about 15 seconds. After five minutes away, show details refresh seasons and episodes; movie and episode details recheck your progress.
 
-For stale episode availability on iPhone/iPad, open **Manage Seasons**, select the season, then use **Refresh Episodes and Season Status** at the top. Unavailable episode entries describe the show's schedule, not downloadable files.
+For stale episode availability on iPhone/iPad, open the show's **Downloads**, select a season, then choose **Refresh Episodes**. [Season Requests](/media-requests/#request-missing-seasons) separately checks missing seasons. Unavailable episode entries are not downloadable files.

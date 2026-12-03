@@ -5,11 +5,11 @@ Connect an account to browse libraries and save your progress.
 ## Add a connection
 
 1. From a non-Kids profile, open **Settings > Sources > Add Source**, or choose a provider during setup.
-2. For Jellyfin, Emby, or Silo, choose a server or enter its address, including any custom port/path.
+2. For Jellyfin, Silo, or direct Emby sign-in, choose a server or enter its address, including any custom port/path.
 3. Complete the provider’s sign-in:
    - **Jellyfin**: approve Quick Connect on another device, or choose **Sign in with username & password** on Apple TV or **Use Password** on mobile.
-   - **Plex**: follow the linking instructions, then select the servers to add. On iPhone/iPad, owned servers start selected; review shared servers, then **Continue**.
-   - **Emby**: use your server username and password.
+   - **Plex**: follow the linking instructions, then select the servers to add. On iPhone/iPad, check the intended owned and shared servers, then choose **Continue**.
+   - **Emby**: use your server username and password, or [link through Emby Connect](#use-emby-connect).
    - **Silo**: use its browser address, compare codes before approving, then choose a Silo profile and enter its PIN if required.
 4. Choose libraries for your Plozz profile. Later, open **Settings > Sources**, select the connection, and check the libraries you want to browse.
 
@@ -25,6 +25,17 @@ Plex Home users and Silo profiles determine server access and history. A Plozz p
 Each profile's Sources page lists its own connections. Adding another source does not automatically give it to every profile. Saved credentials can be shared on this device; renewing one can affect profiles using that same sign-in.
 
 See [server-user selection](/profiles-and-locks/#choose-a-server-user), [device setup](/profiles-and-sync/), or [network folders](/network-shares/).
+
+## Use Emby Connect
+
+Use your Emby Connect account to find a linked server without typing its address.
+
+1. Choose **Emby**, then **Sign in with Emby Connect**.
+2. On Apple TV, scan the QR code or enter the displayed code at `emby.media/pin`. On iPhone/iPad, choose **Open Emby Connect**, or enter the code on another device.
+3. Approve with the intended Emby Connect account, then choose a linked server.
+4. Choose libraries for your Plozz profile.
+
+Access and history use the server user linked to that account, not a new Plozz-created user. The server needs a reachable local address or an HTTPS remote address. For an expired code or failed connection, choose **Try Again**. If no servers appear, check the account's linked servers.
 
 ## Connect Navidrome or Subsonic
 
@@ -43,7 +54,7 @@ For Jellyfin, Plex, Emby, Silo, or Navidrome/Subsonic, open **Settings > Sources
 
 Use the original account, server, and server profile. Failed or cancelled sign-in leaves your saved connection unchanged.
 
-When adding a verified Jellyfin/Emby server already used by this profile, saved sign-in buttons can appear below the normal form; more than two use **Saved Sign-ins**. Choose the intended user's button, or complete a fresh sign-in. An unavailable saved sign-in needs fresh authentication.
+An Emby Connect connection can renew without another code. If asked to approve again, use the same linked account and server user.
 
 ## Restore an older IPTV connection
 
