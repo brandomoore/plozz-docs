@@ -18,8 +18,8 @@ In the same page, choose **Create custom channel**:
 2. Set **Order**. **Shows in episode order** alternates shows and movies, keeping episodes in sequence. **Seeded shuffle** mixes individual videos; **Movies** excludes episodes. Enable **Movies**, **Episodes**, or both.
 3. Select **Source libraries**. Under **Rules**, optionally enter **Include movie or show titles**, **Exclude movie or show titles**, **Genres**, or **Allowed ratings**. Use complete names separated by semicolons, not partial searches. Blank fields allow all accessible matches.
 
-> [!IMPORTANT]
-> Allowed ratings matches individual classifications, not a maximum age. **Include unrated titles** starts on; turn it off to exclude missing classifications. For children, use suitable libraries and a [restricted server user](/parental-controls/#choose-suitable-media-sources).
+   > [!IMPORTANT]
+   > Allowed ratings matches individual classifications, not a maximum age. **Include unrated titles** starts on; turn it off to exclude missing classifications. For children, use suitable libraries and a [restricted server user](/parental-controls/#choose-suitable-media-sources).
 
 4. Check **Scheduling timezone**, initially this device's timezone. Use a name such as `Europe/London` for preview times. **Schedule seed** accepts zero or a positive whole number. Change it for a different repeatable order, or keep it unchanged when the content stays the same.
 5. Choose **Preview schedule**, inspect the programs and start time, then **Save channel**. Titles with missing or invalid durations are excluded.

@@ -1,6 +1,6 @@
 # Organize channels and fix listings
 
-Find favorite stations and fix missing [Live TV](/live-tv/) listings without removing sources.
+Find stations, browse schedules, and fix [Live TV](/live-tv/) listings without removing sources.
 
 ## Choose where Live TV opens
 
@@ -10,19 +10,25 @@ Under **Settings > Live TV > Live TV opens to**, choose **Categories** to pick a
 
 ## Browse categories on iPhone and iPad
 
-Choose a category or **All channels** for its guide. In narrow layouts, use **Category** to switch groups or **Categories** to return to the directory. Wider layouts keep a sidebar.
+Choose a category or **All channels**. In narrow layouts, **Category** switches groups and **Categories** returns to the directory. Wider layouts keep a sidebar.
 
 Choose **Source** in the directory or sidebar; **All** combines sources when offered. **More > Guide** opens all channels from the directory.
 
-Open **More > Filters** to choose **Category**, **Language**, and **Country**, and optionally enable **Favorites only** or **Channels with a guide**. Under **Sort**, choose **Channel number** or **Name**. **Reset filters** clears filters and source selection, but keeps sorting and visibility.
+In **More > Filters**, choose **Category**, **Language**, **Country**, **Favorites only**, or **Channels with a guide**. Under **Sort**, choose **Channel number** or **Name**. **Reset filters** clears filters and source selection, not sorting or visibility.
+
+## Browse another time
+
+Hold a program in the guide and choose **Guide time**. Select **Earlier** or **Later** to jump in two-hour steps, or **Now** for current listings. The guide reopens at that time.
+
+These controls browse listings, not recordings. Available dates depend on your source.
 
 ## Wait for an IPTV guide
 
-Keep Plozz open while listings load. Dismissing progress doesn't cancel it; percentages describe each stage.
+Keep Plozz open; dismissing progress doesn't cancel loading.
 
-**Guide ready** doesn't guarantee listings for every channel. For **Guide update failed** or **Guide update paused**, select the account in **TV Sources**, then **Refresh guide**. For **No guide configured**, select it under **Settings > Sources**, then **Edit connection** to add a guide address.
+**Guide ready** doesn't guarantee every channel has listings. For **Guide update failed** or **Guide update paused**, select the account in **TV Sources**, then **Refresh guide**. For **No guide configured**, select it in **Settings > Sources**, then **Edit connection** to add a guide address.
 
-**Settings > Live TV > Guide preferences > Refresh while open** regularly updates IPTV channels and listings. It defaults to **Every 12 hours**; **Off** still updates when you use Live TV. This applies to this profile on this device. Updates need Plozz on screen and a previously used guide.
+**Settings > Live TV > Guide preferences > Refresh while open** updates IPTV channels and listings, initially **Every 12 hours**. **Off** still updates when you use Live TV. This choice stays with this profile on this device. Updates need Plozz open and a guide you've used before.
 
 ## Find hidden channels
 
@@ -36,7 +42,7 @@ On Apple TV, open **Manage channels** in Live TV's sidebar. On iPhone/iPad, open
 - In **Countries and languages**, enable **Filter IPTV by country or language** and select tags. A country or language match is enough. Playlists supply the tags; untagged channels may be hidden.
 - In **Hidden channels**, use **Show channel** to make an individual exception. **Reset category and region visibility** keeps individually hidden channels and scan exclusions.
 
-Check **Favorites only**, **Channels with a guide**, and source selection too. Unavailable favorites stay saved.
+Check other filters too; unavailable favorites stay saved.
 
 ## Tidy channel names
 
@@ -54,9 +60,9 @@ Choose **Layout**:
 
 Only one picture supplies sound: focus it on Apple TV or select it under **Audio** on mobile. To make it the main picture, hold it on Apple TV for **Make main video**; on mobile, choose **More > Make main**.
 
-To change a channel, hold its picture on Apple TV for **Replace channel** or **Remove**. On mobile, select its **Audio** entry, then **More > Replace** or **More > Remove**. Replacement opens the guide; keep at least one picture.
+To change a channel, hold its picture on Apple TV for **Replace channel** or **Remove**. On mobile, select it under **Audio**, then **More > Replace** or **More > Remove**. Replacement opens the guide; keep at least one picture.
 
-Choose **More > Favorite** to save the layout. Reopen it from **Multiviews** (under **More** on narrow mobile layouts), using **Retry** after a loading error. Hold an entry for **Remove from Favorites**. Saving reserves no streams or tuners; missing channels may prevent reopening.
+Choose **More > Favorite** to save. Reopen from **Multiviews** (under **More** on narrow mobile layouts); use **Retry** after errors. Hold an entry for **Remove from Favorites**. Saving reserves no streams or tuners; missing channels may prevent reopening.
 
 Multiview does not support AirPlay or Picture in Picture.
 
@@ -69,7 +75,7 @@ These tools only support standalone playlists; IPTV accounts use **Refresh guide
 
 Corrections survive refreshes; **Use automatic matching** removes them.
 
-Under **Guide options**, **Keep previous days** and **Look ahead** set retained days. They cannot create listings; earlier listings are not recordings.
+Under **Guide options**, **Keep previous days** and **Look ahead** set retained days. They cannot create missing listings.
 
 ## Edit imported playlist details
 
@@ -77,12 +83,12 @@ Under the imported playlist in **TV Sources**, open **Playlist and guides**. Edi
 
 ## Restore a saved channel identity
 
-In **Review channel identities**, inspect candidates before choosing **Restore saved identity**. Confirm only the same station and regional feed to carry over favorites, hiding, and guide corrections.
+In **Review channel identities**, choose **Restore saved identity** only for the same station and regional feed. This carries over favorites, hiding, and guide corrections.
 
 ## Check unavailable links
 
 In **TV Sources**, select a playlist, open **Check channel availability**, then **Scan channels**. This tests reachability, not playback-format support.
 
-Open **Scan results**. Unavailable channels are hidden; recheck uncertain results. **Cancel scan** stops remaining checks.
+Check **Scan results**: unavailable channels are hidden. Recheck uncertain results; **Cancel scan** stops remaining checks.
 
 Use **Restore channel** or **Restore hidden channels** to undo scan exclusions. Other hiding rules still apply. If saving fails, choose **Retry saving**; your choices are not yet saved.

@@ -4,16 +4,14 @@ Bring profiles, preferences, and supported sign-ins to another device.
 
 ## Use the right profile
 
-Switch in **Settings**; manage [profiles and authorization](/profiles-and-locks/) under **Settings > Profiles**.
+Manage [profiles and authorization](/profiles-and-locks/) in **Settings > Profiles**.
 
 ## Sync settings
 
 1. Use the same iCloud account on each device. Choose **Enable iCloud Sync** during setup, or open **Settings > iCloud Sync** later. Turn on **Sync With iCloud** on Apple TV, or **iCloud Sync** on iPhone/iPad. **Not now** leaves an existing cloud setup untouched.
 2. Choose **Sync Now**, then complete setup for servers marked **Needs sign-in**.
 
-iCloud Sync carries profiles, preferences, server details, watchlist state, supported Live TV configuration, and tracker sign-ins—not downloaded videos.
-
-Sign-ins use encrypted iCloud storage. You still need access to each server.
+iCloud Sync carries profiles, preferences, server details, watchlist state, supported Live TV configuration, and tracker sign-ins—not videos. Sign-ins use encrypted storage; server access is still required.
 
 Compatible Silo servers can automatically approve this device for a PIN-free profile. Otherwise, sign in and obtain approval; saved PIN authorization is not copied.
 
@@ -26,13 +24,13 @@ With sync on, **Save Sign-ins to iCloud?** can appear for existing sign-ins afte
 - **Keep on This Device** declines that upload; profiles and settings still sync.
 - **Save to iCloud** lets your other devices restore these sign-ins.
 
-New sign-ins can sync without prompting after Plozz verifies the iCloud account. Changing iCloud accounts does not upload existing sign-ins. To share one there, or reconsider a declined upload, [sign in again](/servers/#restore-a-saved-sign-in) with sync on.
+New sign-ins can sync after Plozz verifies the iCloud account. Changing iCloud accounts does not upload existing sign-ins. To share one there, or reconsider a declined upload, [sign in again](/servers/#restore-a-saved-sign-in) with sync on.
 
 ## Restore an existing setup
 
-During first setup, **Restoring setup from iCloud…** shows progress through profiles, servers, and sign-ins.
+During first setup, **Restoring setup from iCloud…** shows profiles, servers, and sign-in progress.
 
-For **Couldn't restore your setup**, check internet and iCloud sign-in, then **Retry**. If restoration stalls or fails, **Set up manually** pauses restoration while you finish setup yourself. Sync stays on; this does not reset cloud data.
+For **Couldn't restore your setup**, check internet and iCloud sign-in, then **Retry**. **Set up manually** pauses stalled or failed restoration while you finish setup. Sync stays on; cloud data stays intact.
 
 ## Keep device-specific choices local
 
@@ -52,13 +50,17 @@ Grant Kids-profile [playlist approvals](/live-tv/#approve-playlist-sources-for-k
 
 ## Set up another device
 
-Use the same local network and allow Local Network access. The receiver offers **Set up from another device** on Apple TV or **Set Up from Another Device** on iPhone/iPad. After mobile setup, open **Settings > iCloud Sync**; under **This Device**, choose **Set Up From Another Device**.
+Use the same local network and allow Local Network access.
 
-On the configured device, open **Settings > iCloud Sync**. On Apple TV, also choose **Set Up Another Device**.
+1. On the device receiving your setup, choose **Set up from another device** on Apple TV or **Set Up from Another Device** on iPhone/iPad. After mobile setup, find **Set Up From Another Device** under **This Device** in **Settings > iCloud Sync**.
+2. On the configured device, open **Settings > iCloud Sync**. On Apple TV, also choose **Set Up Another Device**.
+3. Select the receiving device. If it is missing, enter its **Code** under **Enter a code**, then **Set Up** on Apple TV. Mobile offers **Enter Code** or **Scan QR Code**; scanning needs Camera permission.
 
-Select the receiver. Or on Apple TV, enter its **Code** under **Enter a code**, then choose **Set Up**. Mobile offers **Enter Code** or **Scan QR Code**; scanning needs Camera permission. A configured Apple TV can show a setup QR code for a new iPhone/iPad.
+When verification codes appear, approve only if they match. QR and same-iCloud pairing can verify without comparison.
 
-Approve only matching verification codes; same-iCloud pairing can verify without comparison. Silo needs separate approval. Seerr account sessions stay local; supported API-key connections can transfer for their profiles without replacing existing connections. Older apps can need manual Seerr setup. Check **Needs sign-in** afterward.
+Apple TV can also display a setup QR code for iPhone/iPad.
+
+Check **Needs sign-in** afterward. Silo needs separate approval. Seerr account sessions stay local; supported API-key connections can transfer without replacing existing connections. Older apps can need manual Seerr setup.
 
 ## Keep watch history separate
 
@@ -72,9 +74,9 @@ Updates wait while offline or a source is unreachable. Turn **Offline Mode** off
 
 ## Understand sync data sizes
 
-Under **Settings > iCloud Sync > Troubleshooting**, **Sync Data on This Device** shows prepared data; **Refresh Breakdown** updates it.
+In **Settings > iCloud Sync > Troubleshooting**, **Sync Data on This Device** shows prepared data. Choose **Refresh Breakdown** to update it.
 
-Counts include pending uploads, not deletions. Sizes aren't iCloud storage usage. Plozz Channels includes its catalogue; downloads, guides, iCloud Keychain logins, and separate Trakt sign-ins are excluded.
+Sizes aren't iCloud storage usage; counts omit deletions. Plozz Channels includes its catalogue, but downloads, guides, iCloud Keychain logins, and separate Trakt sign-ins are excluded.
 
 ## Recover sync without erasing your setup
 

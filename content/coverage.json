@@ -187,28 +187,28 @@
       "visual": "Setup procedures and authorization callouts place consequences before approval; another source-type diagram is unnecessary."
     },
     "library-channels": {
-      "disposition": "keep",
+      "disposition": "correct",
       "task": "Create or refresh scheduled channels from eligible libraries.",
       "sources": ["Sources/FeatureLiveTV/LibraryChannelEditorView.swift", "Sources/FeatureLiveTVCore/LibraryChannelService.swift", "Sources/ProviderSilo/SiloLibraryChannels.swift"],
       "finding": "Retained automatic versus custom management, UI-ordered fields, complete-name rules, schedule preview/save and default-off completion reporting.",
       "conditions": "Source permissions/runtime and eligible Silo delivery still gate scheduling; Allowed ratings is a list, not a maturity ceiling.",
-      "visual": "The ordered editor task and short rule examples explain the result without a fabricated guide grid."
+      "visual": "Nested the exact-rating/unrated-content warning within the rule-selection step so the five-step procedure remains continuous and the safety limitation stays at the action it affects. Rule examples need no fabricated guide grid."
     },
     "live-tv-channels": {
       "disposition": "correct",
-      "task": "Arrange channels, map listings and maintain guide data.",
-      "sources": ["Sources/FeatureSettings/LiveTVSettingsView.swift", "Sources/FeatureLiveTV/LiveTVChannelOrganizationView.swift", "Sources/FeatureLiveTV/LiveTVGuideMappingView.swift"],
-      "finding": "Clean channel names is under the Channel names heading on Live TV settings, not a separate settings screen.",
-      "conditions": "Guide preferences and Channel visibility remain real links; foreground refresh, platform menus and source-scoped identity/mapping recovery remain explicit.",
-      "visual": "Focused channel/guide sections retain the UI order and distinguish cosmetic names from identity without another screenshot."
+      "task": "Arrange channels, browse guide times, map listings and maintain guide data.",
+      "sources": ["Sources/FeatureSettings/LiveTVSettingsView.swift", "Sources/FeatureLiveTV/LiveTVChannelOrganizationView.swift", "Sources/FeatureLiveTV/LiveTVGuideMappingView.swift", "Sources/FeatureLiveTV/LiveTVPrototypeView.swift", "Sources/FeatureLiveTV/LiveTVPrototypeBrowse.swift", "Sources/FeatureLiveTV/LiveTVPrototypeControls.swift"],
+      "finding": "Verified Clean channel names is under the Channel names heading, not a child page. Independent source tracing found a reader-task omission despite existing ledger controls: a program's held menu opens Guide time, whose Earlier/Later/Now actions return to the guide. Added that workflow and trimmed repeated wording without removing source recovery or Multiview limits.",
+      "conditions": "The program context menu is wired through shared rows on Apple TV and iPhone/iPad. Earlier/Later change the base guide offset by two hours within a one-day-back/seven-day-forward range, clear horizontal offset and dismiss the sheet; Now requests the current time. Supplied listings still limit actual dates, and browsing does not record or replay. Foreground refresh, platform menus and source-scoped identity/mapping recovery remain explicit.",
+      "visual": "Added a discoverable Browse another time heading rather than a new toggle page or invented screenshot. Other headings and the Multiview choice list retain their roles; prose alone explains the three guide-time actions."
     },
     "downloads": {
-      "disposition": "keep",
+      "disposition": "correct",
       "task": "Prepare, confirm, use and remove an offline copy.",
       "sources": ["Sources/AppShelliOS/PlozziOSDownloadSelectionSheet.swift", "Sources/AppShelliOS/PlozziOSDownloadsModel.swift", "Sources/AppShelliOS/PlozziOSDownloadActivity.swift", "App/PlozziOS/Info.plist"],
-      "finding": "Retained copy-specific selection, explicit Downloaded completion, multi-version episode review, Offline Mode and subtitle-only repair. Background declarations do not guarantee continued work. Independently traced the separate Downloads and Season Requests modes: only Downloads can start a show/season download. Corrected the download-selection screen's navigation record, not the already-accurate guide.",
+      "finding": "Retained copy-specific selection, explicit Downloaded completion, multi-version episode review, Offline Mode and subtitle-only repair. Independently traced Downloads versus Season Requests: only Downloads starts a show/season download. Moved existing background-transfer guidance out of the removal section into Keep downloads moving, preserving optional continued processing, Finishing and cancellation limits.",
       "conditions": "iPhone/iPad only; optional iOS/iPadOS 26 processing, owning-profile authorization, network/storage policy and provider audio limits remain explicit.",
-      "visual": "Existing procedures and completion/recovery headings explain status distinctions without private-media or system-activity screenshots."
+      "visual": "The dedicated background-transfer heading makes completion and pause behavior discoverable before subtitle repair and deletion. The removal warning now ends its own task; no private-media or system-activity screenshot is needed."
     },
     "appearance": {
       "disposition": "correct",
@@ -278,17 +278,17 @@
       "disposition": "correct",
       "task": "Restore a setup, decide credential sharing and pair another device.",
       "sources": ["Sources/AppShelliOS/PlozziOSSyncSetupSettingsView.swift", "Sources/AppRuntime/ProviderCredentialSync.swift", "Sources/FeatureSyncSetup/SyncSetupService.swift", "Sources/FeatureSyncSetup/SyncSetupCoordinator.swift"],
-      "finding": "This Device is a mobile section heading, not a destination before Set Up From Another Device. Preserved distinct cloud, nearby, history and tracker workflows.",
+      "finding": "Verified This Device is a mobile section heading, not a destination before Set Up From Another Device. Recast nearby pairing as a receiver-first procedure, then sender selection, code/scan alternatives and verification; same-iCloud pairing remains conditional, not a prerequisite for explicit transfer. Preserved distinct cloud, nearby, history and tracker workflows.",
       "conditions": "Verified encrypted credential publication/ownership, local authorization, Silo and Seerr-session exclusions, Local Network/Camera conditions and destructive reset effects.",
-      "visual": "Existing setup procedure and erase warning keep trust decisions adjacent to their actions; never illustrate with pairing codes."
+      "visual": "Numbered receiver/sender steps clarify which device to use without a new diagram. Camera permission and matching-code verification remain beside their actions; the erase warning remains separate. Never illustrate with real pairing codes."
     },
     "trackers": {
-      "disposition": "keep",
+      "disposition": "correct",
       "task": "Connect or pause a tracker and optionally bring history into selected shares.",
       "sources": ["Sources/FeatureSettings/IntegrationsDetailView.swift", "Sources/FeatureSettings/TrackerHistorySyncSettingsView.swift", "Sources/FeatureSettings/PublicMetaDBSettingsContent.swift", "Sources/PublicMetaDBService/PublicMetaDBService.swift"],
-      "finding": "Retained outgoing reporting versus explicit experimental incoming-share permission. Production account-tool construction and callers do not expose bulk history/list-management/export views, so no guides were manufactured for them.",
+      "finding": "Separated AniList/MyAnimeList's Apple TV return-code requirement from the universal connection steps, which now end with confirming the account. Retained outgoing reporting versus explicit experimental incoming-share permission. Production account-tool construction and callers do not expose bulk history/list-management/export views, so no guides were manufactured for them.",
       "conditions": "TV-only Last.fm, configured WeTrakr, mobile PublicMetaDB key entry, share-only incoming history and device-local activation remain explicit.",
-      "visual": "Service comparisons and connection/recovery headings suffice without an unapproved tracker-logo grid."
+      "visual": "The shared procedure no longer visually makes service-specific code entry mandatory for every tracker. Service comparisons and recovery headings suffice without an unapproved tracker-logo grid."
     },
     "media-requests": {
       "disposition": "keep",
@@ -601,6 +601,10 @@
     },
     "offline-background": {
       "documents": [
+        {
+          "slug": "downloads",
+          "anchor": "keep-downloads-moving"
+        },
         {
           "slug": "downloads",
           "anchor": "save-a-video"
@@ -1675,6 +1679,10 @@
         },
         {
           "slug": "live-tv-channels",
+          "anchor": "browse-another-time"
+        },
+        {
+          "slug": "live-tv-channels",
           "anchor": "tidy-channel-names"
         },
         {
@@ -1753,6 +1761,10 @@
       "documents": [
         {
           "slug": "downloads"
+        },
+        {
+          "slug": "downloads",
+          "anchor": "keep-downloads-moving"
         },
         {
           "slug": "downloads",
@@ -19985,7 +19997,7 @@
         "Sources/AppShell/MainTabView.swift"
       ],
       "omitKind": "shared-component",
-      "omitReason": "Shared LiveTVPrototypeBrowse.swift implementation constructed by Sources/AppShelliOS/PlozziOSRootView.swift, Sources/FeatureLiveTV/LiveTVPrototypeView.swift, Sources/AppShell/MainTabView.swift. It is not a separate destination; visible controls are accounted for in these parent surfaces and their named nested-screen audits. Other repeated uses do not create an additional reader workflow."
+      "omitReason": "LiveTVPrototypeView constructs PrototypeBrowser on both platforms. Apple TV's native list and the mobile scroll view host the same guideRow/program controls. Program context menus expose Guide time and Now; a station menu offers Guide time only when its row has listings. These actions route through the parent into PrototypeGuideTimeForm in LiveTVPrototypeControls. The parent inventories their labels; live-tv-channels#browse-another-time now explains the reachable workflow instead of relying on the control inventory alone."
     },
     "Sources/FeatureLiveTV/LiveTVPrototypeCategories.swift": {
       "sources": [
@@ -20005,7 +20017,7 @@
         "Sources/AppShelliOS/PlozziOSLiveTVDestination.swift"
       ],
       "omitKind": "shared-component",
-      "omitReason": "LiveTVPrototypeView inventories the reachable shared toolbar and modal controls, including Back to guide during TV search. PrototypeBrowseToolbar is constructed only inside a tvOS branch, so its obsolete iOS More filters action is unreachable; mobile uses PrototypeTouchBrowseToolbar's app-defined More menu, distinct from UIKit overflow. More > Filters mounts the filter form; Manage IPTV channels opens the separately inventoried organization view. Both production shells supply a nonoptional sourceStore, so sourceManagement always routes to LiveTVSourcesView: PrototypeSourcesForm and its fallback-only controls are not reader UI. Source address and guide-status helpers are reachable inside LiveTVSourcesView and inventoried there. The 5,000-row scrolling toggle is DEBUG-only."
+      "omitReason": "LiveTVPrototypeView inventories the reachable shared toolbar and modal controls, including Back to guide during TV search. PrototypeBrowseToolbar is constructed only inside a tvOS branch, so its obsolete iOS More filters action is unreachable; mobile uses PrototypeTouchBrowseToolbar's app-defined More menu, distinct from UIKit overflow. More > Filters mounts the filter form; Manage IPTV channels opens the separately inventoried organization view. Guide time mounts PrototypeGuideTimeForm on both platforms: Earlier/Later adjust the base offset by two hours, bounded to one day back/seven days ahead, reset horizontal offset through the parent binding and dismiss; Now requests the current time and dismisses. Listings remain source-dependent, not recordings. Both production shells supply a nonoptional sourceStore, so sourceManagement always routes to LiveTVSourcesView: PrototypeSourcesForm and its fallback-only controls are not reader UI. Source address and guide-status helpers are reachable inside LiveTVSourcesView and inventoried there. The 5,000-row scrolling toggle is DEBUG-only."
     },
     "Sources/FeatureLiveTV/LiveTVPrototypeNativeSearch.swift": {
       "sources": [
@@ -20089,7 +20101,7 @@
         "iPad"
       ],
       "navigation": "Open Live TV from navigation or Home, after enabling an available source.",
-      "experience": "Browse categories and the production channel guide, search channels/programs, manage source/filter choices, and tune a channel.",
+      "experience": "Browse categories and the production channel guide, search channels/programs, manage source/filter choices, and tune a channel. A program's held menu offers Guide time. In that sheet, Earlier/Later change the base guide time in two-hour steps and Now returns to current listings. Each choice dismisses the sheet. This is schedule browsing, not recording or catch-up playback.",
       "conditions": "Despite its filename, this is the wired production guide on all platforms. Source use, standalone-playlist parental approvals, provider limits, region/category filtering and network policy determine visible/playable channels. Mobile narrow layouts switch between a category directory and guide; wider layouts keep the sidebar. The Source menu offers enabled dynamic source names and Add Source; All is omitted with exactly one enabled source and no library channels. The narrow guide instead shows a Categories back action and Category menu. Mobile More offers Guide only from the directory, Filters, Multiviews only when appropriate without a sidebar/directory or selection, TV Sources and Settings only when a callback exists. More > Filters > Manage IPTV channels opens channel organization. The older toolbar's More filters and the fallback source form are not constructed by production mobile/source-management routes; their exclusions are traced in LiveTVPrototypeControls. Native mobile Search replaces the toolbar, with app-defined Close and conditional Clear search rather than a Cancel caption; results combine categories/channels/programs. Apple TV alone shows Channels/Programs search scopes. Recently watched requires its preference enabled and visible recent entries; Favorites requires visible favorites. Channels includes all visible channels, including entries repeated in those shortcut sections. Their headings come from LiveTVPrototypeStyle through PrototypeGuideSectionLabel.",
       "controls": [
         {
@@ -20573,6 +20585,10 @@
         {
           "slug": "live-tv",
           "anchor": "search-the-guide"
+        },
+        {
+          "slug": "live-tv-channels",
+          "anchor": "browse-another-time"
         },
         {
           "slug": "live-tv-channels",

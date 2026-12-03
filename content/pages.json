@@ -4428,6 +4428,22 @@
           "source": "Sources/FeatureLiveTV/LiveTVPrototypeControls.swift"
         },
         {
+          "text": "Guide time",
+          "source": "Sources/FeatureLiveTV/LiveTVPrototypeBrowse.swift"
+        },
+        {
+          "text": "Earlier",
+          "source": "Sources/FeatureLiveTV/LiveTVPrototypeControls.swift"
+        },
+        {
+          "text": "Now",
+          "source": "Sources/FeatureLiveTV/LiveTVPrototypeControls.swift"
+        },
+        {
+          "text": "Later",
+          "source": "Sources/FeatureLiveTV/LiveTVPrototypeControls.swift"
+        },
+        {
           "text": "Hide channel",
           "source": "Sources/FeatureLiveTV/LiveTVPrototypeBrowse.swift"
         },

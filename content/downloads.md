@@ -6,10 +6,9 @@ Save videos on iPhone/iPad for offline viewing. Apple TV has no offline download
 
 1. Open a movie or episode's details, select the server/version if offered, then choose **Download**.
 2. Review the selected files and **Quality** when prompted, then choose **Download**.
-3. Open **Downloads** and wait for **Downloaded**, not just a full progress bar.
-4. Play it from Downloads.
+3. Open **Downloads**, wait for **Downloaded**, then play. A full progress bar isn't confirmation.
 
-For shows, open the detail page's arrow-down **Downloads** button, then choose **Download All**, a season, or an episode. **Season Requests** asks Seerr for missing media instead. Only available videos download, not [streaming-service links](/network-shares/#open-links-to-streaming-services).
+For shows, open the arrow-down **Downloads** button on their details, then choose **Download All**, a season, or an episode. **Season Requests** asks Seerr for missing media instead. Only available videos download, not [streaming-service links](/network-shares/#open-links-to-streaming-services).
 
 While online, Plozz prefers a usable matching download even if you select another server/version. In Offline Mode, an explicitly selected version needs its own saved copy.
 
@@ -35,11 +34,11 @@ Offline Mode is device-wide and not synced. It pauses downloads, iCloud updates,
 
 ## Choose episodes and versions
 
-Use an episode's circle to select it; open its row to change versions.
+Select episodes with their circles; open a row to change versions.
 
 One recommended version starts selected per episode; selecting more uses more storage. Movies allow one version. On a saved episode's details, hold the download button for **Choose Versions** to add another copy.
 
-Check **Selected** and free space under **Available**. **Size** appears for Original when all file sizes are known. Smaller quality choices need support from every listed item.
+Check **Selected** and free space under **Available**. Original shows **Size** when all file sizes are known. Smaller qualities need support from every listed item.
 
 If preparation fails, check the connection and choose **Try Again**. **Cancel** starts no download.
 
@@ -59,7 +58,13 @@ New reduced Plex, Emby, and Silo copies retain all reported audio tracks; conver
 
 Supported separate text subtitle files are saved with the video.
 
-Under **Notifications**, choose completion/failure notices and allow system notifications. A completion notice opens its title or batch without autoplaying; unlock the owning profile if asked.
+Under **Notifications**, choose completion/failure notices and allow system notifications. Tap a completion notice to open its title or batch without autoplaying; unlock its profile if asked.
+
+## Keep downloads moving
+
+Network shares and some other downloads usually need Plozz open. Switching profiles pauses transfers; return to resume.
+
+On iOS/iPadOS 26 or later, a Live Activity can help background transfers. **Finishing** is not completion. The system may pause work; cancelling the activity pauses its downloads and keeps partial files. Resume in Plozz.
 
 ## Update offline subtitles
 
@@ -77,7 +82,3 @@ To remove selected episodes, open the downloaded show, choose **Edit**, then sel
 
 > [!WARNING]
 > In Download Settings, **Cancel Active Downloads** deletes unfinished copies but keeps completed downloads. **Delete All Downloads** removes this profile's saved movies and episodes. Pause instead to resume later.
-
-Network shares and some other downloads usually need Plozz open. Switching profiles pauses transfers; return to resume.
-
-On iOS/iPadOS 26 or later, a Live Activity can help transfers continue. Its **Finishing** status is not completion. The system may pause work; cancelling the activity pauses its downloads and keeps partial files. Resume in Plozz.

@@ -14,7 +14,7 @@ Keep a record of what you watch or listen to in a connected service. Select the 
 | Last.fm | Eligible music listening on Apple TV |
 | PublicMetaDB | Movie/episode progress and completed watches |
 
-Connecting starts reporting playback to that account, often called scrobbling. Bringing existing history back to network shares is a separate choice below.
+Connecting starts reporting playback to that account, often called scrobbling. Importing existing history to network shares is a separate choice below.
 
 Supported [external-player returns](/external-players/#return-watch-progress) can send unfinished progress to Trakt after you return. Marking a title unwatched in Plozz does not delete its Trakt history.
 
@@ -24,10 +24,11 @@ WeTrakr appears only in configured builds. Its planning list syncs with [Watchli
 
 ## Connect the correct account
 
-1. Select the service's connection button: **Connect** on Apple TV, or, for example, **Connect Trakt** on iPhone/iPad.
+1. Open the service and choose **Connect** on Apple TV, or its named button, such as **Connect Trakt**, on iPhone/iPad.
 2. Follow the displayed browser, QR, or device-code instructions and authorize your account.
-3. For AniList or MyAnimeList on Apple TV, return and enter the code requested by Plozz. Follow the actual service-specific prompt rather than reusing another tracker's code.
-4. Confirm the connected account name before watching.
+3. Return to Plozz and confirm the connected account name before watching.
+
+For AniList or MyAnimeList on Apple TV, enter the code requested by Plozz to finish connecting. Codes are specific to each service.
 
 **Unavailable** on Apple TV or **Unavailable in this build** on mobile means the tracker is not configured, not that your media-server password is wrong.
 

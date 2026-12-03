@@ -3,10 +3,10 @@
   "repository": "brandomoore/Plozz",
   "ref": "main",
   "commit": "8e79361f2a0002c4e0b0828da35d82a6fde324ea",
-  "verifiedAt": "2026-12-03T20:50:25.302Z",
-  "baselineReviewedAt": "2026-12-03T20:50:25.302Z",
-  "contentHash": "0d3c787450a69de8c54b881372dedb9a05596c6dabb9cd688737f9aa92d6929e",
-  "coverageHash": "b2767372f47b1e00f0437ca736a900b69528cdff2dd055c10aeae0eb11e6cd03",
+  "verifiedAt": "2026-12-03T21:09:10.588Z",
+  "baselineReviewedAt": "2026-12-03T21:09:10.588Z",
+  "contentHash": "f90b4c38466c4368569806195c3f9966940d9741c1e9b4e0071f54ae549fd1e6",
+  "coverageHash": "dc54655f9e1729b5dcd685176c883a55c20b9f3bc0af2877db74c2cba76c67ef",
   "policyHash": "e62bae851224b3ca173d67c7a13d222dea607a611a734f66999178765f31337c",
   "sourceFiles": {
     "Sources/CoreModels/ProviderKind.swift": "ce260e0d20ac95cfe8f787352b0bf3fc8d702fdd",
@@ -1204,16 +1204,16 @@
       "updatedAt": "2026-12-03T20:20:09.972Z"
     },
     "library-channels": {
-      "contentHash": "ded7057735dde1114e1a66173409afea8f8f4de006cb6db25fd93cbcd75f98a7",
-      "updatedAt": "2026-11-30T21:58:35.611Z"
+      "contentHash": "4c6c49f309017f91b8a5a20ad60082f2c7ba1d4712ad55972b4ec91d55b1a184",
+      "updatedAt": "2026-12-03T21:09:10.588Z"
     },
     "live-tv-channels": {
-      "contentHash": "92bcc14b043ebbe71709ad8473428947ca8efb984184ec942bf5af2ff918930f",
-      "updatedAt": "2026-12-03T20:50:25.302Z"
+      "contentHash": "343b73065ee783989298b775680b1589e90713c15b034c95f79314112f2388f7",
+      "updatedAt": "2026-12-03T21:09:10.588Z"
     },
     "downloads": {
-      "contentHash": "e5929b83f3994661808522f25913651112db14aa94eb63ce49cd3135e438006b",
-      "updatedAt": "2026-12-03T20:20:09.972Z"
+      "contentHash": "1460c28d65a0b7a8b6716f015f27dd7ca458987e70a6880b7bf99d3538fbcfd0",
+      "updatedAt": "2026-12-03T21:09:10.588Z"
     },
     "appearance": {
       "contentHash": "d9d722b9a11663dc756cac9646bdd9f2c915462a2bf75cea8530b1ba13028371",
@@ -1236,8 +1236,8 @@
       "updatedAt": "2026-12-03T20:50:25.302Z"
     },
     "apple-tv-profiles": {
-      "contentHash": "c437ddb9f046b0d5ee3404b0b1c02ae6e6a7b9b4d6e381eea7c0df2617230e86",
-      "updatedAt": "2026-12-03T20:50:25.302Z"
+      "contentHash": "e8fb36921bcec3b8fa123aeac73e982dd3fe4fd5f34dbc48cc0633a29a6e0daa",
+      "updatedAt": "2026-12-03T21:09:10.588Z"
     },
     "profiles-and-locks": {
       "contentHash": "8814ca04fd0df4d474a60a889616e9d427d48340f258150afb4e46223a649bf7",
@@ -1248,20 +1248,20 @@
       "updatedAt": "2026-12-03T20:50:25.302Z"
     },
     "profiles-and-sync": {
-      "contentHash": "4d842dbaff4ad73e9ca8cf561be5bd33bb8f50d294edd175221c5ded6000cf26",
-      "updatedAt": "2026-12-03T20:50:25.302Z"
+      "contentHash": "3e2aaab7d7ee455e45c380c913b3426daf7f6198459bd8535b6265d31603d705",
+      "updatedAt": "2026-12-03T21:09:10.588Z"
     },
     "trackers": {
-      "contentHash": "7b0b64b974d9b13e064915b5135da6d8f2751406f8e4a4509eb5be6cafd7e4f2",
-      "updatedAt": "2026-11-24T19:54:13.575Z"
+      "contentHash": "b64e00adcddd134cf090227b4fbd1a73b3fe80139653cf6af4eeaf87a094a20b",
+      "updatedAt": "2026-12-03T21:09:10.588Z"
     },
     "media-requests": {
       "contentHash": "7c29fbaa352f55514634bc53567bbe6048a393e60c004b2cd91cab2dc490ae39",
       "updatedAt": "2026-12-03T20:20:09.972Z"
     },
     "platform-controls": {
-      "contentHash": "2f393affdd75fe53558b8fe50908bb37418f0d55024b7dff82f729052f7215ea",
-      "updatedAt": "2026-12-03T20:50:25.302Z"
+      "contentHash": "0319a7f9977a9df4a3aa98b8353fba6a4bbfcf7c51038e55d42c8b104c260d09",
+      "updatedAt": "2026-12-03T21:09:10.588Z"
     },
     "feedback-and-bugs": {
       "contentHash": "6af9942ecd312fc924bba079f47511dde0d9a0b47c3d9b4469a02bbbc73aba7e",
