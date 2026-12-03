@@ -38,6 +38,54 @@ A full independent coverage audit is due every 30 days even when app source
 is unchanged. Incremental source checks do not reset that clock. Fix existing
 omissions during that audit instead of only refreshing verification metadata.
 
+### Audit existing guides one page at a time
+
+On a full pass, use `content/pages.json` as the checklist. Start each guide
+with the reader's question. Follow its instructions from the stated starting
+screen to the result in the frozen source, including platform differences.
+Check the introduction, search description, steps and linked answers for
+contradictory claims. A valid link or an exact label is not proof of behavior.
+
+- **Location is not scope.** For claims about who a setting affects, trace
+  the control to where the choice is stored and where it takes effect. A
+  shared startup switch can appear in a profile editor. A settings category
+  can contain both profile preferences and device-wide controls.
+- **A heading is not a tap.** In a path like **Settings > Top Shelf**, each
+  step must be selectable. Name a section separately when it helps locate
+  the row. Distinguish opening an editor from switching the active profile.
+- **An option is not a prerequisite.** Number only actions the reader must
+  take in sequence. Put optional behavior after the result, and present
+  mutually exclusive providers or recovery steps as alternatives. Check
+  what happens with an option off before promising a prompt or other result.
+
+Prefer cutting a stale instruction, narrowing a claim, or linking to the
+guide that owns a procedure over adding another caveat. Preserve the warning
+that changes a decision, the recovery action, and existing section anchors.
+Do not trade accuracy for a shorter page or rewrite a correct page to show
+activity.
+
+In the full-pass assessment, give each slug a compact disposition: **keep**,
+**correct**, **trim**, or **unresolved**. Name the task checked, the source
+path and behavior that determined the decision, and any unverified condition.
+Keep this record out of the reader guides. The reviewer works from the
+manifest and source independently; a missing page or unresolved material
+claim is not a completed audit. For a recurring error, check the same claim
+in other guides and fix the relevant coverage record so it doesn't teach
+the next writer the old answer.
+
+Use these regression cases in both full passes. Trace each task in the
+current snapshot; the examples are questions to check, not permanent
+claims about the app.
+
+| Reader task | What to check in the guide and its coverage record |
+| --- | --- |
+| Remember a profile on Apple TV | Try the instructions with automatic sign-in off and on. Distinguish remembering the chosen profile from restoring an authorized session. Don't require a switch for each Plozz profile or promise that turning it off always shows a picker. |
+| Show or rename a hidden shortcut | Start from App navigation on both platforms. Is **Hide or Reorder Navigation** a selectable destination or the heading above the list? Check Discover, Upcoming, All Libraries, Music, and Home and navigation together. Explain how to show a hidden shortcut before asking the reader to open it. |
+| Find a setting | Walk Top Shelf, alternate connection addresses, song recognition, disc playback, zoom, streaming quality, subtitle styling, channel names, and nearby setup. Distinguish each group heading from the row, picker, or button the reader actually uses. Keep genuine intermediate screens. |
+| Choose what stays local | Check the scope of the video buffer and audio output before attributing the Playback category to a profile. Separate tracker reporting after pairing from optional history import to a network share. |
+| Finish a task without undoing it | Save a Watchlist item without requiring its removal. Check that the linked server-user instructions actually answer the question. Separate browsing a library from choosing an episode, alternate custom-row inputs from successive steps, and saving a TMDB key from verifying it. |
+| Choose the right provider | In setup, server-user selection, and troubleshooting, label the provider-specific alternatives. A reader who finishes one provider's instructions should not be told to continue with another's. |
+
 ## Editorial scope
 
 Do not document Dolby Vision, height-channel rendering, TrueHD Atmos, DTS:X, Apple Positional
