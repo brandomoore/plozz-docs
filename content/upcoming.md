@@ -4,7 +4,7 @@ Follow episodes and digital movie releases for shows and movies you watch, save,
 
 ## Open your calendar
 
-Choose **Upcoming** in navigation. It may start hidden if you have no video libraries, saved movies/shows, or Seerr. To show it anyway, open **Settings > Screens & Navigation > App navigation > Hide or Reorder Navigation**, hold **Upcoming**, then choose **Show**. On mobile, check **More** or scroll the bottom shortcuts sideways.
+Choose **Upcoming** in navigation. It may start hidden without video libraries, saved titles, or Seerr. To show it, open **Settings > Screens & Navigation > App navigation**. Under **Hide or Reorder Navigation**, hold **Upcoming**, then choose **Show**. On mobile, check **More** or scroll the bottom shortcuts sideways.
 
 Home's **Coming Soon** preview also opens the calendar: choose **See all** on Apple TV, or tap its heading's chevron on mobile.
 

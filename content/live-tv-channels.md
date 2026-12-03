@@ -40,7 +40,7 @@ Check **Favorites only**, **Channels with a guide**, and source selection too. U
 
 ## Tidy channel names
 
-**Settings > Live TV > Channel names > Clean channel names** tidies IPTV symbols and spacing by default. Turn it off for original names. Check **Preview** (or **Example** without a sample). Edited names, guide matching, and favorites stay unchanged.
+In **Settings > Live TV**, **Clean channel names** under **Channel names** tidies IPTV symbols and spacing by default. Turn it off for original names. Check **Preview** (or **Example** without a sample). Edited names, guide matching, and favorites stay unchanged.
 
 ## Arrange and save a Multiview
 

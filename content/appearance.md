@@ -21,7 +21,7 @@ If **Couldn't change the app icon** appears, choose **OK** and try again. The se
 
 ## Make cards easier to read
 
-Open **Cards > Labels** and choose **App default**, **Show labels everywhere**, or **Hide labels everywhere**. A preset replaces your individual choices.
+Open **Cards**. Under **Labels**, choose **App default**, **Show labels everywhere**, or **Hide labels everywhere**. A preset replaces your individual choices.
 
 Open **Customize labels > Page** for finer control. Home and Recommended have **Default** and row **Overrides**. **Mixed** hides labels on series artwork and in Apple TV's Showcase.
 
@@ -33,7 +33,7 @@ On Apple TV, choose **Page > Movie & show details > Only show descriptions on fo
 
 ## Read watch indicators
 
-Under **Cards > Watch indicators**, **Unwatched** marks unstarted titles with a corner flag; **Watched** marks completed titles with a check. **Hidden** removes those marks, not episode counts or progress.
+Under **Watch indicators** in Cards, **Unwatched** marks unstarted titles with a corner flag; **Watched** marks completed titles with a check. **Hidden** removes those marks, not episode counts or progress.
 
 With **Show unwatched episode count** on, choose **Episode count style**. **Show progress bars** is separate; hiding bars preserves progress and history. These choices [sync with your profile](/profiles-and-sync/).
 

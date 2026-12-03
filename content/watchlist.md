@@ -7,9 +7,8 @@ Watchlist brings saved movies and shows together for the active **Plozz profile*
 1. Select the intended Plozz profile and [server user](/profiles-and-locks/#choose-a-server-user).
 2. Open a movie/show's details or hold its card, then choose **Add to Watchlist**.
 3. Open **Watchlist** from navigation. On mobile, check **More** in compact native navigation, or scroll the opaque bottom strip sideways. If hidden, [show its shortcut](/home-and-navigation/#arrange-shortcuts-and-details).
-4. Choose **Remove from Watchlist** to undo a save.
 
-On a show's details, Watchlist saves the show, not the highlighted episode.
+On a show's details, Watchlist saves the show, not the highlighted episode. To undo a save later, choose **Remove from Watchlist**.
 
 **Removing…** marks a pending removal. A local confirmation does not prove every connected service has accepted the change; unavailable services can need another attempt.
 
@@ -37,7 +36,7 @@ Watchlist combines explicit Plozz saves with enabled servers' and [trackers'](/t
 > [!IMPORTANT]
 > Additions and removals can update connected lists too. Confirmed removals in a connected list can propagate to other lists. Check the viewer's server and tracker accounts before changing shared-account lists.
 
-Disabling a server retracts its contributed entries, not explicit Plozz saves. **Don't use this server's watchlist** excludes that list without disabling browsing/playback; [server-user selection](/profiles-and-locks/#choose-a-server-user) explains how to reconsider.
+Removing a source from this profile retracts its contributions, not explicit Plozz saves. **Don't use this server's watchlist** excludes that list without disabling browsing/playback. See [server-user selection](/profiles-and-locks/#choose-a-server-user) to check whose list a connection uses.
 
 On iPhone/iPad, [Offline Mode](/downloads/#browse-only-your-downloads) shows only saved entries with usable downloads for the current profile and server user. Missing entries are not deleted from your online lists.
 

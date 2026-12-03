@@ -7,9 +7,8 @@ Bring favorite collections, playlists, or libraries into one Home row. Save a fi
 Select your Plozz profile first. Library choices need an enabled, accessible video library; music libraries are excluded. Home history feeds can include titles from libraries hidden from browsing.
 
 1. Open **Settings > Screens & Navigation > Home > Rows > Add row > Custom row**.
-2. Open **Content**. Choose **Collections** or **Playlists** to select named lists from an available **Source**. Choose **Done** to return.
-3. You can also select Home feeds, whole libraries, or their recommendation rows directly in Content. Select several to combine them. **Selected** shows your choices; its remove buttons undo selections.
-4. Choose **Done** to return to the row editor.
+2. Open **Content** and select Home feeds, libraries, or recommendation rows. For named lists instead, open **Collections** or **Playlists**, choose a **Source**, select lists, then choose **Done** to return to Content. You can combine several choices.
+3. Check **Selected**; its remove buttons undo selections. Choose **Done** to return to the row editor.
 
 Lists and recommendations depend on your provider and server user. This does not create a server playlist, move files, or grant access to another account's media.
 

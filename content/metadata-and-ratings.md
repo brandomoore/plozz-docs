@@ -21,7 +21,8 @@ Switching back to Recommended keeps your custom order saved. Apple TV's **Reset 
 
 1. Find **Your Own TMDB Key** on Apple TV, or **Optional: Use your own TMDB key** on iPhone/iPad.
 2. Enter a **TMDB v4 API Read Access Token** and choose **Save Key**.
-3. Choose **Verify Key**. The result distinguishes a rejected token from a connection failure; saving alone does not verify it.
+
+To test it, choose **Verify Key**. The result distinguishes a rejected token from a connection failure; saving alone does not verify it.
 
 The optional token stays on this device and uses your TMDB rate limit. Never share it publicly. **Replace Key** changes a saved token; **Remove Key** removes it from this device.
 

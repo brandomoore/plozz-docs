@@ -20,7 +20,7 @@ Include what happened, what you expected, and:
 - Affected sources, or whether setup is incomplete.
 - Error, frequency, and last working build if known.
 
-**Settings > Help & Diagnostics > Report a Problem** provides the link; scan its code on Apple TV.
+In **Settings > Help & Diagnostics**, **Report a Problem** provides the link; scan its code on Apple TV.
 
 See [Troubleshooting](/troubleshooting/#report-a-problem) for error details.
 

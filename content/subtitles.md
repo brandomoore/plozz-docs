@@ -18,7 +18,7 @@ On iPhone/iPad, [update offline subtitles](/downloads/#update-offline-subtitles)
 
 Show two text tracks when watching with someone who prefers another language. Dual subtitles support movies and episodes, not Live TV.
 
-Select your primary text track first. On Apple TV, open **Style > Dual Subtitles**, or **Dual Subtitles** directly if shown. On iPhone/iPad, open **Subtitles > Advanced… > Second Track**. Choose another text track; **Off** there removes only the second track.
+Select your primary text track first. On Apple TV, open **Style > Dual Subtitles**, or **Dual Subtitles** directly if shown. On iPhone/iPad, open **Subtitles > Advanced…**, then choose another track under **Second Track**. **Off** there removes only the second track.
 
 AetherEngine can decode embedded second text tracks; Apple's native player needs text it can fetch separately. Image subtitles keep their font and colors and cannot be second tracks; an image-based primary disables dual subtitles.
 
@@ -28,7 +28,7 @@ Open **Settings > Subtitles** and choose **Customize subtitle style**—under **
 
 **Match Apple TV Subtitle Style** (**Match Device Subtitle Style** on mobile) replaces your custom look after confirmation. New profiles start by matching. Appearance edits stop matching; control avoidance and the ASS/SSA override below do not. Placement and dual subtitles remain Plozz-specific.
 
-In the player, open **Style** on Apple TV, or **Subtitles > Advanced… > Appearance > Style** on iPhone/iPad. Image subtitles offer placement, not text styling; the mobile link becomes **Position**.
+In the player, open **Style** on Apple TV. On iPhone/iPad, open **Subtitles > Advanced…**, then **Style** under **Appearance**. Image subtitles offer placement, not text styling; the mobile link becomes **Position**.
 
 **Use a separate style for Live TV** in **Settings > Subtitles** separates channel appearance.
 
@@ -66,7 +66,7 @@ Forced tracks cover selected dialogue/signs; SDH includes sound descriptions. **
 
 When playback starts, a remembered forced choice or **Forced Only** needs a matching forced track; otherwise captions stay off. **Only SDH** still applies.
 
-For mistimed text, use the **Subtitle Sync** clock button on Apple TV or **Subtitles > Advanced… > Subtitle Delay** on mobile. Increase delay for early captions; decrease it for late ones. On Apple TV, **Reset** returns to zero. Some embedded tracks cannot shift and have no timing control.
+For mistimed text, use the **Subtitle Sync** clock button on Apple TV. On mobile, open **Subtitles > Advanced…** and move the **Subtitle Delay** slider. Increase delay for early captions; decrease it for late ones. On Apple TV, **Reset** returns to zero. Some embedded tracks cannot shift and have no timing control.
 
 ## Missing, wrong, or drifting subtitles
 

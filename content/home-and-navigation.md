@@ -1,6 +1,6 @@
 # Home and navigation
 
-Choose featured titles, arrange Home rows, and organize shortcuts.
+Choose featured titles, arrange Home rows, and organize your Plozz profile's shortcuts.
 
 ## Choose the hero
 
@@ -27,13 +27,13 @@ Under **Preset**, choose **Match server** to follow available server rows, adapt
 
 Choose **Add row**, or open a row for **Remove from Home**. Choose **Edit**, move rows, then **Done**; holding a row also offers **Reorder**. Manual arrangement changes select **Custom**, stopping automatic adaptation. Reselect Match server to resume it.
 
-Removing rows does not restrict access. Unavailable rows stay saved: open **Details**, check the source and server user, then **Retry**. **Section unavailable in the latest refresh** can mean an empty or changed server row.
+Removing rows does not restrict access. Unavailable rows stay saved: open **Details**, check the source and server user, then **Retry**. **Section unavailable in the latest refresh** can mean an empty or changed row.
 
 ## Clear an empty-row message
 
 In **Classic** or mobile Home, **No titles to show** means nothing matched your settings.
 
-**Dismiss** hides the message, not future titles; **Customize Home** opens settings. To restore it, select the row under **Home > Rows**, then **Show empty message**. Showcase omits these messages.
+**Dismiss** hides the message, not future titles; **Customize Home** opens settings. Restore it with the row's **Show empty message** under **Home > Rows**. Showcase omits these messages.
 
 ## Add a collection section
 
@@ -41,7 +41,7 @@ Use **Add row > Custom row** to [build a collection row](/custom-home-rows/).
 
 ## Rename rows and shortcuts
 
-Under **Home > Rows**, open a row and edit **Row name** (**Name** for custom rows). For shortcuts, open **App navigation > Hide or Reorder Navigation**, hold one, choose **Rename**, then edit Name.
+Under **Home > Rows**, open a row and edit **Row name** (**Name** for custom rows). For shortcuts, open **App navigation**. Under **Hide or Reorder Navigation**, hold a shortcut, choose **Rename**, then edit Name.
 
 On Apple TV, closing the name keyboard saves, even with Back; choose **Retry** after **Couldn't save**. On mobile, use the **Save changes** checkmark. A blank name restores the default.
 
@@ -49,7 +49,7 @@ Home-row names can [sync](/profiles-and-sync/). Shortcut names stay local, excep
 
 ## Keep older Continue Watching titles
 
-Continue Watching, including merged Next Up, does not remove titles because of their age or the row's size. Your sources' history, watched status, dismissals, and server access still matter; [shares have a storage limit](/network-shares/#keep-your-place). Disabling library browsing does not hide account-wide history.
+Continue Watching, including merged Next Up, has no age or card-count cutoff. Source history, watched status, dismissals, and server access still matter; [shares have a storage limit](/network-shares/#keep-your-place). Disabling library browsing does not hide account-wide history.
 
 Separate Next Up rows preview up to 20 titles; [open the larger grid](/browse-home-rows/) if offered.
 
@@ -61,7 +61,7 @@ After a failed refresh, select the exclamation-mark **Refresh details** beside C
 
 ## Hide watched Home suggestions
 
-Under **Home > Filtering > Hide watched content**, choose independently:
+Open **Home > Filtering**. Under **Hide watched content**, choose independently:
 
 - **Recently Added**: hides completed titles. It defaults off; in-progress videos and shows with unwatched episodes remain.
 - **Hero & discovery**: hides watched hero and Discovery suggestions. It defaults on.
@@ -80,7 +80,7 @@ Open **Settings > Screens & Navigation > App navigation**. On Apple TV, choose a
 
 Leave Settings to apply. All support libraries and [All Libraries](/combined-libraries/).
 
-Use **Hide or Reorder Navigation** to arrange shortcuts; drag on mobile. **Reset Navigation** restores order and visibility, not names, library tabs, or access. Navigation stays local to this profile and device.
+Under **Hide or Reorder Navigation**, hold a shortcut to rename, hide, show, or move it; drag to reorder on mobile. **Reset Navigation** restores order and visibility, not names, library tabs, or access. Navigation stays local to this profile and device.
 
 Apple TV sidebars always retain **Settings**; if hidden in Top Bar, use the profile picker.
 
@@ -88,7 +88,7 @@ On mobile, Home, Upcoming, Downloads, and Search start shown when relevant. Libr
 
 If mobile **Settings** is missing, use your profile avatar on **Home**, **Search**, **Downloads**, or a library.
 
-Compact native navigation puts extra shortcuts under **More**. On iOS/iPadOS 26 or later, **Appearance > Liquid Glass > Off** can instead show an opaque bottom strip: scroll sideways for more shortcuts. The system's Reduce Transparency setting keeps native navigation.
+Compact native navigation puts extra shortcuts under **More**. On iOS/iPadOS 26 or later, open **Appearance** and choose **Off** under **Liquid Glass** for an opaque bottom strip: scroll sideways for more shortcuts. The system's Reduce Transparency setting keeps native navigation.
 
 Under **Screens & Navigation > Movie & show details**, choose [Trailers & music](/trailers-and-previews/#choose-trailers-and-previews), scores, and age recommendations.
 

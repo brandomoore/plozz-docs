@@ -52,7 +52,7 @@ Grant Kids-profile [playlist approvals](/live-tv/#approve-playlist-sources-for-k
 
 ## Set up another device
 
-Use the same local network and allow Local Network access. The receiver offers **Set up from another device** on Apple TV or **Set Up from Another Device** on iPhone/iPad. After mobile setup, use **Settings > iCloud Sync > This Device > Set Up From Another Device**.
+Use the same local network and allow Local Network access. The receiver offers **Set up from another device** on Apple TV or **Set Up from Another Device** on iPhone/iPad. After mobile setup, open **Settings > iCloud Sync**; under **This Device**, choose **Set Up From Another Device**.
 
 On the configured device, open **Settings > iCloud Sync**. On Apple TV, also choose **Set Up Another Device**.
 

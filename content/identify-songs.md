@@ -4,7 +4,7 @@ Find a song you hear in a movie or show, then look it up in a music service with
 
 ## Find and open a song
 
-Song identification starts on for your Plozz profile. Check **Settings > Playback > Audio > Identify songs** if you have turned it off. It needs internet and supported in-app playback; on iPhone/iPad, turn **Offline Mode** off.
+Song identification starts on for your Plozz profile. To restore it, open **Settings > Playback** and enable **Identify songs** under **Audio**. It needs internet and supported in-app playback; on iPhone/iPad, turn **Offline Mode** off.
 
 1. Reveal the player controls and open **Info** while the song plays.
 2. When a song card appears, select it. **Open song** shows the song and artist with service choices.

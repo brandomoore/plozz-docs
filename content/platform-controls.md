@@ -4,13 +4,13 @@ Control playback and watch on another screen.
 
 ## Apple TV
 
-Change left/right jumps with **Skip backward** and **Skip forward** under **Settings > Playback > Seeking**.
+Open **Settings > Playback**. Under **Seeking**, set **Skip backward** and **Skip forward** for left/right jumps.
 
 **Seek without pausing** determines whether a playing video responds to scrubbing. When off, pause first, scrub, then press Play.
 
 In **Settings > Screens & Navigation > App navigation**, **Prevent Accidental Exit** stops a short Back press from leaving Plozz while a navigation shortcut is focused. Hold Back or use the remote's Home button to leave. Details, menus, and player controls keep their own Back actions.
 
-Under **Settings > Playback > Video**, **Fade when switching frame rates** briefly hides the picture during transitions. If frame-rate matching is off in Apple TV Settings, disabling this switch can avoid needless fades.
+Under **Video** on the Playback settings page, **Fade when switching frame rates** briefly hides the picture during transitions. If frame-rate matching is off in Apple TV Settings, disabling it can avoid needless fades.
 
 Set up [automatic profile sign-in](/apple-tv-profiles/), or check [when returning to browsing asks you to choose again](/apple-tv-profiles/#when-you-return-to-browsing).
 
@@ -25,7 +25,7 @@ For a channel with a usable rewind window, reveal controls and use the timeline 
 ## Launch from Apple TV Top Shelf
 
 1. Put Plozz in the Apple TV Home Screen's top row. Under each Apple TV user, open Plozz, select their profile, and let **Home** load.
-2. From a non-Kids Plozz profile, open **Settings > Manage Plozz > Top Shelf**. **Show Top Shelf** is on by default.
+2. From a non-Kids Plozz profile, open **Settings > Top Shelf** under **Manage Plozz**. **Show Top Shelf** is on by default.
 3. Choose **Posters** (the default) or **Full Screen**, then set separate **Continue Watching** and **Recently Added** counts: four each by default, adjustable from one to 20.
 
 Select a poster to start watching. With Full Screen, swipe up to expand. Continue Watching precedes Recently Added without same-source repeats. Use the first button to watch or the second for details. Format badges describe the file, not your TV's output.

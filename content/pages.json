@@ -97,14 +97,6 @@
           "source": "Sources/FeatureSettings/ICloudOnboardingView.swift"
         },
         {
-          "text": "Playback",
-          "source": "Sources/CoreUI/ProfileSettingsCategory.swift"
-        },
-        {
-          "text": "Appearance",
-          "source": "Sources/AppShelliOS/PlozziOSFirstRunView.swift"
-        },
-        {
           "text": "Manage Plozz",
           "source": "Sources/CoreUI/SettingsCopy.swift"
         },
@@ -6176,6 +6168,10 @@
         },
         {
           "text": "Kids Profile",
+          "source": "Sources/CoreUI/ProfileLockCopy.swift"
+        },
+        {
+          "text": "Turn On Kids Profile",
           "source": "Sources/CoreUI/ProfileLockCopy.swift"
         },
         {

@@ -6,7 +6,7 @@ Plozz plays media from sources you connect. For children, combine a **Kids Profi
 
 1. From a non-Kids profile, open **Settings > Profiles > Add Profile** and complete setup with a restricted **server user** and suitable libraries. For [Seerr requests](/media-requests/), connect a restricted, non-administrator account during setup. Plozz does not create server accounts or change permissions.
 2. Open **Settings > Parental PIN > Create a Parental PIN** to create the household PIN. Keep it separate from PINs a child knows.
-3. Open **Settings > Profiles**. Select the profile on Apple TV; on iPhone/iPad, choose **Edit Profiles**, then the profile. Enable **Kids Profile**. Later, inspect its libraries in **Settings > Sources**, entering the household PIN if asked.
+3. Open **Settings > Profiles** and select its editor (mobile: **Edit Profiles** first). Choose **Kids Profile**, then **Turn On Kids Profile**. Switch into it before inspecting **Settings > Sources**; enter the household PIN if asked.
 
 ## What the controls do
 

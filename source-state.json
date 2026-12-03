@@ -2,12 +2,12 @@
   "schemaVersion": 2,
   "repository": "brandomoore/Plozz",
   "ref": "main",
-  "commit": "a2dc05c7740015f04378f84aec659dbbb900414c",
-  "verifiedAt": "2026-12-03T20:20:09.972Z",
-  "baselineReviewedAt": "2026-12-03T20:20:09.972Z",
-  "contentHash": "9066776b608eca940e28445b8dd0011ffb2fe55844b64beb5f6e540cdd314b10",
-  "coverageHash": "f1767a17e242fdde70814854c005a00bb5614f0732e1368b914ecbca8aa23db2",
-  "policyHash": "631003a8d521614349b788fd1b01f6a353249de57ceef9fc6a87d57c743197cd",
+  "commit": "8e79361f2a0002c4e0b0828da35d82a6fde324ea",
+  "verifiedAt": "2026-12-03T20:50:25.302Z",
+  "baselineReviewedAt": "2026-12-03T20:50:25.302Z",
+  "contentHash": "0d3c787450a69de8c54b881372dedb9a05596c6dabb9cd688737f9aa92d6929e",
+  "coverageHash": "b2767372f47b1e00f0437ca736a900b69528cdff2dd055c10aeae0eb11e6cd03",
+  "policyHash": "e62bae851224b3ca173d67c7a13d222dea607a611a734f66999178765f31337c",
   "sourceFiles": {
     "Sources/CoreModels/ProviderKind.swift": "ce260e0d20ac95cfe8f787352b0bf3fc8d702fdd",
     "Sources/AppShell/MainTabView.swift": "83b99d88a72db7a46e389d8197c32e242e826eb2",
@@ -604,7 +604,7 @@
     "Sources/CoreModels/IPTVCredential.swift": "2c9beb6f472ff0c4381471681d319e378155124d",
     "Sources/ProviderIPTV/IPTVPortalPool.swift": "35f52726eee4666bd8039e808e1fb93d3a3d85c9",
     "Sources/AppRuntime/AccountsProvidersModel+AlternateAddresses.swift": "4768ad7081d57661ab517bab0214e1fe91bf5077",
-    "Sources/ProviderJellyfin/JellyfinClient.swift": "964263cd47e8c354187413bf462c1df881a590e7",
+    "Sources/ProviderJellyfin/JellyfinClient.swift": "026eed71ff5c7d2d243d00b8d9b1b198eb755b55",
     "Sources/FeatureHomeCore/HeroMetadataEnricher.swift": "b824f2d44a39275b6b982a03f69d76bf2912de15",
     "Sources/FeatureHomeCore/MediaFolderNavigation.swift": "f1b6870fe65c77c51eb4fd013cd5a627b444760c",
     "Sources/FeatureHome/ItemDetailView.swift": "07ade8ea8966d300f37ae95504b641fea004e2ae",
@@ -799,7 +799,7 @@
     "Sources/CoreUI/SeasonDownloadRowLabel.swift": "df5cbb1d47296b9cbfb36ec2503725f5a0922dfc",
     "Sources/CoreUI/SeasonEpisodeRowContent.swift": "7572308ef04924f1cf30ad9a02f5f64fdea977a3",
     "Sources/ProviderPlex/PlexLibraryQuery.swift": "e4f1f2321df47713381fd522f1e2b63ea1629163",
-    "Sources/ProviderJellyfin/JellyfinLibraryQuery.swift": "1859954e1f8dff372868c52bf99733b27c2560ae",
+    "Sources/ProviderJellyfin/JellyfinLibraryQuery.swift": "8ba94686f43cf027f2dac7909c6c74e562727234",
     "Sources/ProviderSilo/SiloProvider.swift": "a13cfcab42e53f1399a3310c50550c04ac195630",
     "Sources/CoreUI/MediaFolderCardLabel.swift": "90f91e1fe828a9616dc4979661e348093579d8b4",
     "Sources/AppShelliOS/PlozziOSPosterCard.swift": "75ff4d6e237e14182005ce34a4335c020806c2e4",
@@ -1112,92 +1112,92 @@
   },
   "pages": {
     "getting-started": {
-      "contentHash": "feeb948c0cf05dc99b8e673cc39ba9e7cbc22177d2b002775ad233d033232ea6",
-      "updatedAt": "2026-12-03T20:20:09.972Z"
+      "contentHash": "626a14a4169065e580b2649d20d075272f1132eed6bc42da03143f01e62fc6fd",
+      "updatedAt": "2026-12-03T20:50:25.302Z"
     },
     "servers": {
-      "contentHash": "c51aecda10386ec97de05e44b3989515878980b75cff02219e3cc9abc12a9a4e",
-      "updatedAt": "2026-12-03T20:20:09.972Z"
+      "contentHash": "19ce8e6cbd5894ccd131df6c1e2d544d864d4ae5f836575787ef7b8d554f55a7",
+      "updatedAt": "2026-12-03T20:50:25.302Z"
     },
     "network-shares": {
       "contentHash": "9129c869df0bd95acd281b18b39f294be078afded52863b49a0e7050b44b4188",
       "updatedAt": "2026-11-29T17:28:13.752Z"
     },
     "library": {
-      "contentHash": "52984368ae7f1c8282b17501362ce42c5a52d7f82ac058e3c89973cf101578a0",
-      "updatedAt": "2026-12-03T20:20:09.972Z"
+      "contentHash": "8b305e5c0a51ea619570a3b8a47fe9d9b9d35c349ef5ae2f5cd4defafb873521",
+      "updatedAt": "2026-12-03T20:50:25.302Z"
     },
     "trailers-and-previews": {
       "contentHash": "d40e0acb625c9ac92cdec1d1e246cc728882d8d5cd74d459e680284ab9145c5e",
       "updatedAt": "2026-11-06T16:26:09.007Z"
     },
     "discover": {
-      "contentHash": "72df2b5ceb4b2adfd8fd427c5d3c17e8ff43e825c93af92087cb1ed612881612",
-      "updatedAt": "2026-11-15T16:15:27.033Z"
+      "contentHash": "50a13468c31415c356f29b7f3d966e778393488af2d37f42e4c01aa97252dfd7",
+      "updatedAt": "2026-12-03T20:50:25.302Z"
     },
     "upcoming": {
-      "contentHash": "370397a6b09773b562848c45a42fc24212b59c84836a2d4117d54f6faebfe399",
-      "updatedAt": "2026-11-30T21:58:35.611Z"
+      "contentHash": "72d68371bb109907b9cc36c07de365bcc7fef6f955698a72d13faed97c4adab9",
+      "updatedAt": "2026-12-03T20:50:25.302Z"
     },
     "browse-home-rows": {
       "contentHash": "1f2d564a598d0fd1c981a9279120a30c742a42ac1c741db324c82a1aa0387513",
       "updatedAt": "2026-11-19T17:53:20.597Z"
     },
     "custom-home-rows": {
-      "contentHash": "8e2b1d3221fc77237123074965b1ad31e3c3335be0b549e9e99dc047a53239e0",
-      "updatedAt": "2026-11-13T16:54:28.421Z"
+      "contentHash": "9bcdf05324a2871a4a958d297d689feaf86f0337625d887cfb4c62aef9fc3bea",
+      "updatedAt": "2026-12-03T20:50:25.302Z"
     },
     "watchlist": {
-      "contentHash": "12a6e9fac825cb417b235e45c41f367d42c1266858678e745076188267d809a6",
-      "updatedAt": "2026-11-24T19:54:13.575Z"
+      "contentHash": "2d895d1d1aef28686860d64cfb0e59e2b1cfb568efc495651f4521e6f7314775",
+      "updatedAt": "2026-12-03T20:50:25.302Z"
     },
     "customize-libraries": {
-      "contentHash": "af08c002ad31a829b211cfed1829cf967c5925930ff8ed7b33f8474b9c0cd979",
-      "updatedAt": "2026-11-30T21:58:35.611Z"
+      "contentHash": "5eaae729411678fd3704ec1d0f5a488606944e37ab2fb911e031bf8f7c4e143f",
+      "updatedAt": "2026-12-03T20:50:25.302Z"
     },
     "combined-libraries": {
-      "contentHash": "fab2cc467b3673ea2c39d0db1e8e3b45ba867c71c91fa77b3ff0802e326f7302",
-      "updatedAt": "2026-11-30T21:58:35.611Z"
+      "contentHash": "e1a5181ee2499922921c34542c118d93ec19073f5420eccedb0fff5a6853f4d4",
+      "updatedAt": "2026-12-03T20:50:25.302Z"
     },
     "home-and-navigation": {
-      "contentHash": "b5c0a63ab67c9b17b1063fc853545a5ceb2d754cc2c9bb43b039b0267eb79051",
-      "updatedAt": "2026-11-29T17:28:13.752Z"
+      "contentHash": "1aacea4745f542c06ad34913ca507489c065bb434dd938968baa74c13b9560eb",
+      "updatedAt": "2026-12-03T20:50:25.302Z"
     },
     "playback": {
       "contentHash": "982040a54dcc0710603648c9fd236b2992141e5c5cca312eac6951ccdbe1eaea",
       "updatedAt": "2026-11-26T18:50:10.635Z"
     },
     "identify-songs": {
-      "contentHash": "f606b2a6c2be169024865818f167733db850d0d8f12a183420cc8e901228d384",
-      "updatedAt": "2026-11-09T19:17:30.408Z"
+      "contentHash": "678f75a1bd1d5b155677de1c6142c036467a4e0c5e0c4978dd57fab3226336c2",
+      "updatedAt": "2026-12-03T20:50:25.302Z"
     },
     "disc-playback": {
-      "contentHash": "657d3a710bac5e2da4bdc4e30f91c9e113cd423b7327421999cefb7b6f2bb3b6",
-      "updatedAt": "2026-11-08T15:40:24.708Z"
+      "contentHash": "3acf5b20722f1df2c3b3797832761476b4a6a360b1654000288a0cc4498e48d5",
+      "updatedAt": "2026-12-03T20:50:25.302Z"
     },
     "external-players": {
       "contentHash": "2aa743d4d566108c7130ba8bb58acb6321eced01329975fdce5eb786f6c9a076",
       "updatedAt": "2026-11-09T19:17:30.408Z"
     },
     "streaming-quality": {
-      "contentHash": "2801d6906c23bfb8708de200deb29afdaea52bb55569da21268dc60b92b14629",
-      "updatedAt": "2026-11-19T17:53:20.597Z"
+      "contentHash": "fbcf2418d8351d4be83108a8eb9c1d0e8bbd9a30af40fb5bb2da2e230bf575ac",
+      "updatedAt": "2026-12-03T20:50:25.302Z"
     },
     "video-picture": {
-      "contentHash": "a18538894b1fc8da79cf69452905e90edbdcbef57f9aecbd3a08483a6ac4f626",
-      "updatedAt": "2026-11-30T21:58:35.611Z"
+      "contentHash": "1a49bb54f1fa54c333a90e88f26faaf7213e4e6f4e217cd1abd6994b4f237ffc",
+      "updatedAt": "2026-12-03T20:50:25.302Z"
     },
     "audio": {
       "contentHash": "ec24151cef0ccee01b2f44371c0b05079b7d30f13fe2ec3890f5c2932d1031e7",
       "updatedAt": "2026-12-03T20:20:09.972Z"
     },
     "subtitles": {
-      "contentHash": "1de1b1b4c217ab2bb6245acd900fb6116a568aa598cd991ea07a06edf170042f",
-      "updatedAt": "2026-12-02T06:16:48.483Z"
+      "contentHash": "163545f34cdb30de7c0431d92cb6661c4fd300eaec5f568e6fc59b0f58bb944a",
+      "updatedAt": "2026-12-03T20:50:25.302Z"
     },
     "music": {
-      "contentHash": "0bbf3054029a92a081a1966d8c8e4bbf52054bb1992c91d9d1a15ce14dafefe8",
-      "updatedAt": "2026-11-29T17:28:13.752Z"
+      "contentHash": "90456b4f998fd88b5d87ed049651163bd734e4c4c1a73b1aa6a715e2ad79ca64",
+      "updatedAt": "2026-12-03T20:50:25.302Z"
     },
     "live-tv": {
       "contentHash": "554b89e00fc0f8504653835924defa140610e110b2083f0712d62248a7be8105",
@@ -1208,16 +1208,16 @@
       "updatedAt": "2026-11-30T21:58:35.611Z"
     },
     "live-tv-channels": {
-      "contentHash": "a53c4f8076cbe2ad7fafea3149e11ac417b414c08e9a47f2ba4fb9383d984fab",
-      "updatedAt": "2026-12-03T20:20:09.972Z"
+      "contentHash": "92bcc14b043ebbe71709ad8473428947ca8efb984184ec942bf5af2ff918930f",
+      "updatedAt": "2026-12-03T20:50:25.302Z"
     },
     "downloads": {
       "contentHash": "e5929b83f3994661808522f25913651112db14aa94eb63ce49cd3135e438006b",
       "updatedAt": "2026-12-03T20:20:09.972Z"
     },
     "appearance": {
-      "contentHash": "7bdb25d24650a42f4792198c7681d9dcefd7791d703df4565ba9b3cedcfaf64a",
-      "updatedAt": "2026-12-02T06:16:48.483Z"
+      "contentHash": "d9d722b9a11663dc756cac9646bdd9f2c915462a2bf75cea8530b1ba13028371",
+      "updatedAt": "2026-12-03T20:50:25.302Z"
     },
     "artwork": {
       "contentHash": "be88b2133f19c2f8352eda979bf15dd6e0bacb4f708dc6f0cbf4aac2901da07b",
@@ -1232,24 +1232,24 @@
       "updatedAt": "2026-11-07T15:39:42.803Z"
     },
     "metadata-and-ratings": {
-      "contentHash": "4474a8e14d134667c4787070ff6c569537d89b8d00cda678c2b459f9395d64f0",
-      "updatedAt": "2026-12-02T06:16:48.483Z"
+      "contentHash": "f885234c27163344cb36e65ef81f502bb31839fa83697481d41afc9afbe8a78b",
+      "updatedAt": "2026-12-03T20:50:25.302Z"
     },
     "apple-tv-profiles": {
-      "contentHash": "901bfe91534391442576f188e3dce304e4195ff22cbf630d7376cfe59796bffe",
-      "updatedAt": "2026-11-07T15:39:42.803Z"
+      "contentHash": "c437ddb9f046b0d5ee3404b0b1c02ae6e6a7b9b4d6e381eea7c0df2617230e86",
+      "updatedAt": "2026-12-03T20:50:25.302Z"
     },
     "profiles-and-locks": {
-      "contentHash": "4f2144b02cd48adcc1219f2c4b472564595f8a947e9f700bc29fdf30834f0345",
-      "updatedAt": "2026-12-03T20:20:09.972Z"
+      "contentHash": "8814ca04fd0df4d474a60a889616e9d427d48340f258150afb4e46223a649bf7",
+      "updatedAt": "2026-12-03T20:50:25.302Z"
     },
     "parental-controls": {
-      "contentHash": "9ca51b9e1e08db6ec930c54a61a22f54c503946000076b5e903493adc4a2313d",
-      "updatedAt": "2026-11-29T17:28:13.752Z"
+      "contentHash": "e996862304fb2ea29a21300c0a4f0356320edeadd4f583352f3d78065d833192",
+      "updatedAt": "2026-12-03T20:50:25.302Z"
     },
     "profiles-and-sync": {
-      "contentHash": "6c1eec9af03a633dc2a96b0db14bb9e20ca31a48f4dcc48350c223e4985a17d7",
-      "updatedAt": "2026-11-29T17:28:13.752Z"
+      "contentHash": "4d842dbaff4ad73e9ca8cf561be5bd33bb8f50d294edd175221c5ded6000cf26",
+      "updatedAt": "2026-12-03T20:50:25.302Z"
     },
     "trackers": {
       "contentHash": "7b0b64b974d9b13e064915b5135da6d8f2751406f8e4a4509eb5be6cafd7e4f2",
@@ -1260,20 +1260,20 @@
       "updatedAt": "2026-12-03T20:20:09.972Z"
     },
     "platform-controls": {
-      "contentHash": "b98a14ebd999ba6ba81a371f2696a27c0a748445e6f2254187c9e906507c6e91",
-      "updatedAt": "2026-11-26T18:50:10.635Z"
+      "contentHash": "2f393affdd75fe53558b8fe50908bb37418f0d55024b7dff82f729052f7215ea",
+      "updatedAt": "2026-12-03T20:50:25.302Z"
     },
     "feedback-and-bugs": {
-      "contentHash": "68c92020b22b44937f5f2d184f264a888ef25cf204aa3263664f2c038a8634d2",
-      "updatedAt": "2026-12-03T20:20:09.972Z"
+      "contentHash": "6af9942ecd312fc924bba079f47511dde0d9a0b47c3d9b4469a02bbbc73aba7e",
+      "updatedAt": "2026-12-03T20:50:25.302Z"
     },
     "troubleshooting": {
-      "contentHash": "c194f2d39c961f3a7bf449a1110d28df4ad68f1eef58a4a5c690fc4c2206f058",
-      "updatedAt": "2026-12-03T20:20:09.972Z"
+      "contentHash": "c24d954a28deffd03020491b887f760d94027847b3a50fdb1af2ab7924027f24",
+      "updatedAt": "2026-12-03T20:50:25.302Z"
     }
   },
   "discovery": {
-    "snapshotHash": "6baa590569b2ec1ca40564d1e4c8289793e847f03c833cd853ae2536951e2586",
+    "snapshotHash": "147d6c904cd159b2d31564e9ad74e2169369ebb03a56618358dff74fd7af9b8f",
     "structureHash": "46d8022dd73adf96f078f90fa00fe46e0c781555aef2f8aad8e8fbc97d473387",
     "fileCount": 2276,
     "modules": [
@@ -14911,6 +14911,7 @@
         "/",
         "/Artists",
         "/DisplayPreferences/usersettings",
+        "/Genres",
         "/Items/Filters",
         "/LiveStreams/Close",
         "/LiveStreams/Open",
@@ -14929,6 +14930,7 @@
         "/Users/AuthenticateByName",
         "/Users/AuthenticateWithQuickConnect",
         "/Videos/ActiveEncodings",
+        "/Years",
         "0",
         "1",
         "4",

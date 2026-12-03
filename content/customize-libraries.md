@@ -15,11 +15,11 @@ The order applies across this profile's libraries. Each shows only supported tab
 
 ## Adjust the Apple TV library header
 
-Next, under **Page appearance > Recommended Page**, adjust **Logo size** and **Text size** for library headers. Text size scales descriptions and metadata, not cards or menus. These sizes are independent of Home and movie/show details; the center marker identifies the default.
+On the Libraries settings page, find **Recommended Page** under **Page appearance**. Adjust **Logo size** and **Text size** for library headers. Text size scales descriptions and metadata, not cards or menus. These sizes are independent of Home and movie/show details; the center marker identifies the default.
 
 ## Adjust card labels
 
-On all platforms, **Page appearance > Customize labels** changes labels for Recommended, Browse, collections, and playlists across this profile's libraries. These are the same [Appearance choices](/appearance/#make-cards-easier-to-read), not extra overrides. Continue Watching shares its label setting with Home.
+On all platforms, choose **Customize labels** under **Page appearance** to change labels across this profile's libraries. These are the same [Appearance choices](/appearance/#make-cards-easier-to-read), not extra overrides. Continue Watching shares its label setting with Home.
 
 ## Choose collection-cover shapes
 

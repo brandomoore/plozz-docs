@@ -1,14 +1,16 @@
 # Troubleshooting
 
-Try these before resetting.
+Try these checks before resetting.
 
 ## Cannot connect or sign in
 
-1. Allow Local Network access for local sources, then check the [connection address](/servers/#add-local-or-remote-addresses).
-2. If Jellyfin Quick Connect is unavailable, use username/password. Restore logins with [Sign In Again](/servers/#restore-a-saved-sign-in), not account removal.
-3. For Silo, complete browser approval. If **Unlock profile** appears, enter that Silo user's PIN; it is separate from your Plozz Profile Lock.
+Allow Local Network access for local sources, then check the [connection address](/servers/#add-local-or-remote-addresses).
 
-If a Plex Home check fails, choose **Try Again** or **Sign In Again** when offered. Relink the original Plex account and retry the Home user; its PIN stays unchanged.
+- If Jellyfin Quick Connect is unavailable, use username/password.
+- For Silo, complete browser approval. If **Unlock profile** appears, enter that Silo user's PIN; it is separate from your Plozz Profile Lock.
+- If a Plex Home check fails, choose **Try Again** or **Sign In Again** when offered. Relink the original Plex account and retry the Home user; its PIN stays unchanged.
+
+Restore logins with [Sign In Again](/servers/#restore-a-saved-sign-in), not account removal.
 
 After [sync](/profiles-and-sync/), finish **Needs sign-in** servers in **Settings > iCloud Sync**.
 
@@ -44,7 +46,7 @@ Check your profile/account. Use [Tracker Retry](/trackers/) before reconnecting.
 
 For playback, library, or Live TV errors, open **Details** when offered. On mobile, **Share details** exports a report with private identifiers removed; Apple TV displays it onscreen.
 
-Open **Settings > Help & Diagnostics > Report a Problem**; scan its code on Apple TV. See [reporting guidance](/feedback-and-bugs/) for what to include.
+Open **Settings > Help & Diagnostics**. Under **Report a Problem**, follow the link or scan its Apple TV code. See [reporting guidance](/feedback-and-bugs/).
 
 Use [Playback Info](/platform-controls/#read-playback-information) for stream/buffer measurements.
 

@@ -4,14 +4,15 @@ Connect an account to browse libraries and save your progress.
 
 ## Add a connection
 
+Include any custom port/path when entering a server address.
+
 1. From a non-Kids profile, open **Settings > Sources > Add Source**, or choose a provider during setup.
-2. For Jellyfin, Silo, or direct Emby sign-in, choose a server or enter its address, including any custom port/path.
-3. Complete the provider’s sign-in:
-   - **Jellyfin**: approve Quick Connect on another device, or choose **Sign in with username & password** on Apple TV or **Use Password** on mobile.
+2. Choose your provider and complete its sign-in:
+   - **Jellyfin**: choose a server or enter its address. Approve Quick Connect elsewhere, or choose **Sign in with username & password** on Apple TV or **Use Password** on mobile.
    - **Plex**: follow the linking instructions, then select the servers to add. On iPhone/iPad, check the intended owned and shared servers, then choose **Continue**.
-   - **Emby**: use your server username and password, or [link through Emby Connect](#use-emby-connect).
-   - **Silo**: use its browser address, compare codes before approving, then choose a Silo profile and enter its PIN if required.
-4. Choose libraries for your Plozz profile. Later, open **Settings > Sources**, select the connection, and check the libraries you want to browse.
+   - **Emby**: choose a server or enter its address, then sign in with its username/password; alternatively, [use Emby Connect](#use-emby-connect).
+   - **Silo**: choose a server or enter its address. Follow its browser instructions, compare codes before approving, then choose a Silo profile and enter its PIN if required.
+3. Choose libraries for your Plozz profile. Later, open **Settings > Sources**, select the connection, and check the libraries you want to browse.
 
 > [!NOTE]
 > Manual Jellyfin/Emby entries try HTTPS first, then eligible HTTP alternatives before sign-in. Explicit HTTPS addresses and certificate-trust failures never fall back to HTTP.
@@ -20,7 +21,7 @@ With iCloud Sync on, supported sign-ins can restore on other devices. [Review wh
 
 ## Keep identities separate
 
-Plex Home users and Silo profiles determine server access and history. A Plozz profile controls app preferences, not server-user creation.
+Plex Home users and Silo profiles determine access and history. A Plozz profile controls app preferences, not server-user creation.
 
 Each profile's Sources page lists its own connections. Adding another source does not automatically give it to every profile. Saved credentials can be shared on this device; renewing one can affect profiles using that same sign-in.
 
@@ -35,7 +36,7 @@ Use your Emby Connect account to find a linked server without typing its address
 3. Approve with the intended Emby Connect account, then choose a linked server.
 4. Choose libraries for your Plozz profile.
 
-Access and history use the server user linked to that account, not a new Plozz-created user. The server needs a reachable local address or an HTTPS remote address. For an expired code or failed connection, choose **Try Again**. If no servers appear, check the account's linked servers.
+Access and history use the linked server user. The server needs a reachable local or HTTPS remote address. For an expired code or failed connection, choose **Try Again**. If no servers appear, check the account's linked servers.
 
 ## Connect Navidrome or Subsonic
 
@@ -62,7 +63,7 @@ If an older IPTV connection is missing, open **Settings > Sources**. When **Rest
 
 ## Add local or remote addresses
 
-Select the connection in **Settings > Sources**, then **Connection addresses > Add or manage addresses**. Enter another address, then **Verify and add address**.
+Select the connection in **Settings > Sources**. Under **Connection addresses**, choose **Add or manage addresses**. Enter another address, then **Verify and add address**.
 
 Only add trusted addresses: they use your sign-in. HTTP is unencrypted. Silo requires approval at the new address using the same account and profile.
 
@@ -87,6 +88,6 @@ Play from an enabled library to confirm access.
 
 If discovery fails, enter the address manually.
 
-For Tailscale, connect it on the playback device and enter the server's Tailscale IP or MagicDNS address manually; LAN discovery cannot find it.
+For Tailscale, connect it on this device and enter the server's Tailscale IP or MagicDNS address; LAN discovery cannot find it.
 
 For missing content, check enabled libraries and user permissions. See [Troubleshooting](/troubleshooting/) for sign-in errors. Ask the owner about server setup; see [Jellyfin networking](https://jellyfin.org/docs/general/post-install/networking/).

@@ -8,7 +8,7 @@ Watch the main video from a Blu-ray folder on a [network share](/network-shares/
 2. Open the title's details and select the disc version if other copies are offered.
 3. Start playback. **Play video** is the default and uses normal saved progress.
 
-To prefer menus for this profile, open **Settings > Playback > Discs > Disc playback** and choose **Open disc menu**.
+To prefer menus for this profile, open **Settings > Playback**. Under **Discs**, set **Disc playback** to **Open disc menu**.
 
 For one-time use, press and hold the detail page's play button on Apple TV, or touch and hold it on iPhone/iPad. Choose the offered **Open disc menu** or **Play video** alternative.
 

@@ -6,8 +6,8 @@ Find popular and upcoming movies and shows, including titles outside your librar
 
 Choose **Discover** in the main navigation. If it is missing:
 
-1. Open **Settings > Screens & Navigation > App navigation > Hide or Reorder Navigation**.
-2. Press and hold **Discover**, then choose **Show**.
+1. Open **Settings > Screens & Navigation > App navigation**.
+2. Under **Hide or Reorder Navigation**, press and hold **Discover**, then choose **Show**.
 3. Return to browsing and open Discover. On iPhone/iPad, check **More** if shown, or swipe the scrolling bottom shortcuts sideways.
 
 A Seerr connection can show Discover automatically; without one, it normally starts hidden. Kids profiles do not offer Discover.

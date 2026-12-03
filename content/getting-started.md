@@ -20,7 +20,7 @@ While libraries load, **Choose later** continues setup; afterward, choose librar
 
 ## Find a setting
 
-Select your profile before changing **Settings**. **Sources**, **Playback**, and **Appearance** belong to your profile; **Manage Plozz** groups profiles, parental protection, and sync. Kids profiles hide or protect some choices.
+Choose your profile in **Settings** before making changes. Guides note shared and device-only exceptions. **Manage Plozz** groups profiles, parental protection, and sync. Kids profiles hide or protect settings.
 
 In **Search settings**, enter a setting or task, then select a result. Plozz focuses the control on Apple TV, or briefly highlights it on mobile.
 

@@ -15,7 +15,7 @@ Search uses your enabled libraries and authorized server users. With [Seerr](/me
 1. Open a library, or [All Libraries](/combined-libraries/).
 2. Use **Browse** for the catalogue. [Customize library pages](/customize-libraries/) to arrange tabs and Recommended rows.
 3. Filter or sort where supported. **Genre** and **Year** narrow results together with the selected quick filter; **Clear Filters** resets all three.
-4. Open a show, choose its season, then select an episode. Collections and playlists appear when supplied by the source.
+4. Open a title for details. For a show, choose a season, then an episode. Sources can also offer collections and playlists.
 
 Apple TV's name-sorted Browse can show an [A-Z rail](/combined-libraries/#jump-through-a-large-library); other sorts and collection-member lists do not.
 

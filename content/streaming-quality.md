@@ -4,7 +4,7 @@ Lower quality to save data or reduce buffering. Limits apply to Plex, Jellyfin, 
 
 ## Save network-specific limits
 
-Open **Settings > Playback > Streaming quality** for this profile. Set **Local network**, **Remote Wi-Fi / Ethernet**, and **Cellular** separately. Defaults are **Maximum** for local/remote connections and **720p · 2 Mbps** for cellular.
+Open **Settings > Playback** and find **Streaming quality**. Set **Local network**, **Remote Wi-Fi / Ethernet**, and **Cellular** separately for this profile. Defaults are **Maximum** for local/remote connections and **720p · 2 Mbps** for cellular.
 
 Local versus remote describes your source connection, not Wi-Fi use.
 
@@ -30,7 +30,7 @@ Silo conversion uses H.264 with mono/stereo AAC audio, at 480p/720p/1080p/4K lim
 
 If Maximum buffers, try a lower session limit. For conversion failures, check server permission and capacity.
 
-If **Force transcoding** is on and playback fails, turn it off under **Streaming quality > Advanced** and retry. If offered, open the error screen's **Details** to distinguish conversion failure from a connection problem.
+If **Force transcoding** is on and playback fails, reopen **Advanced** under **Streaming quality** and turn it off. If offered, open the error's **Details** to distinguish conversion failure from a connection problem.
 
 Shares have no server conversion or Quality control.
 
