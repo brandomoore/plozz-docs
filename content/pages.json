@@ -6711,6 +6711,10 @@
           "source": "Sources/AppShelliOS/PlozziOSItemDetailView.swift"
         },
         {
+          "text": "Retry Seasons",
+          "source": "Sources/AppShelliOS/PlozziOSItemDetailView.swift"
+        },
+        {
           "text": "Refresh Status",
           "source": "Sources/CoreUI/SeasonRequestMenuContent.swift"
         },

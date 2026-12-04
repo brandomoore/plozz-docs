@@ -3,10 +3,10 @@
   "repository": "brandomoore/Plozz",
   "ref": "main",
   "commit": "ef9b84abc75273921647fa8a42af4aeb2a0b3aee",
-  "verifiedAt": "2026-12-04T04:06:07.532Z",
-  "baselineReviewedAt": "2026-12-04T04:06:07.532Z",
-  "contentHash": "146d83f64bf0f9d647b26eb7d29312ee241e62b95aa9a7a57e377f212b2cb3a2",
-  "coverageHash": "17d38a57e8f64f9b8a48faa4905191021affdc3efdeeea53096ee74eb7416b73",
+  "verifiedAt": "2026-12-04T07:42:13.953Z",
+  "baselineReviewedAt": "2026-12-04T07:42:13.953Z",
+  "contentHash": "9359fbe9522e78b81b58898a157b9dbbd79888073df611f2d1198b54c5c96ec2",
+  "coverageHash": "4541c75dc8aa7c8ee97fcf256306e4aa46fffff8ae546f883b99c5e6d5b701db",
   "policyHash": "e62bae851224b3ca173d67c7a13d222dea607a611a734f66999178765f31337c",
   "sourceFiles": {
     "Sources/CoreModels/ProviderKind.swift": "ce260e0d20ac95cfe8f787352b0bf3fc8d702fdd",
@@ -1135,8 +1135,8 @@
       "updatedAt": "2026-12-04T04:06:07.532Z"
     },
     "library-links": {
-      "contentHash": "4bd8edc01f7e4717b70121de232347e3f98720854b4efc19badd2f7003d5eb52",
-      "updatedAt": "2026-12-04T04:06:07.532Z"
+      "contentHash": "74bebe75593751e612c6855e1c78b3c5a32e05acb863c17706ed480e97153b4e",
+      "updatedAt": "2026-12-04T07:42:13.953Z"
     },
     "trailers-and-previews": {
       "contentHash": "d40e0acb625c9ac92cdec1d1e246cc728882d8d5cd74d459e680284ab9145c5e",
@@ -1175,8 +1175,8 @@
       "updatedAt": "2026-12-03T20:50:25.302Z"
     },
     "playback": {
-      "contentHash": "982040a54dcc0710603648c9fd236b2992141e5c5cca312eac6951ccdbe1eaea",
-      "updatedAt": "2026-11-26T18:50:10.635Z"
+      "contentHash": "1e6e9a3d62bb9e0c591830d48471e9686fe32ddadf26a396d7fd491f90296dda",
+      "updatedAt": "2026-12-04T07:42:13.953Z"
     },
     "identify-songs": {
       "contentHash": "678f75a1bd1d5b155677de1c6142c036467a4e0c5e0c4978dd57fab3226336c2",
@@ -1267,8 +1267,8 @@
       "updatedAt": "2026-12-03T21:09:10.588Z"
     },
     "media-requests": {
-      "contentHash": "7c29fbaa352f55514634bc53567bbe6048a393e60c004b2cd91cab2dc490ae39",
-      "updatedAt": "2026-12-03T20:20:09.972Z"
+      "contentHash": "c07edae2b85912481ed11fefdd374f94c8215366f7bae20eb6bbb043e374c225",
+      "updatedAt": "2026-12-04T07:42:13.953Z"
     },
     "platform-controls": {
       "contentHash": "0319a7f9977a9df4a3aa98b8353fba6a4bbfcf7c51038e55d42c8b104c260d09",

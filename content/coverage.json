@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditMethod": "Independent full-baseline review of all 41 manifest guides against the frozen product snapshot and English label projection. Checked all 645 discovered screen classifications, shared-control ownership, named capability answer sections, module/settings/system coverage and editorial exclusions. Traced Apple TV and iPhone/iPad entry points, nested controls, authorization and implementation conditions; challenged legacy, debug and deferred UI omissions rather than treating extracted labels as proof of reachability. The per-guide dispositions below record the reviewed cumulative draft, including writing-pass corrections retained after independent verification. This is source-derived UI and reader-experience review, not running-app or pixel inspection.",
+  "auditMethod": "Independent full-baseline review of all 41 manifest guides against the frozen product snapshot and English label projection. Checked all 645 discovered screen classifications, shared-control ownership, named capability answer sections, module/settings/system coverage and editorial exclusions. Traced Apple TV and iPhone/iPad entry points, nested controls, authorization and implementation conditions; challenged legacy, debug and deferred UI omissions rather than treating extracted labels as proof of reachability. Rechecked optional callbacks at their production callers: unused status-row See all, multi-account address selection and welcome-screen library retry branches remain excluded. Completed reachable Retry Seasons and Choose a title recovery/disambiguation records. The per-guide dispositions below record the reviewed cumulative draft, including writing-pass corrections retained after independent verification. This is source-derived UI and reader-experience review, not running-app or pixel inspection.",
   "guideAudit": {
     "getting-started": {
       "disposition": "correct",
@@ -38,7 +38,7 @@
       "disposition": "correct",
       "task": "Open or play an accessible library title from a shortcut or home automation.",
       "sources": ["Sources/CoreModels/MediaDeepLink.swift", "Sources/AppShell/HomeTab.swift", "Sources/AppShelliOS/PlozziOSMediaLinkDestination.swift", "Sources/FeatureHomeCore/HeroPlayTargetResolver.swift", "Sources/ProviderShare/ShareMediaParser.swift"],
-      "finding": "Removed the unsupported App Store/TestFlight exclusion: the frozen parser and both shell routes admit these links without a release-channel gate. Verified title IDs, numbered season/episode routes, exact-file keys, multiple-match selection and the filename-ID recovery example.",
+      "finding": "Reverified the frozen parser and both shell routes: title links have no release-channel gate. Title IDs, numbered season/episode routes, exact-file keys and the filename-ID recovery example remain accurate. Completed the Apple TV screen inventory for Choose a title and Cancel; dynamic title/year/edition/server choices are descriptions, not invented constant labels.",
       "conditions": "Links use the active authorized profile's indexed libraries, not an online catalogue or access grant. Playback follows resume settings; multi-episode links select the same file, not a chapter. Integration launch configuration is external to Plozz.",
       "visual": "The purpose-first introduction, example table and copyable automation snippet explain the task without private library screenshots or another diagram."
     },
@@ -299,12 +299,12 @@
       "visual": "The shared procedure no longer visually makes service-specific code entry mandatory for every tracker. Service comparisons and recovery headings suffice without an unapproved tracker-logo grid."
     },
     "media-requests": {
-      "disposition": "keep",
+      "disposition": "correct",
       "task": "Connect the intended Seerr account and request a missing title.",
-      "sources": ["Sources/FeatureSettings/SeerConnectionsView.swift", "Sources/FeatureSettings/SeerSignInForm.swift", "Sources/SeerService/SeerService.swift"],
-      "finding": "Retained account/API-key alternatives, multi-account request routing, explicit reauthentication and release/availability versus library access distinctions.",
-      "conditions": "Profile binding, restricted request identities, administrator protection, session nonportability and external service access remain explicit.",
-      "visual": "Provider alternatives and request steps are readable without account-name or request-history imagery."
+      "sources": ["Sources/FeatureSettings/SeerConnectionsView.swift", "Sources/FeatureSettings/SeerSignInForm.swift", "Sources/SeerService/SeerService.swift", "Sources/AppShelliOS/PlozziOSItemDetailView.swift"],
+      "finding": "Added the missing mobile Retry Seasons recovery action: after a failed season-status check, the toolbar button opens Requests, whose presentation triggers another check. Kept this distinct from submitting a request or starting an offline download. Retained account/API-key alternatives, request routing and explicit reauthentication.",
+      "conditions": "Retry Seasons is conditional on a failed check in the eligible series-request toolbar, not a permanent button or a retry of a declined request. Profile binding, restricted request identities, administrator protection, session nonportability and external service access remain explicit.",
+      "visual": "Placed the brief recovery explanation immediately after the season-request procedure, using the existing bold control styling. No extra callout or image is needed; a screenshot would expose account or viewing details without explaining the state better."
     },
     "platform-controls": {
       "disposition": "correct",
@@ -4732,8 +4732,8 @@
       "platforms": [
         "Apple TV"
       ],
-      "navigation": "Open Home on Apple TV or follow a title link from Top Shelf.",
-      "experience": "Browse the active profile Home, open Upcoming through its shortcut or Coming Soon's See all action, open supported imported title links in a destination app, and recover titles whose saved source cannot be reopened. Upcoming owns the calendar and filter controls in its separate record.",
+      "navigation": "Open Home on Apple TV or follow a title link from Top Shelf, a shortcut or home automation.",
+      "experience": "Browse the active profile Home, open Upcoming through its shortcut or Coming Soon's See all action, open supported imported title links in a destination app, and recover titles whose saved source cannot be reopened. When an authorized library title link has several matches, Choose a title offers dynamic title/year/edition/server choices and Cancel. The choices require the active profile's current authorized scope. Upcoming owns the calendar and filter controls in its separate record.",
       "conditions": "Apple TV. Top Shelf links may first require profile/PIN authorization; a missing original connection cannot be replaced by an arbitrary same-named title. Imported .strmlnk sources use the authorized share provider and require an installed universal-link destination; they do not start Plozz playback or return watch progress. YouTube trailers have a separate opener. Either external opening can fail visibly; Apple TV has no browser fallback.",
       "controls": [
         {
@@ -4765,6 +4765,14 @@
           "source": "Sources/AppShell/HomeTab.swift"
         },
         {
+          "text": "Choose a title",
+          "source": "Sources/AppShell/HomeTab.swift"
+        },
+        {
+          "text": "Cancel",
+          "source": "Sources/AppShell/HomeTab.swift"
+        },
+        {
           "text": "Source Unavailable",
           "source": "Sources/CoreUI/MediaSourceUnavailableView.swift"
         }
@@ -4784,6 +4792,10 @@
         {
           "slug": "platform-controls",
           "anchor": "launch-from-apple-tv-top-shelf"
+        },
+        {
+          "slug": "library-links",
+          "anchor": "if-the-link-doesn-t-open-your-title"
         }
       ]
     },
@@ -7691,7 +7703,7 @@
         "iPad"
       ],
       "navigation": "Open a movie, show, season, or episode from mobile browsing/search.",
-      "experience": "Choose a version, play a file, open an imported title link in its destination app/browser, inspect episodes and extras, manage eligible file downloads, or request missing seasons. External title links bypass the player/resume dialog, do not download or automatically return watch progress, and show Couldn't Open Link on failure. Available credits appear under Cast & Crew when any credit has a crew role, otherwise Cast; choosing a person opens their source-specific credits.",
+      "experience": "Choose a version, play a file, open an imported title link in its destination app/browser, inspect episodes and extras, manage eligible file downloads, or request missing seasons. In the eligible series-request toolbar, a failed season-status check replaces Season Requests with Retry Seasons; selecting it opens Requests and triggers a new check, not a request submission or download. External title links bypass the player/resume dialog, do not download or automatically return watch progress, and show Couldn't Open Link on failure. Available credits appear under Cast & Crew when any credit has a crew role, otherwise Cast; choosing a person opens their source-specific credits.",
       "conditions": "iPhone/iPad. Play/download requires authorized available library files. Source-supplied Extras has loading/error states with Try Again, hides when empty, and selecting a card plays that extra directly. Resume chips require supportsResume. Extras/trailers keep distinct history, do not complete the main title, and do not propagate to peer servers or trackers. Plex can use durable profile/account/viewer-local fallback progress on this device. New downloads and show/season batches use the separately inventoried download-selection sheet. Ask Each Time can skip only a single-file, single-item non-bulk review; episodes can choose multiple physical versions, movies one. The Downloads picker contains dynamic season/episode groups and selection remains within the authorized source. A completed episode's download button removes that copy after confirmation; holding it offers Choose Versions. Completed movies retain a replacement-quality dialog with Use Original/reduced copies or Remove Download. Seerr requests require a matched title and request identity; status buttons, download quality, and season actions reflect provider and current state. After eligible videos and cast, the shared information sections follow About, Ratings, Release & Availability, Details, Crew, Playback, omitting unavailable groups or facts. With exactly one rating and no family-guidance tile, Details is promoted beside Ratings before the remaining groups. About is omitted here when already in the header. Spoiler protection can conceal synopsis/scores; Show Ratings reveals the latter. Content Rating requires its classification preference. Series-only Total Seasons and Total Episodes are whole-title catalogue totals, never counts of available or unwatched files. Released replaces Year when a date exists; original title requires a distinct value. Playback facts describe the selected copy/file, not measured output or network speed. Long previews, overflowing groups and service-logo rows expose MORE; selection opens the whole relevant reader. Mobile information readers have Done; the separate full-About reader has an X close control. The detail play button has a separate held context menu: a selected BDMV version offers the alternative Disc playback behavior, or a source-backed unavailable reason. Play in requires authorized on-demand movies, episodes or videos, excluding external links and disc folders. Plex/Jellyfin/Emby are eligible, as are Silo, IPTV and media-share providers implementing external handoff; shares also require a compatible direct scheme or an available relay. The menu lists installed supported alternatives to the current default and can include Plozz, but not Custom templates. The choice is one-time. Launch separately checks the URL, headers, stream layout, conversion and offline/quality constraints; a listed player does not guarantee every file or converted stream will work. The Downloads picker rebuilds its library episode lists from current load state. A removed season-version selection shows Season Changed instead of stale downloads. Downloads mode offers Refresh Episodes for library availability. Requests mode offers Refresh Episodes and Season Status for episode information, library availability and season-request status. Metadata-only episodes never become downloadable files. The topmost visible Home/detail surface receives lifecycle refresh requests on either platform. Home refreshes on app foreground return, and in-app returns refresh results after 15 seconds. After 300 seconds away, a series refreshes seasons/episodes while a movie/episode refreshes watch state. Hidden/covered pages, cancelled requests and changed profiles cannot consume another page’s refresh. Shared card menus use the root action handler and a navigation router: actions vary by item kind, provider permissions, watchlist membership and resume position. Unaired placeholders have no actions; external discovery titles have no provider watch-state, refresh or download actions. Mark Watched Up to Here requires the ordered episode context; other cards do not offer it. Download menu actions use the selected copy and its current transfer state, independently of whether the card draws a download badge. Mobile toolbar actions are now separate: plus-circle Season Requests opens Requests, while arrow-down Downloads opens the offline picker. The request icon can become a progress ring, checkmark or status symbol while retaining the Season Requests accessibility label. An unconfigured Seerr service or absent matching TMDB identifier opens Requests Unavailable. Downloads mode does not request seasons or show external episode-roster gaps; Refresh Episodes reloads library episodes. Requests mode can show missing/unaired entries and Refresh Episodes and Season Status. Bulk Download All has the longer Download All Available Episodes accessibility label.",
       "controls": [
         {
@@ -8128,6 +8140,10 @@
         },
         {
           "text": "Season Requests",
+          "source": "Sources/AppShelliOS/PlozziOSItemDetailView.swift"
+        },
+        {
+          "text": "Retry Seasons",
           "source": "Sources/AppShelliOS/PlozziOSItemDetailView.swift"
         },
         {
