@@ -1460,6 +1460,10 @@
           "source": "Sources/CoreModels/CollectionSection.swift"
         },
         {
+          "text": "Showcase",
+          "source": "Sources/FeatureSettings/HomeRowsSettingsView.swift"
+        },
+        {
           "text": "Logo",
           "source": "Sources/FeatureSettings/CollectionSectionSettingsView.swift"
         },

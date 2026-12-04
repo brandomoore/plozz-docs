@@ -77,10 +77,10 @@
     "custom-home-rows": {
       "disposition": "correct",
       "task": "Combine content into a saved Home row.",
-      "sources": ["Sources/FeatureSettings/HomeContentPickerView.swift", "Sources/FeatureSettings/CollectionSectionSettingsView.swift"],
-      "finding": "Home feeds, libraries and recommendations are alternatives to entering Collections or Playlists, not successive requirements. Clarified the nested picker returns and save result.",
-      "conditions": "Enabled video libraries/provider support govern inputs; existing TV rows autosave while mobile and new rows use explicit saving.",
-      "visual": "The procedure now has a single content-choice step rather than visually implying every source type is mandatory."
+      "sources": ["Sources/FeatureSettings/HomeContentPickerView.swift", "Sources/FeatureSettings/CollectionSectionSettingsView.swift", "Sources/CoreModels/CollectionSection.swift", "Sources/CoreModels/HeroSettings.swift", "Sources/FeatureHomeCore/HomeLibrarySectionGroup.swift"],
+      "finding": "Verified the alternative content pickers, nested returns and save result. Corrected the unqualified Layout choices: CollectionSectionSettingsView filters out Featured for TV Showcase, and CollectionSection.CardStyle.showcaseStyle maps a saved Featured row to Posters.",
+      "conditions": "Enabled video libraries/provider support govern inputs; existing TV rows autosave while mobile and new rows use explicit saving. Showcase restricts layouts on Apple TV with or without the hero; iPhone/iPad retain Featured.",
+      "visual": "Retained the single content-choice step and UI-ordered editor list. The Showcase limitation sits beside Layout and links to the row-style controls, explaining a missing choice without requiring a screenshot."
     },
     "watchlist": {
       "disposition": "correct",
@@ -149,8 +149,8 @@
     "streaming-quality": {
       "disposition": "correct",
       "task": "Choose network-specific quality and recover failed conversion.",
-      "sources": ["Sources/AppShelliOS/PlozziOSStreamingQuality.swift", "Sources/FeatureSettings/PlaybackReadAheadControl.swift"],
-      "finding": "Streaming quality is inline on Playback. Advanced opens its genuine detail page; recovery now points there without inventing an extra destination.",
+      "sources": ["Sources/AppShelliOS/PlozziOSStreamingQuality.swift", "Sources/AppShelliOS/PlozziOSSettingsView.swift", "Sources/FeaturePlayback/CurrentStreamDetailsSection.swift", "Sources/FeatureSettings/PlaybackReadAheadControl.swift"],
+      "finding": "Verified that Streaming quality is inline on Playback. Explicitly located its Advanced button within that section, distinct from Playback's separate Advanced destination for external players. Replaced abstract active-stream facts wording with an explanation of what is playing.",
       "conditions": "Mobile streaming controls require compatible server conversion; buffers remain device-local across profiles and native-player limits remain explicit.",
       "visual": "Retained network-choice comparisons and focused recovery; no bitrate illustration would improve the action."
     },
@@ -26259,6 +26259,8 @@
         "Sources/CoreUI/HomeContentQueryControls.swift",
         "Sources/CoreModels/MediaProvider.swift",
         "Sources/CoreModels/CollectionSection.swift",
+        "Sources/CoreModels/HeroSettings.swift",
+        "Sources/FeatureHomeCore/HomeLibrarySectionGroup.swift",
         "Sources/CoreUI/EpisodeWatchStatePill.swift",
         "Sources/FeatureSettings/HomeSectionSettingsViews.swift",
         "Sources/CoreUI/ContinueWatchingArtworkSource.swift",
@@ -26281,8 +26283,8 @@
         "iPad"
       ],
       "navigation": "Open Settings > Screens & Navigation > Home > Rows > Add row > Custom row, or reopen a custom row in Rows. Mobile Home also offers Edit on its row heading.",
-      "experience": "Combine accessible content, name the row, save sorting and filters, compare poster/landscape/featured layouts in a non-playing preview, then add or update the row. Removing it changes Home, not server media or lists.",
-      "conditions": "Editor order is Content, Name, Sort, Filter, Layout, conditional Logo, then preview and save/remove actions. Content opens HomeContentPickerView for multiple collections, video playlists, whole libraries, Home feeds or recommendations. At least one valid currently accessible selection is needed to save; source identities preserve the selected account/server user. Sort and Filter use shared HomeContentQueryControls: Source order alternates selected sources and matching copies can merge; nondefault queries require full feed loading. Date Added uses Watchlist save dates only with a sole Watchlist source. Preview uses the first 20 results, respects profile artwork/captions/spoilers and does not navigate, play or expose media actions. Empty, loading and partial/error states remain distinct with Retry. Layout offers Posters, Landscape and Featured; Landscape alone reveals Logo On/Off, default Off. New rows require Add to Home, a mobile checkmark; backing out of a changed new TV row offers Save this row? with Add to Home, Discard or Keep Editing. Existing TV content/query/layout/logo changes autosave with an explicit failure and Retry; Name saves when its keyboard closes, including Back, with Saved or Couldn't save/Retry. Existing mobile edits require Save changes; Saving… disables editing and a failure shows Couldn't save changes with OK so the save can be attempted again. Remove from Home appears only for existing rows.",
+      "experience": "Combine accessible content, name the row, save sorting and filters, compare available layouts in a non-playing preview, then add or update the row. Removing it changes Home, not server media or lists.",
+      "conditions": "Editor order is Content, Name, Sort, Filter, Layout, conditional Logo, then preview and save/remove actions. Content opens HomeContentPickerView for multiple collections, video playlists, whole libraries, Home feeds or recommendations. At least one valid currently accessible selection is needed to save; source identities preserve the selected account/server user. Sort and Filter use shared HomeContentQueryControls: Source order alternates selected sources and matching copies can merge; nondefault queries require full feed loading. Date Added uses Watchlist save dates only with a sole Watchlist source. Preview uses the first 20 results, respects profile artwork/captions/spoilers and does not navigate, play or expose media actions. Empty, loading and partial/error states remain distinct with Retry. Layout offers Posters, Landscape and Featured except in Apple TV Showcase: usesShowcase filters out Featured and presents saved Featured rows as Posters through CardStyle.showcaseStyle. This applies with the hero on or off; mobile is unaffected. Landscape alone reveals Logo On/Off, default Off. New rows require Add to Home, a mobile checkmark; backing out of a changed new TV row offers Save this row? with Add to Home, Discard or Keep Editing. Existing TV content/query/layout/logo changes autosave with an explicit failure and Retry; Name saves when its keyboard closes, including Back, with Saved or Couldn't save/Retry. Existing mobile edits require Save changes; Saving… disables editing and a failure shows Couldn't save changes with OK so the save can be attempted again. Remove from Home appears only for existing rows.",
       "controls": [
         {
           "text": "Create row",

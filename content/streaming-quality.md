@@ -10,11 +10,11 @@ Local versus remote describes your source connection, not Wi-Fi use.
 
 **Maximum** asks for no quality reduction, but the server may still convert for compatibility. Lower limits allow the original only when its reported resolution and total bitrate fit. Missing information can require conversion.
 
-Under **Advanced**, choose a transcoding codec or **Force transcoding**, even at Maximum. **Prefer HEVC (H.265)** can fall back to H.264 at the same limit. Conversion needs server support, permission, and capacity.
+Open **Advanced** in the Streaming quality section to choose a conversion codec or **Force transcoding**, even at Maximum. **Prefer HEVC (H.265)** can fall back to H.264 at the same limit. Conversion needs server support, permission, and capacity.
 
 **Custom…** takes a maximum resolution and a total bitrate in whole-number Kbps. For **Invalid custom quality**, choose a preset or correct the limit.
 
-Compatible [external players](/external-players/#check-your-source) can receive server-converted streams too. Your limit still applies; incompatible handoffs return to Plozz.
+Compatible [external players](/external-players/#check-your-source) can receive converted streams too. Your limit still applies; incompatible handoffs return to Plozz.
 
 ## Change one video
 
@@ -22,13 +22,13 @@ Reveal controls. Open the ellipsis **Playback options** menu in portrait or **Pl
 
 For custom limits, codec choices, or Force transcoding, choose **Advanced…**, make your changes, then **Apply**. Neither path overwrites saved network defaults.
 
-Playback reloads around your position. Conversion can alter HDR, audio, or subtitles; **Playing in SDR** identifies an SDR conversion. **Current stream** shows known active-stream facts, not the original file. **Declared stream bitrate** is advertised, not measured speed. **Not available** means no fact was supplied.
+Playback reloads around your position. Conversion can alter HDR, audio, or subtitles; **Playing in SDR** identifies an SDR conversion. **Current stream** describes what's playing, not the original file. **Declared stream bitrate** is advertised, not measured speed. **Not available** means that detail is unknown.
 
 Silo conversion uses H.264 with mono/stereo AAC audio, at 480p/720p/1080p/4K limits based on video height. It cannot convert to HEVC; unsupported choices are unavailable.
 
 ## Buffering or unavailable choices
 
-If Maximum buffers, try a lower session limit. For conversion failures, check server permission and capacity.
+If Maximum buffers, try a lower session limit.
 
 If **Force transcoding** is on and playback fails, reopen **Advanced** under **Streaming quality** and turn it off. If offered, open the error's **Details** to distinguish conversion failure from a connection problem.
 

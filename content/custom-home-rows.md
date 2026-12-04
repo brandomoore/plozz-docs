@@ -19,7 +19,7 @@ The editor presents these choices in order:
 - **Name**: leave it blank to use the selected content's names.
 - **Sort**: keep **Source order**, or choose **Name**, **Date Added**, **Release Date**, or **Runtime**, then **Order**. Source order takes turns adding titles from each source; matching copies can share a card. Date Added uses save dates for a row containing only **Watchlist**.
 - **Filter**: choose **Media** and **Watch status** together. **Clear Filters** resets both. Filtering or sorting can need the full list to load, so large libraries take longer.
-- **Layout**: choose **Posters**, **Landscape**, or **Featured**. Landscape also offers **Logo**, initially **Off**, for title logos over the artwork.
+- **Layout**: choose **Posters**, **Landscape**, or **Featured**. On Apple TV, **[Showcase](/home-and-navigation/#choose-row-style-on-apple-tv)** offers only Posters or Landscape; saved Featured rows appear as Posters. Landscape also offers **Logo**, initially **Off**, for title logos over the artwork.
 
 The preview below shows the result without opening or playing its cards. Choose **Add to Home** to save; on iPhone/iPad, use the checkmark with that label.
 

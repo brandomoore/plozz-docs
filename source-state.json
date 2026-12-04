@@ -3,10 +3,10 @@
   "repository": "brandomoore/Plozz",
   "ref": "main",
   "commit": "ef9b84abc75273921647fa8a42af4aeb2a0b3aee",
-  "verifiedAt": "2026-12-04T07:42:13.953Z",
-  "baselineReviewedAt": "2026-12-04T07:42:13.953Z",
-  "contentHash": "9359fbe9522e78b81b58898a157b9dbbd79888073df611f2d1198b54c5c96ec2",
-  "coverageHash": "4541c75dc8aa7c8ee97fcf256306e4aa46fffff8ae546f883b99c5e6d5b701db",
+  "verifiedAt": "2026-12-04T08:14:34.134Z",
+  "baselineReviewedAt": "2026-12-04T08:14:34.134Z",
+  "contentHash": "585417b5f1f0e1dd6d35619920ebb405464c3c6682037030e2614bf62be94306",
+  "coverageHash": "6745523e21d1497123e78fe3edea035fc82fb539d2cf0efde1045cb8ad830957",
   "policyHash": "e62bae851224b3ca173d67c7a13d222dea607a611a734f66999178765f31337c",
   "sourceFiles": {
     "Sources/CoreModels/ProviderKind.swift": "ce260e0d20ac95cfe8f787352b0bf3fc8d702fdd",
@@ -1044,6 +1044,7 @@
     "Sources/CoreModels/WatchIndicatorColor.swift": "d3b3bf3606a8b97f3a3fa62e9f4a76944f061242",
     "Sources/CoreModels/EpisodeCountBadgeStyle.swift": "0810891367a38c20df7c820dcaf38d815ae62a2c",
     "Sources/CoreModels/UIDensity.swift": "e7e63874afc45ee5eefadc0fb4ed541d183f2b80",
+    "Sources/FeatureHomeCore/HomeLibrarySectionGroup.swift": "e471ce2ecd4e84fa76e7f823a4dd584761df946b",
     "Sources/FeatureSettings/SettingsQRCode.swift": "dd11724513f4ff929dad518f9162c219bca641e6",
     "Sources/FeatureSettings/DiscoveredLibrariesStore.swift": "118119fc8cf089b1f0280bfee86aafaf6f978d27",
     "Sources/FeatureSettings/SettingsSplitLayout.swift": "f21a0f6ad0acf1e2e4be39002113541695d5004c",
@@ -1135,8 +1136,8 @@
       "updatedAt": "2026-12-04T04:06:07.532Z"
     },
     "library-links": {
-      "contentHash": "74bebe75593751e612c6855e1c78b3c5a32e05acb863c17706ed480e97153b4e",
-      "updatedAt": "2026-12-04T07:42:13.953Z"
+      "contentHash": "99e3212f8ddaae1f3e293fc50cd6a8c86811f0478b1f9227443ae9ff9ad18ac4",
+      "updatedAt": "2026-12-04T08:14:34.134Z"
     },
     "trailers-and-previews": {
       "contentHash": "d40e0acb625c9ac92cdec1d1e246cc728882d8d5cd74d459e680284ab9145c5e",
@@ -1155,8 +1156,8 @@
       "updatedAt": "2026-11-19T17:53:20.597Z"
     },
     "custom-home-rows": {
-      "contentHash": "9bcdf05324a2871a4a958d297d689feaf86f0337625d887cfb4c62aef9fc3bea",
-      "updatedAt": "2026-12-03T20:50:25.302Z"
+      "contentHash": "91f79033990a30d030670bfd093a8aa11cf15349d766b76ae0bc72615e7fefcd",
+      "updatedAt": "2026-12-04T08:14:34.134Z"
     },
     "watchlist": {
       "contentHash": "2d895d1d1aef28686860d64cfb0e59e2b1cfb568efc495651f4521e6f7314775",
@@ -1191,8 +1192,8 @@
       "updatedAt": "2026-11-09T19:17:30.408Z"
     },
     "streaming-quality": {
-      "contentHash": "fbcf2418d8351d4be83108a8eb9c1d0e8bbd9a30af40fb5bb2da2e230bf575ac",
-      "updatedAt": "2026-12-03T20:50:25.302Z"
+      "contentHash": "40600443870989a43c61b6430c7151182358b19ddb7d1eef1a2d869b393c635d",
+      "updatedAt": "2026-12-04T08:14:34.134Z"
     },
     "video-picture": {
       "contentHash": "1a49bb54f1fa54c333a90e88f26faaf7213e4e6f4e217cd1abd6994b4f237ffc",
@@ -18942,6 +18943,10 @@
         "square.grid.3x2.fill",
         "square.grid.3x3.fill",
         "square.grid.4x3.fill"
+      ],
+      "Sources/FeatureHomeCore/HomeLibrarySectionGroup.swift": [
+        "continueWatching",
+        "pending-hubs"
       ],
       "Sources/FeatureSettings/SettingsQRCode.swift": [
         "GitHubMark"
