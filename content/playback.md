@@ -37,17 +37,17 @@ Open **Audio** for tracks or supported [**Volume Boost**](/audio/#make-a-quiet-v
 
 In **Choose a version**, compare files and select an edition to play. The first multi-version video asks how future choices should work.
 
-During playback, use **More > Version** on Apple TV, or **Version** in mobile **Playback options**/**Playback settings**. Your position is retained, but different cuts may not line up.
-
 Change **Settings > Playback > Version selection**:
 
+- **Use first from server**: keep the server's version order instead of a remembered preference, unless you explicitly choose a version.
 - **Ask every time**: choose before multi-version videos, including autoplay.
 - **Choose automatically**: use a remembered or device-recommended version without the picker.
-- **Use first from server**: follow the selected server's version order, ignoring remembered preferences unless you explicitly choose a version.
 
 **How automatic selection works** explains how files suit your device, not current connection speed.
 
 **Remember series version choices** reuses your version type for later episodes in automatic mode, or preselects it when asked. Turn it off to stop reusing it. Automatic mode chooses an alternative if that type is missing.
+
+During playback, use **More > Version** on Apple TV, or **Version** in mobile **Playback options**/**Playback settings**. Your position is retained, but different cuts may not line up.
 
 ## Resume or start over
 
