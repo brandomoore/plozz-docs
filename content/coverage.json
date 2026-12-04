@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditMethod": "Independent full-baseline review of all 40 manifest guides against the frozen product snapshot and English label projection. Checked all 644 discovered screen classifications, shared-control ownership, named capability answer sections, module/settings/system coverage and editorial exclusions. Traced Apple TV and iPhone/iPad entry points, nested controls, authorization and implementation conditions; challenged legacy, debug and deferred UI omissions rather than treating extracted labels as proof of reachability. The per-guide dispositions below record the reviewed cumulative draft, including writing-pass corrections retained after independent verification. This is source-derived UI and reader-experience review, not running-app or pixel inspection.",
+  "auditMethod": "Independent full-baseline review of all 41 manifest guides against the frozen product snapshot and English label projection. Checked all 645 discovered screen classifications, shared-control ownership, named capability answer sections, module/settings/system coverage and editorial exclusions. Traced Apple TV and iPhone/iPad entry points, nested controls, authorization and implementation conditions; challenged legacy, debug and deferred UI omissions rather than treating extracted labels as proof of reachability. The per-guide dispositions below record the reviewed cumulative draft, including writing-pass corrections retained after independent verification. This is source-derived UI and reader-experience review, not running-app or pixel inspection.",
   "guideAudit": {
     "getting-started": {
       "disposition": "correct",
@@ -33,6 +33,14 @@
       "finding": "The general browse procedure now opens any title; season/episode selection is conditional on opening a show, not required for movies.",
       "conditions": "Preserved enabled-library/server-user access, Emby mixed folders, provider extras and incomplete-result recovery.",
       "visual": "Kept a compact browse procedure and task headings; no simulated library screenshot."
+    },
+    "library-links": {
+      "disposition": "correct",
+      "task": "Open or play an accessible library title from a shortcut or home automation.",
+      "sources": ["Sources/CoreModels/MediaDeepLink.swift", "Sources/AppShell/HomeTab.swift", "Sources/AppShelliOS/PlozziOSMediaLinkDestination.swift", "Sources/FeatureHomeCore/HeroPlayTargetResolver.swift", "Sources/ProviderShare/ShareMediaParser.swift"],
+      "finding": "Removed the unsupported App Store/TestFlight exclusion: the frozen parser and both shell routes admit these links without a release-channel gate. Verified title IDs, numbered season/episode routes, exact-file keys, multiple-match selection and the filename-ID recovery example.",
+      "conditions": "Links use the active authorized profile's indexed libraries, not an online catalogue or access grant. Playback follows resume settings; multi-episode links select the same file, not a chapter. Integration launch configuration is external to Plozz.",
+      "visual": "The purpose-first introduction, example table and copyable automation snippet explain the task without private library screenshots or another diagram."
     },
     "trailers-and-previews": {
       "disposition": "keep",
@@ -301,17 +309,17 @@
     "platform-controls": {
       "disposition": "correct",
       "task": "Use platform playback controls and launch authorized media from Top Shelf.",
-      "sources": ["Sources/FeatureSettings/PreferenceDetailViews.swift", "Sources/FeatureSettings/SettingsView.swift", "Sources/TopShelfKit/TopShelfContentBuilder.swift", "TopShelf/ContentProvider.swift"],
-      "finding": "Seeking and Video are Playback headings. The real TV path is Settings > Top Shelf, grouped under Manage Plozz. OS carousel captions are not guessed.",
+      "sources": ["Sources/FeatureSettings/PreferenceDetailViews.swift", "Sources/FeatureSettings/SettingsView.swift", "Sources/TopShelfKit/TopShelfContentBuilder.swift", "Sources/TopShelfKit/TopShelfStore.swift", "TopShelf/ContentProvider.swift", "TopShelf/TopShelf.entitlements"],
+      "finding": "Seeking and Video are Playback headings. The real TV path is Settings > Top Shelf, grouped under Manage Plozz. OS carousel captions are not guessed. Current-user entitlements, partitioned storage and authorization checks support the guide's separate Apple TV user snapshots despite stale helper text in TopShelfSettingsView.",
       "conditions": "Preserved motion/orientation conditions, AirPlay/PiP route limits, device-shared buffers and current-system-user authorized Home snapshots.",
       "visual": "Existing playback glossary rendering, platform sections and inline limits remain useful; a Top Shelf image would expose media without improving the verified action."
     },
     "feedback-and-bugs": {
       "disposition": "correct",
       "task": "Report a reproducible problem and share diagnostics deliberately.",
-      "sources": ["Sources/FeatureSettings/HelpDiagnosticsDetailView.swift", "Sources/AppShelliOS/PlozziOSDiagnosticsSettingsView.swift", "Sources/FeatureSettings/SendDiagnosticsCard.swift"],
-      "finding": "Report a Problem is a section within Help & Diagnostics, not a destination. Retained consent, unchanged user-message privacy, confirmed delivery and code-only public draft behavior.",
-      "conditions": "Device-local consent and configured reporting gate uploads; translation feedback and mobile email remain different destinations.",
+      "sources": ["Sources/FeatureSettings/HelpDiagnosticsDetailView.swift", "Sources/AppShelliOS/PlozziOSDiagnosticsSettingsView.swift", "Sources/FeatureSettings/SendDiagnosticsCard.swift", "Sources/FeatureSettings/AppLanguagePicker.swift", "Sources/AppShelliOS/PlozziOSSettingsView.swift"],
+      "finding": "Report a Problem is a section within Help & Diagnostics, not a destination. Corrected translation feedback to Apple TV's Language picker; selecting a language explicitly supplies the report language, including English. The mobile shell instantiates a different picker without this action. Explicitly scoped Copy code and Create bug report on GitHub to mobile, retaining consent, message privacy and confirmed delivery.",
+      "conditions": "Device-local consent and configured reporting gate uploads. Apple TV translation feedback shows a QR code; mobile readers can report translations through GitHub, separately from Help & Diagnostics email.",
       "visual": "Named Discord/GitHub links retain approved marks and service-option layout; no additional icons or screenshots needed."
     },
     "troubleshooting": {
@@ -1299,7 +1307,7 @@
         "Sources/CoreUI/PlozzBrand.swift",
         "Sources/FeatureSettings/PlozzLogoPicker.swift"
       ],
-      "summary": "Keep theme/cards/language orientation in Appearance, with a focused artwork guide for source selection, per-view scope, localized posters and missing download pictures. Artwork > Customize by view offers per-area Library/Metadata providers choices, plus Mixed for title details; selecting another preset replaces overrides. Apple TV's contextual help illustrations are reachable and informational, not an omitted destination. Customize labels selects Page; Home/Recommended have page Default plus row Overrides. Mixed hides captions on series artwork and in TV Showcase. Continue Watching's Use default inherits its context; On/Off applies to both Home and Recommended. Home Libraries has its own override; contextual editors share the same preference store and collection/playlist members use Browse. On Apple TV only, Page > Movie & show details offers Only show descriptions on focus after Episodes; it defaults off, needs episode labels on and collapses unfocused episode synopses without relaxing spoiler policy. Watch indicators distinguish unstarted flags, completed checks and Hidden, separately from episode counts, count style and Show progress bars. Hiding marks/bars neither changes history nor clears resume; these profile-owned settings are transfer-allowlisted. Retain Liquid Glass, independent header sizes, profile artwork versus shared metadata sources, saved download artwork, and interface language versus media language/device region. Interface language also requests localized external metadata/biographies where supported, with original/English fallback; server/NFO text is unchanged. Provider-specific poster locale/fallback evidence is recorded in MetadataKit and Language; download repair is recorded on the Downloads screen. The non-English Language feedback action is a separate GitHub translation report, not mobile Help & Diagnostics email."
+      "summary": "Keep theme/cards/language orientation in Appearance, with a focused artwork guide for source selection, per-view scope, localized posters and missing download pictures. Artwork > Customize by view offers per-area Library/Metadata providers choices, plus Mixed for title details; selecting another preset replaces overrides. Apple TV's contextual help illustrations are reachable and informational, not an omitted destination. Customize labels selects Page; Home/Recommended have page Default plus row Overrides. Mixed hides captions on series artwork and in TV Showcase. Continue Watching's Use default inherits its context; On/Off applies to both Home and Recommended. Home Libraries has its own override; contextual editors share the same preference store and collection/playlist members use Browse. On Apple TV only, Page > Movie & show details offers Only show descriptions on focus after Episodes; it defaults off, needs episode labels on and collapses unfocused episode synopses without relaxing spoiler policy. Watch indicators distinguish unstarted flags, completed checks and Hidden, separately from episode counts, count style and Show progress bars. Hiding marks/bars neither changes history nor clears resume; these profile-owned settings are transfer-allowlisted. Retain Liquid Glass, independent header sizes, profile artwork versus shared metadata sources, saved download artwork, and interface language versus media language/device region. Interface language also requests localized external metadata/biographies where supported, with original/English fallback; server/NFO text is unchanged. Provider-specific poster locale/fallback evidence is recorded in MetadataKit and Language; download repair is recorded on the Downloads screen. Only Apple TV's Language picker exposes translation feedback through a GitHub QR handoff. Explicitly choosing a language supplies the report language; System needs a non-English resolved localization. The mobile language picker has no feedback action; Help & Diagnostics email is a separate route."
     },
     "spoilers": {
       "documents": [
@@ -2204,7 +2212,7 @@
         "Sources/FeatureLiveTVCore/LiveTVGuidePreparationModel.swift",
         "Sources/CoreModels/DiagnosticsReport.swift"
       ],
-      "summary": "Keep symptom checks and reset/cache scopes non-destructive. Incomplete library results offer Details/Try Again, while Home row statuses offer Details/Retry without discarding saved choices; No streams found rechecks inventory, not playback. Restore saved sign-ins without deleting connections; Plex Home can require the original account, not a PIN reset. Cover Discord/GitHub/mobile email, duplicate checks and safe reproduction/device/source details. Startup diagnostics choices both continue; reporting defaults off and needs current consent plus a configured endpoint. Share Diagnostics is device-wide, not profile-owned or transferred. Send Diagnostics offers Enable Sharing when off; consenting enables reporting without submitting the manual report. Both platforms then use Message (required) and Send; blank messages disable submission and CrashDiagnostics rejects them. Automatic Sentry reports include fixed screen categories/performance evidence but exclude identity/server/media/history. Explicit submissions include allowlisted activity, search, connection, preparation, failed-library-load and retained playback/source evidence, not free-form Recent Activity messages. Search evidence excludes query text, names and URLs. The submitted message is sent as written, so exclude secrets and personal details. Export aliases are scoped to one submission. Mobile Refresh/filter/search/Copy exports an activity summary without message text, whereas local display, manual text selection and screenshots can expose server/content details. Sent confirms report and message delivery, not that someone has read them or that a public issue exists. Privacy Policy is reachable in consent/Settings, with a TV QR handoff. Apple TV Home Performance Overlay is wired through MainTabView/HomeView and exposes FPS, hitches and thermal state for stutter reports; the mobile toggle has no Home renderer consumer, so do not promise a mobile overlay. Local error details need no upload consent. Settings > Release Notes remains reachable after startup notices are disabled. Show release notes on startup for new versions and the confirmed Don’t Show Again action control automatic notices, not manual access. Shared Sources > Add Source navigation replaces separate server/share add actions. IPTV guide preparation is independent of channel availability and has explicit status/recovery in the channel guide. Language > Send Feedback is a non-English-only GitHub translation-report path, with an Apple TV QR presentation; it is distinct from Help & Diagnostics > Send Feedback email. Manual diagnostics now confirm report/message delivery separately, display a short Report code and offer a code-only GitHub draft on mobile. Unconfirmed delivery and message-only failures are explicit retry states, not success. Silo Unlock profile uses the server-user PIN, independently of Plozz locks."
+      "summary": "Keep symptom checks and reset/cache scopes non-destructive. Incomplete library results offer Details/Try Again, while Home row statuses offer Details/Retry without discarding saved choices; No streams found rechecks inventory, not playback. Restore saved sign-ins without deleting connections; Plex Home can require the original account, not a PIN reset. Cover Discord/GitHub/mobile email, duplicate checks and safe reproduction/device/source details. Startup diagnostics choices both continue; reporting defaults off and needs current consent plus a configured endpoint. Share Diagnostics is device-wide, not profile-owned or transferred. Send Diagnostics offers Enable Sharing when off; consenting enables reporting without submitting the manual report. Both platforms then use Message (required) and Send; blank messages disable submission and CrashDiagnostics rejects them. Automatic Sentry reports include fixed screen categories/performance evidence but exclude identity/server/media/history. Explicit submissions include allowlisted activity, search, connection, preparation, failed-library-load and retained playback/source evidence, not free-form Recent Activity messages. Search evidence excludes query text, names and URLs. The submitted message is sent as written, so exclude secrets and personal details. Export aliases are scoped to one submission. Mobile Refresh/filter/search/Copy exports an activity summary without message text, whereas local display, manual text selection and screenshots can expose server/content details. Sent confirms report and message delivery, not that someone has read them or that a public issue exists. Privacy Policy is reachable in consent/Settings, with a TV QR handoff. Apple TV Home Performance Overlay is wired through MainTabView/HomeView and exposes FPS, hitches and thermal state for stutter reports; the mobile toggle has no Home renderer consumer, so do not promise a mobile overlay. Local error details need no upload consent. Settings > Release Notes remains reachable after startup notices are disabled. Show release notes on startup for new versions and the confirmed Don’t Show Again action control automatic notices, not manual access. Shared Sources > Add Source navigation replaces separate server/share add actions. IPTV guide preparation is independent of channel availability and has explicit status/recovery in the channel guide. Language > Send Feedback is reachable only through Apple TV's language picker and shows a GitHub translation-report QR code. Selecting a language explicitly, including English, supplies the report language; System exposes it only for a resolved non-English localization. The mobile shell's separate language picker has no feedback action; mobile readers can use the public GitHub link, independently of Help & Diagnostics > Send Feedback email. Manual diagnostics confirm report/message delivery separately and display a short Report code on both platforms; Copy code and the code-only Create bug report on GitHub action are mobile-only. Unconfirmed delivery and message-only failures are explicit retry states, not success. Silo Unlock profile uses the server-user PIN, independently of Plozz locks."
     },
     "platforms": {
       "documents": [
@@ -3102,7 +3110,7 @@
         "Sources/MetadataKit/TMDbMetadataProvider.swift",
         "Sources/MetadataKit/TVDBClient.swift"
       ],
-      "summary": "Use the appearance guide to explain System language selection and distinguish interface language from audio, subtitles, server-supplied metadata and device-region date/number formatting rather than a separate picker guide. The artwork guide explains localized online posters, language-neutral/provider fallback and unchanged library images; valid saved download images are not replaced by a language change. System-drawn player controls and permission prompts keep the device language."
+      "summary": "Use the appearance guide to explain System language selection and distinguish interface language from audio, subtitles, server-supplied metadata and device-region date/number formatting rather than a separate picker guide. Apple TV uses AppLanguagePicker and offers Send Feedback with a QR code after any explicit language choice, including English; System requires a non-English resolved localization. Mobile uses PlozziOSSettingsLanguagePicker without that action. The artwork guide explains localized online posters, language-neutral/provider fallback and unchanged library images; valid saved download images are not replaced by a language change. System-drawn player controls and permission prompts keep the device language."
     },
     "libraries": {
       "areas": [
@@ -25729,28 +25737,26 @@
         "Sources/MetadataKit/WikipediaLocalizedText.swift"
       ],
       "platforms": [
-        "Apple TV",
-        "iPhone",
-        "iPad"
+        "Apple TV"
       ],
-      "navigation": "Settings > Language; Send Feedback opens translation reporting for a non-English displayed language.",
-      "experience": "Choose System or a supported interface language for this profile. External metadata follows that language where available; the feedback action opens a GitHub report on mobile or a QR sheet with Close on Apple TV.",
-      "conditions": "Both settings shells wire this picker. Send Feedback is absent for English. Device region and audio/subtitle preferences are independent. Server/NFO text is not translated; external providers can fall back to original/English text.",
+      "navigation": "Settings > Language; choose a language, reopen the menu, then Send Feedback for translation reporting.",
+      "experience": "Choose System or a supported interface language for this profile. External metadata follows that language where available; Send Feedback presents a translation-report QR sheet with Close.",
+      "conditions": "The Apple TV settings root instantiates this category picker. The mobile shell instead uses PlozziOSSettingsLanguagePicker, which has no feedback action; the non-TV branch in this file has no mobile shell entry point. Send Feedback requires a report language: every explicit choice, including English, supplies one; System supplies one only when the resolved localization is neither English nor Base. In-progress languages are DEBUG-only. Device region and audio/subtitle preferences are independent. Server/NFO text is not translated; external providers can fall back to original/English text.",
       "controls": [
-        {
-          "text": "System",
-          "source": "Sources/CoreModels/AppLanguage.swift"
-        },
         {
           "text": "Language",
           "source": "Sources/FeatureSettings/AppLanguagePicker.swift"
         },
         {
-          "text": "Send Feedback",
-          "source": "Sources/FeatureSettings/AppLanguagePicker.swift"
+          "text": "System",
+          "source": "Sources/CoreModels/AppLanguage.swift"
         },
         {
           "text": "(in progress)",
+          "source": "Sources/FeatureSettings/AppLanguagePicker.swift"
+        },
+        {
+          "text": "Send Feedback",
           "source": "Sources/FeatureSettings/AppLanguagePicker.swift"
         },
         {

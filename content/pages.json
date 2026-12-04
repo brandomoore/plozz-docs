@@ -7157,7 +7157,7 @@
         },
         {
           "text": "Home Performance Overlay",
-          "source": "Sources/AppShelliOS/PlozziOSDiagnosticsSettingsView.swift"
+          "source": "Sources/FeatureSettings/HelpDiagnosticsDetailView.swift"
         },
         {
           "text": "Help & Diagnostics",

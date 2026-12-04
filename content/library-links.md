@@ -1,8 +1,8 @@
 # Open a title with a link
 
-The short movie and series URLs and the numbered season and episode links below aren't in App Store or TestFlight builds yet.
+Use a shortcut or home automation to open a title in your Plozz library, or start watching it.
 
-Have your shortcut or automation open the URL on the iPhone, iPad, or Apple TV running Plozz. Try details first, then append `?play` to request playback with your usual resume preference.
+Open the URL on the iPhone, iPad, or Apple TV running Plozz. Try details first, then append `?play` to request playback with your usual resume preference.
 
 ## Make a movie or series link
 

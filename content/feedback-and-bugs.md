@@ -1,6 +1,6 @@
 # Feedback and bug reports
 
-Get help, suggest improvements, or report a problem.
+Get help or report a problem.
 
 ## Choose where to post
 
@@ -36,7 +36,7 @@ Use **Send Diagnostics** here, or in an error's **Details**. If asked, choose **
 
 Reports include filtered search, connection, and playback evidence, not Recent Activity messages or search-query text. Leave secrets and personal details out of your message: it is sent unchanged.
 
-Wait for **Sent** to confirm delivery. Include the **Report code** in your bug report; mobile offers **Copy code**. **Create bug report on GitHub** opens a public draft with only the code, not diagnostics. Add your reproduction steps there.
+Wait for **Sent** to confirm delivery. Include the **Report code** in your bug report. On mobile, **Copy code** copies it; **Create bug report on GitHub** opens a public draft with only the code, not diagnostics. Add reproduction steps there.
 
 If delivery is unconfirmed, check your connection and resend; a code alone doesn't confirm delivery.
 
@@ -54,7 +54,7 @@ Open **Settings > Release Notes** for changes. **Show release notes on startup f
 
 Describe your task, obstacle, device, and workarounds.
 
-For translations, choose **Settings > Language > Send Feedback** in a non-English interface. This opens GitHub, or a QR code on Apple TV. Include the screen and current/suggested wording.
+For translations on Apple TV, choose your language in **Settings > Language**. Reopen **Language**, choose **Send Feedback**, and scan the code. On mobile, use GitHub above. Include the screen and current/suggested wording.
 
 ## Share safely
 
