@@ -1,36 +1,48 @@
 # Open a title with a link
 
-Use a shortcut or home automation to open a title in your Plozz library, or start watching it.
-
-Open the URL on the iPhone, iPad, or Apple TV running Plozz. Try details first, then append `?play` to request playback with your usual resume preference.
+Open a link from a shortcut or automation on the device running Plozz. It opens details; add `?play` for playback with your usual resume preference.
 
 ## Make a movie or series link
 
-| What you want | URL to copy |
+On [The Movie Database](https://www.themoviedb.org/), copy the number after `/movie/` or `/tv/` in your title's address. For `/tv/1396-breaking-bad`, use `1396`. Replace the example ID with yours.
+
+## Movies
+
+| *The Avengers* (2012) | URL to copy |
 | --- | --- |
-| Open *The Avengers* (2012) | `plozz://movie/24428` |
+| Open movie details | `plozz://movie/24428` |
 | Play the movie | `plozz://movie/24428?play` |
-| Open *Breaking Bad* | `plozz://series/1396` |
-| Select season 2 | `plozz://series/1396-2` |
-| Resume or play the next playable episode within season 2 | `plozz://series/1396-2?play` |
-| Open season 2, episode 3 | `plozz://series/1396-2-3` |
+
+## TV shows
+
+Use the show's TMDB ID, even for one episode. Append `-season` or `-season-episode` using your library's numbering. Season `0` is for specials; episodes start at `1`.
+
+| *Breaking Bad* | URL to copy |
+| --- | --- |
+| Open the show | `plozz://series/1396` |
+| Resume or play the show's next episode | `plozz://series/1396?play` |
+| Open the show with season 2 selected | `plozz://series/1396-2` |
+| Resume or play the next episode within season 2 | `plozz://series/1396-2?play` |
+| Open details for season 2, episode 3 | `plozz://series/1396-2-3` |
 | Play that episode | `plozz://series/1396-2-3?play` |
 
-On [The Movie Database](https://www.themoviedb.org/), use the number after `/movie/` or `/tv/` in the address. For example, `/tv/1396-breaking-bad` gives you `1396`. Keep the show's ID and append the numbers from your library. Season `0` is for specials; episodes start at `1`.
+If one file covers several episode numbers, each link opens that file, without jumping to a chapter.
 
-The longer prefixes work the same way: `plozz://tmdb/movie/` means `plozz://movie/`, and `plozz://tmdb/tv/` or `plozz://tmdb/series/` means `plozz://series/`.
+## Other link formats
 
-If your library lists one file for several episode numbers, each of those numbers opens the same file. The link doesn't jump to a chapter.
+`plozz://tmdb/movie/` means `plozz://movie/`. Both `plozz://tmdb/tv/` and `plozz://tmdb/series/` mean `plozz://series/` and accept the same season and episode numbers.
 
-## Use IMDb or target one copy
+`plozz://tmdb/24428` looks for a movie or show. If both match, choose one.
 
-Keep the `tt` in an IMDb ID: `plozz://imdb/tt2543164`. Like TMDB, this identifies a title rather than a file.
+### Use IMDb or target one copy
 
-For one edition or a personal video, replace `KEY` in `plozz://item/KEY` with your integration's whole `p1.` key. The profile needs access to the same source. For SMB, the share root and login must match; moving or renaming the file breaks the link.
+Keep the `tt` in an IMDb title link: `plozz://imdb/tt2543164`. Like TMDB, it identifies a title, not a file.
+
+For one edition or personal video, replace `KEY` in `plozz://item/KEY` with your integration's whole `p1.` key. Your profile needs the same source. For SMB, the share root and login must match; moving or renaming the file breaks the link.
 
 ## Play a NAS movie on Apple TV with Home Assistant
 
-Open the movie in Plozz from your [network share](/network-shares/). Pair Home Assistant with the TV using its [Apple TV integration](https://www.home-assistant.io/integrations/apple_tv/#launching-apps). Replace the TV entity and movie ID:
+Check the movie opens from your [network share](/network-shares/). Pair Home Assistant using its [Apple TV integration](https://www.home-assistant.io/integrations/apple_tv/#launching-apps). Substitute your TV entity and movie ID:
 
 ```yaml
 action: media_player.play_media
@@ -41,7 +53,7 @@ data:
   media_content_id: "plozz://movie/24428?play"
 ```
 
-The TV opens the link; the NAS serves the file. No password or file path is needed in the URL.
+The TV opens the link; the NAS serves the file. Omit passwords and file paths.
 
 ## If the link doesn't open your title
 
