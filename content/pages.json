@@ -669,6 +669,45 @@
     }
   },
   {
+    "slug": "library-links",
+    "title": "Open a title with a link",
+    "seoTitle": "Open or play a Plozz library title with a deep link",
+    "description": "Open a movie, season, or episode with a Plozz link. Find a TMDB ID, choose what plays, or send a library link to Apple TV with Home Assistant.",
+    "section": "Library",
+    "kind": "guide",
+    "file": "library-links.md",
+    "platforms": ["Apple TV", "iPhone", "iPad"],
+    "sources": [
+      "Sources/CoreModels/MediaDeepLink.swift",
+      "Sources/AppRuntime/IdentityIndexModel.swift",
+      "Sources/AppShell/AppState.swift",
+      "Sources/AppShell/HomeTab.swift",
+      "Sources/AppShelliOS/PlozziOSRootView.swift",
+      "Sources/AppShelliOS/PlozziOSMediaLinkDestination.swift",
+      "Sources/AppShelliOS/PlozziOSItemDetailView.swift",
+      "Sources/FeatureHomeCore/HeroPlayTargetResolver.swift",
+      "Sources/FeatureHomeCore/SeriesResume.swift",
+      "Sources/AppRuntime/MediaShareAccountConfigurationService.swift",
+      "Sources/ProviderShare/ShareMediaParser.swift",
+      "App/Resources/Info.plist",
+      "App/PlozziOS/Info.plist",
+      "docs/feature-home/library-browsing.md"
+    ],
+    "watch": [
+      "Sources/CoreModels/MediaDeepLink",
+      "Sources/AppRuntime/IdentityIndexModel",
+      "Sources/AppShelliOS/PlozziOSMediaLink",
+      "Sources/FeatureHomeCore/HeroPlayTargetResolver"
+    ],
+    "ui": {
+      "references": [
+        { "text": "Choose a title", "source": "Sources/AppShell/HomeTab.swift" },
+        { "text": "Choose a title", "source": "Sources/AppShelliOS/PlozziOSMediaLinkDestination.swift" }
+      ],
+      "emphasis": []
+    }
+  },
+  {
     "slug": "trailers-and-previews",
     "title": "Trailers and previews",
     "seoTitle": "Choose trailer sources, autoplay, and previews in Plozz",

@@ -1,6 +1,6 @@
 # Find and organize media
 
-Browse your connected libraries, find a particular title, or save something to watch later.
+Browse your libraries, search for a title, or [open one from a shortcut](/library-links/).
 
 ## Search for a title
 

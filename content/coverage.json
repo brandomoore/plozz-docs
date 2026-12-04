@@ -758,6 +758,7 @@
   "systemIntegrations": {
     "App/PlozziOS/Info.plist": {
       "areas": [
+        "library",
         "connections",
         "offline",
         "audio",
@@ -811,6 +812,7 @@
     },
     "App/Resources/Info.plist": {
       "areas": [
+        "library",
         "connections",
         "sync",
         "live-tv",
@@ -992,6 +994,10 @@
     },
     "library": {
       "documents": [
+        {
+          "slug": "library-links",
+          "anchor": "make-a-movie-or-series-link"
+        },
         {
           "slug": "library",
           "anchor": "browse-an-emby-mixed-content-library"
@@ -8821,6 +8827,33 @@
           "slug": "metadata-and-ratings",
           "anchor": "wrong-or-missing-information"
         }
+      ]
+    },
+    "Sources/AppShelliOS/PlozziOSMediaLinkDestination.swift": {
+      "sources": [
+        "Sources/AppShelliOS/PlozziOSMediaLinkDestination.swift",
+        "Sources/AppShelliOS/PlozziOSRootView.swift",
+        "Sources/AppShelliOS/PlozziOSItemDetailView.swift",
+        "Sources/FeatureHomeCore/HeroPlayTargetResolver.swift",
+        "Sources/AppRuntime/IdentityIndexModel.swift",
+        "Sources/CoreModels/MediaDeepLink.swift"
+      ],
+      "platforms": ["iPhone", "iPad"],
+      "navigation": "Open a supported plozz:// title URL from another app or shortcut on the device running Plozz.",
+      "experience": "A numbered TMDB series link selects the season or opens the requested episode's details. Playback stays within the requested season or plays the specified episode. Multiple distinct matches offer a choice showing kind, year and source when available. Missing matches do not open online metadata or substitute episodes.",
+      "conditions": "Waits for an authorized viewer and enabled libraries. Changing the viewer or library access invalidates the request. Playback can require a resume choice.",
+      "controls": [
+        { "text": "Title unavailable", "source": "Sources/AppShelliOS/PlozziOSMediaLinkDestination.swift" },
+        { "text": "Choose a title", "source": "Sources/AppShelliOS/PlozziOSMediaLinkDestination.swift" },
+        { "text": "Movie", "source": "Sources/CoreModels/MediaDeepLink.swift" },
+        { "text": "Series", "source": "Sources/CoreModels/MediaDeepLink.swift" },
+        { "text": "Season", "source": "Sources/CoreModels/MediaDeepLink.swift" },
+        { "text": "Episode", "source": "Sources/CoreModels/MediaDeepLink.swift" },
+        { "text": "Close", "source": "Sources/AppShelliOS/PlozziOSMediaLinkDestination.swift" }
+      ],
+      "documents": [
+        { "slug": "library-links", "anchor": "make-a-movie-or-series-link" },
+        { "slug": "library-links", "anchor": "if-the-link-doesn-t-open-your-title" }
       ]
     },
     "Sources/AppShelliOS/PlozziOSMetadataSettingsView.swift": {
