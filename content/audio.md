@@ -26,7 +26,7 @@ The choices add 25%-300% boost to the audio signal; they are not your device's v
 
 It appears for supported AetherEngine streams that can seek and restart around your position. Apple's native player, wireless AirPlay, Music, and Multiview do not offer it. When Plozz repackages video for playback, any E-AC-3 audio track prevents boosting, even if you select another track.
 
-Boost starts off for a new video or channel and resets when its stream reopens. It is not a saved profile preference.
+Boost defaults to **Off**. Plozz remembers your choice for this profile on this device and restores it for supported videos and channels. Choose **Off** when you no longer need it.
 
 ## Choose output compatibility
 

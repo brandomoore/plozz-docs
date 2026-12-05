@@ -440,7 +440,7 @@
       "Sources/FeatureHome/DetailHeroView.swift",
       "Sources/CoreModels/MediaItem+Trailer.swift",
       "Sources/CoreUI/SettingsCopy.swift",
-      "Sources/ProviderJellyfin/JellyfinProvider.swift",
+      "Sources/AppRuntime/MediaItemActionCoordinator.swift",
       "Sources/AppShelliOS/PlozziOSItemDetailView.swift",
       "Sources/CoreUI/DetailInformationSections.swift",
       "Sources/CoreUI/DetailMoreContent.swift",
@@ -453,7 +453,7 @@
     "watch": [
       "Sources/FeatureHome",
       "Sources/AppRuntime/WatchMutation",
-      "Sources/AppShelliOS/PlozziOSSearchView.swift",
+      "Sources/AppRuntime/MediaItemActionCoordinator.swift",
       "Sources/FeatureSearchCore/",
       "Sources/ProviderPlex/PlexLibraryQuery.swift",
       "Sources/ProviderJellyfin/Jellyfin"
@@ -1476,6 +1476,18 @@
           "source": "Sources/FeatureSettings/CollectionSectionSettingsView.swift"
         },
         {
+          "text": "Save this row?",
+          "source": "Sources/FeatureSettings/CollectionSectionSettingsView.swift"
+        },
+        {
+          "text": "Discard",
+          "source": "Sources/FeatureSettings/CollectionSectionSettingsView.swift"
+        },
+        {
+          "text": "Keep Editing",
+          "source": "Sources/FeatureSettings/CollectionSectionSettingsView.swift"
+        },
+        {
           "text": "Edit",
           "source": "Sources/CoreUI/BrowseRowHeading.swift"
         },
@@ -1805,18 +1817,18 @@
       "Sources/FeatureHomeCore/LibraryAlphabetState.swift",
       "Sources/FeatureHome/LibraryBrowseView.swift",
       "Sources/CoreModels/NavigationRailPlan.swift",
-      "Sources/AppShell/HomeTab.swift",
+      "Sources/AppShelliOS/PlozziOSHeroViews.swift",
       "Sources/FeatureHomeCore/AllLibrariesProvider.swift",
       "Sources/FeatureHomeCore/LibraryBrowseViewModel.swift",
       "Sources/FeatureHomeCore/AggregatedLibraryProvider.swift",
-      "Sources/FeatureHomeCore/AggregatedLibraryQuery.swift"
+      "Sources/CoreUI/PlaybackSourceMenu.swift"
     ],
     "watch": [
       "Sources/CoreModels/Navigation",
       "Sources/AppShell/MainTabView",
       "Sources/FeatureHomeCore/AggregatedLibrary",
       "Sources/FeatureSettings/ProfileSourcesView.swift",
-      "Sources/FeatureHomeCore/AllLibrariesProvider.swift",
+      "Sources/CoreUI/PlaybackSourceMenu.swift",
       "Sources/AppShelliOS/PlozziOSAllLibraries"
     ],
     "ui": {
@@ -1853,6 +1865,22 @@
         {
           "text": "More actions",
           "source": "Sources/FeatureHome/DetailHeroView.swift"
+        },
+        {
+          "text": "More actions",
+          "source": "Sources/AppShelliOS/PlozziOSHeroViews.swift"
+        },
+        {
+          "text": "Server",
+          "source": "Sources/CoreUI/PlaybackSourceMenu.swift"
+        },
+        {
+          "text": "Version",
+          "source": "Sources/CoreUI/PlaybackSourceMenu.swift"
+        },
+        {
+          "text": "Source",
+          "source": "Sources/CoreUI/PlaybackSourceMenu.swift"
         },
         {
           "text": "Browse",
@@ -2037,6 +2065,10 @@
         },
         {
           "text": "Refresh details",
+          "source": "Sources/CoreUI/MediaRowSection.swift"
+        },
+        {
+          "text": "Refreshing",
           "source": "Sources/CoreUI/MediaRowSection.swift"
         },
         {
@@ -2240,7 +2272,7 @@
     "slug": "playback",
     "title": "Player controls",
     "seoTitle": "Use Plozz player controls, Continue Watching, and song identification",
-    "description": "Seek, check a video's finish time, choose editions, set autoplay and skip markers, resume another Continue Watching title, and identify songs while watching.",
+    "description": "Seek, choose editions, control autoplay and dismiss Up Next, resume Continue Watching titles, and identify songs while watching in Plozz.",
     "section": "Playback",
     "kind": "reference",
     "file": "playback.md",
@@ -2252,7 +2284,7 @@
       "Sources/FeatureSettings/PreferenceDetailViews.swift",
       "Sources/CoreUI/PlaybackResumePrompt.swift",
       "Sources/FeatureSettings/SkipMarkerSettingsControl.swift",
-      "Sources/FeaturePlayback/CustomPlayerContainer.swift",
+      "Sources/FeaturePlayback/PlayerControlsModel.swift",
       "Sources/FeaturePlayback/PlaybackOptionsPane.swift",
       "Sources/FeaturePlayback/PlayerMoreMenu.swift",
       "Sources/FeaturePlayback/CastPanelView.swift",
@@ -2260,7 +2292,7 @@
       "Sources/CoreUI/AutomaticVersionInfoButton.swift",
       "Sources/CoreModels/PlayerOptionalTab.swift",
       "Sources/FeatureHomeCore/PlaybackVersionChoiceView.swift",
-      "Sources/FeatureSettings/PlayerTabSettingsControls.swift",
+      "Sources/FeaturePlayback/UpNextCardView.swift",
       "Sources/FeaturePlayback/PlayerViewModel.swift",
       "Sources/FeaturePlayback/PlayerSongCard.swift",
       "Sources/CoreModels/PlaybackSettings.swift",
@@ -2362,6 +2394,22 @@
           "source": "Sources/FeatureSettings/PreferenceDetailViews.swift"
         },
         {
+          "text": "Autoplay next episode",
+          "source": "Sources/FeatureSettings/PreferenceDetailViews.swift"
+        },
+        {
+          "text": "Autoplay next playlist item",
+          "source": "Sources/FeatureSettings/PreferenceDetailViews.swift"
+        },
+        {
+          "text": "Dismiss Up Next",
+          "source": "Sources/AppShelliOS/PlozziOSPlayerControlsOverlay.swift"
+        },
+        {
+          "text": "Up Next",
+          "source": "Sources/FeaturePlayback/PlayerControlsModel.swift"
+        },
+        {
           "text": "Seek without pausing",
           "source": "Sources/FeatureSettings/PreferenceDetailViews.swift"
         },
@@ -2452,10 +2500,6 @@
         {
           "text": "Continue Watching",
           "source": "Sources/CoreModels/PlayerOptionalTab.swift"
-        },
-        {
-          "text": "Player tabs",
-          "source": "Sources/FeatureSettings/PlayerTabSettingsControls.swift"
         },
         {
           "text": "Player tabs",
@@ -3140,7 +3184,7 @@
       "Sources/FeaturePlayback/PlayerMoreMenu.swift",
       "Sources/FeaturePlayback/SubtitleDownloadPanel.swift",
       "Sources/EnginePlozzigen/PlozzigenVideoEngine.swift",
-      "Sources/FeaturePlayback/PlayerAudioSyncAdjustment.swift",
+      "Sources/CoreModels/PlaybackPreferencesStore.swift",
       "Sources/AppShelliOS/PlozziOSPlayerControlsOverlay.swift",
       "Sources/CoreModels/PlaybackSettings.swift",
       "Sources/FeaturePlayback/TrackMenuBuilder.swift",
@@ -3152,7 +3196,7 @@
       "Sources/FeatureSettings/LosslessAudioControl.swift",
       "Sources/EnginePlozzigen/PlozzigenVideoEngine.swift",
       "Sources/AppShelliOS/PlozziOSPlayerControlsOverlay.swift",
-      "Sources/CoreModels/SeriesTrackPreference.swift"
+      "Sources/CoreModels/PlaybackPreferencesStore.swift"
     ],
     "platforms": [
       "Apple TV",
@@ -4790,7 +4834,7 @@
       "Sources/AppShelliOS/PlozziOSDownloadsModel.swift",
       "Sources/AppShelliOS/PlozziOSOfflineSubtitles.swift",
       "Sources/AppShelliOS/PlozziOSDownloadedShowView.swift",
-      "Sources/MediaDownloads/README.md",
+      "Sources/AppShelliOS/PlozziOSHeroViews.swift",
       "Sources/ProviderSilo/SiloDownloads.swift",
       "Sources/AppShelliOS/EmbyOfflineAudioDownload.swift",
       "Sources/MediaDownloads/ManagedHTTPDownloadSource.swift",
@@ -4813,6 +4857,10 @@
         {
           "text": "Downloads",
           "source": "Sources/AppShelliOS/PlozziOSDownloadsView.swift"
+        },
+        {
+          "text": "More actions",
+          "source": "Sources/AppShelliOS/PlozziOSHeroViews.swift"
         },
         {
           "text": "Download Settings",

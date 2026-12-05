@@ -27,7 +27,7 @@ For **Preparing library filter…**, wait or choose **Cancel**; your library sta
 
 Press and hold a card on Apple TV, or touch and hold on iPhone/iPad, for actions. **Go to Show**, **Go to Movie**, and **Go to Episode** open details; a share's **Browse Files** opens original folders.
 
-Choose a copy with the detail page's server/version selector, when offered; Apple TV uses the header's **More actions**.
+To choose another copy, open the detail page's ellipsis **More actions** menu. See [Choose among copies](/combined-libraries/#choose-among-copies) for its server and file choices.
 
 Network shares can hold [streaming-service shortcuts](/network-shares/#open-links-to-streaming-services).
 
@@ -55,7 +55,7 @@ On details, choose **Trailer** or **Watch on YouTube** when offered. [Trailers a
 
 Scroll to **Extras** on details for bonus videos. Select one to watch, or use **Try Again** after a loading error.
 
-Another source may offer different extras; the row disappears when none are returned. Reopen an extra to resume when supported. Plex can keep recent extra progress for this profile and server user on this device; older positions can be dropped as local history fills.
+Another source may offer different extras; the row disappears when none are returned. Reopen an extra to resume when supported. Plex can keep recent progress locally for this profile and server user, but older positions may disappear as local history fills.
 
 Watching an extra or trailer does not mark the main movie or episode watched, copy progress to matching titles on other servers, or send a watch to connected trackers. Trailers never appear in Continue Watching.
 
@@ -63,7 +63,7 @@ Watching an extra or trailer does not mark the main movie or episode watched, co
 
 Use **Add to Watchlist** on a movie/show. [Watchlist](/watchlist/) explains connected-list effects, filtering, sorting, and missing entries; saving grants no playback access.
 
-**Mark as Watched**, **Mark as Unwatched**, and **Mark Watched Up to Here** change supported history. The last includes earlier episodes and, on Apple TV, earlier seasons; use carefully.
+Choose **Mark as Watched** to record a completed title. **Mark as Unwatched** also clears your saved position: use it to start fresh, not just hide a progress card. **Mark Watched Up to Here** includes earlier episodes and, on Apple TV, earlier seasons; use carefully.
 
 **Remove from Continue Watching** preserves position where dismissal is supported; otherwise it clears resume. It neither marks watched nor removes Watchlist entries. [Cross-server history](/profiles-and-sync/#keep-watch-history-separate) governs matching copies.
 
@@ -73,6 +73,6 @@ Check the [profile and server user](/profiles-and-locks/), library checkmarks in
 
 ## Catch up after watching elsewhere
 
-If you watched elsewhere or changed your server's library, return to Plozz while connected. Home refreshes when you return to the app; revisiting Home within Plozz refreshes older results after about 15 seconds. After five minutes away, show details refresh seasons and episodes; movie and episode details recheck your progress.
+After watching elsewhere or changing your server's library, return to Plozz while connected. Home refreshes on app return, or after about 15 seconds away within Plozz. After five minutes away, details recheck your progress and, for shows, seasons and episodes.
 
 For stale episode availability on iPhone/iPad, open the show's **Downloads**, select a season, then choose **Refresh Episodes**. [Season Requests](/media-requests/#request-missing-seasons) separately checks missing seasons. Unavailable episode entries are not downloadable files.

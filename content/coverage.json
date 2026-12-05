@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
-  "auditMethod": "Independent full-baseline review of all 41 manifest guides against the frozen product snapshot and English label projection. Checked all 645 discovered screen classifications, shared-control ownership, named capability answer sections, module/settings/system coverage and editorial exclusions. Traced Apple TV and iPhone/iPad entry points, nested controls, authorization and implementation conditions; challenged legacy, debug and deferred UI omissions rather than treating extracted labels as proof of reachability. Rechecked optional callbacks at their production callers: unused status-row See all, multi-account address selection and welcome-screen library retry branches remain excluded. Completed reachable Retry Seasons and Choose a title recovery/disambiguation records. The per-guide dispositions below record the reviewed cumulative draft, including writing-pass corrections retained after independent verification. This is source-derived UI and reader-experience review, not running-app or pixel inspection.",
+  "auditMethod": "Independent full-baseline review against the frozen product snapshot, complete file inventory and English UI-label projection. Read all 41 guides for their reader tasks, navigation, consequences, recovery and visual clarity, including unchanged articles; rechecked the keep/correct dispositions below. Independently walked the 646 discovered screen surfaces through Apple TV and iPhone/iPad entry points and shared controls, including actual callers, provider/profile authorization, build conditions, entitlements and extension wiring. Rechecked 38 modules, 10 settings categories, 10 system integration files, 20 baseline areas and the reader-facing answers to all 13 named capability questions. Challenged unreachable/shared-component exclusions and empty inventories rather than accepting labels or upstream capabilities as proof. Verified the proposed progress-reset, refresh-status, unsaved-row and Up Next changes. Corrected the copy-selection route on both platforms and the stale claim that Volume Boost resets rather than restoring a profile-local preference; followed storage and engine injection through movie and live playback and corrected every affected ledger record. Smoothed compressed player instructions without dropping limits. Reverified the trusted system-caption contracts and the approved Apple TV profile diagram against their framework and authorization wiring. No unresolved material reader-facing claims remain. This is a source-only review, not running-app, device or pixel testing; trusted source finalization and publication remain separate. Maintenance review should consider adding saved audio-boost scope/restoration to the recurring regression questions; it is covered here within the existing audio area, not a new feature area.",
   "guideAudit": {
     "getting-started": {
-      "disposition": "correct",
+      "disposition": "keep",
       "task": "Connect a first source, choose a profile and find settings.",
       "sources": ["Sources/CoreUI/ProfileSettingsCategory.swift", "Sources/AppRuntime/AutomaticSignInStore.swift", "Sources/FeatureSettings/PlaybackReadAheadControl.swift"],
-      "finding": "Removed the category-wide claim that Sources, Playback and Appearance all belong to a profile: startup trust and playback buffers have different local scopes.",
+      "finding": "Retained the provider-first setup procedure and Settings entry. The guide does not attribute every control in Sources, Playback or Appearance to a profile; startup trust and playback buffers have separate local scopes.",
       "conditions": "Provider-specific setup, Kids restrictions and mobile-only downloads remain explicit.",
       "visual": "Retained the short setup procedure and links; another overview image would duplicate the steps."
     },
     "servers": {
-      "disposition": "correct",
+      "disposition": "keep",
       "task": "Connect the chosen provider, recover credentials and manage addresses.",
       "sources": ["Sources/AppShell/AddAccountView.swift", "Sources/AppShelliOS/AddServerView.swift", "Sources/FeatureSettings/ProfileSourcesView.swift", "Sources/FeatureAuthCore/AccountReauthenticationModel.swift"],
-      "finding": "Provider sign-ins are alternatives within one setup step; manual address entry precedes authentication. Connection addresses is a heading above Add or manage addresses, not another page.",
+      "finding": "Kept provider sign-ins as alternatives, with address entry before authentication. ProfileSourcesView confirms that Connection addresses is a heading and Add or manage addresses is the selectable row.",
       "conditions": "Preserved explicit HTTPS/trust behavior, beta-only Subsonic, profile membership and same-identity reauthentication.",
       "visual": "Provider alternatives remain nested under one required step; the network warning stays beside sign-in."
     },
@@ -22,23 +22,23 @@
       "disposition": "keep",
       "task": "Connect, scan and maintain a file share without confusing it with a media server.",
       "sources": ["Sources/FeatureShareOnboarding/MediaShareTransportCatalog.swift", "Sources/AppRuntime/MediaShareTransportComposition.swift", "Sources/MediaTransportWebDAV/WebDAVByteSource.swift", "Sources/CoreNetworking/LocalMediaWatchStore.swift"],
-      "finding": "Retained protocol-specific setup, local metadata/scanning, WebDAV delivery checks and bounded device-local progress. Internal transport plumbing needs no new reader page.",
+      "finding": "Kept transport-specific setup, scanning/content-type choices and WebDAV delivery recovery. The transport catalogue and composition distinguish FTPS/NFS requirements; LocalMediaWatchStore confirms bounded local history rather than unlimited share retention.",
       "conditions": "Keep implicit FTPS distinct from plain FTP, NFSv3 export access, credential isolation and share-file playback/download limits.",
       "visual": "Protocol choices and focused recovery headings are more useful than a generic network diagram."
     },
     "library": {
       "disposition": "correct",
       "task": "Browse or search a library, open details and choose something to watch.",
-      "sources": ["Sources/FeatureHome/LibraryBrowseView.swift", "Sources/AppShelliOS/PlozziOSLibraryView.swift", "Sources/FeatureHome/SeriesDetailView.swift"],
-      "finding": "The general browse procedure now opens any title; season/episode selection is conditional on opening a show, not required for movies.",
+      "sources": ["Sources/FeatureHome/LibraryBrowseView.swift", "Sources/AppShelliOS/PlozziOSLibraryView.swift", "Sources/FeatureHome/SeriesDetailView.swift", "Sources/CoreModels/MediaItemActionCatalog.swift", "Sources/AppRuntime/MediaItemActionCoordinator.swift", "Sources/FeatureHomeCore/ContentRefresh/ContentRefreshModels.swift", "Sources/CoreUI/PlaybackSourceMenu.swift", "Sources/FeatureHome/DetailHeroView.swift", "Sources/AppShelliOS/PlozziOSHeroViews.swift"],
+      "finding": "Verified the added consequence of Mark as Unwatched: played toggles clear resume position and progress, unlike supported Continue Watching dismissal. Replaced the generic server/version selector with the actual ellipsis More actions entry and a link to its source-verified copy choices on both platforms. Retained conditional show/season browsing, exact mobile search actions, extras and safe refresh recovery.",
       "conditions": "Preserved enabled-library/server-user access, Emby mixed folders, provider extras and incomplete-result recovery.",
-      "visual": "Kept a compact browse procedure and task headings; no simulated library screenshot."
+      "visual": "The progress-reset consequence stays beside the history action, distinct from dismissal. Existing procedures and task headings suffice; illustrating watched versus unwatched would expose titles without explaining the lost position better."
     },
     "library-links": {
-      "disposition": "correct",
+      "disposition": "keep",
       "task": "Open or play an accessible library title from a shortcut or home automation.",
       "sources": ["Sources/CoreModels/MediaDeepLink.swift", "Sources/AppShell/HomeTab.swift", "Sources/AppShelliOS/PlozziOSMediaLinkDestination.swift", "Sources/FeatureHomeCore/HeroPlayTargetResolver.swift", "Sources/ProviderShare/ShareMediaParser.swift"],
-      "finding": "Reverified the frozen parser and both shell routes: title links have no release-channel gate. Title IDs, numbered season/episode routes, exact-file keys and the filename-ID recovery example remain accurate. Completed the Apple TV screen inventory for Choose a title and Cancel; dynamic title/year/edition/server choices are descriptions, not invented constant labels.",
+      "finding": "Kept the frozen parser's title/season/episode and exact-file examples, both shell routes and source-account authorization. Choose a title and Cancel are already inventoried; variable title, edition and server choices remain descriptions rather than invented labels.",
       "conditions": "Links use the active authorized profile's indexed libraries, not an online catalogue or access grant. Playback follows resume settings; multi-episode links select the same file, not a chapter. Integration launch configuration is external to Plozz.",
       "visual": "The purpose-first introduction, example table and copyable automation snippet explain the task without private library screenshots or another diagram."
     },
@@ -46,23 +46,23 @@
       "disposition": "keep",
       "task": "Choose preview sources and expand an eligible server trailer.",
       "sources": ["Sources/FeatureSettings/HeroSettingsControls.swift", "Sources/FeatureHome/HeroTrailerFullscreen.swift", "Sources/CoreUI/YouTubeTrailerOpening.swift"],
-      "finding": "Source selection, Home autoplay and detail background are independent controls; external trailer links do not become in-app server previews.",
+      "finding": "Kept independent trailer-source, Home autoplay and detail-background choices. HeroTrailerFullscreen and YouTubeTrailerOpening confirm that an external link is not an in-app server preview or an external-player preference.",
       "conditions": "Apple TV Home expansion requires Pinned Sidebar; mobile app/browser trailer fallback and theme-music behavior remain distinct.",
       "visual": "Platform branches explain the remote-only Up action without inventing a touch control or screenshot."
     },
     "discover": {
-      "disposition": "correct",
+      "disposition": "keep",
       "task": "Show Discover and narrow its feeds before opening or saving a title.",
       "sources": ["Sources/FeatureHomeCore/DiscoverBrowseView.swift", "Sources/FeatureSettings/PreferenceDetailViews.swift", "Sources/FeatureSettings/NavigationLibrariesDetailView.swift"],
-      "finding": "The recovery path ends at App navigation; Hide or Reorder Navigation labels the inline list where holding Discover exposes Show.",
+      "finding": "Kept the App navigation entry and inline Hide or Reorder Navigation heading, plus distinct Available now/Hide watched filters and row retry. DiscoverBrowseView supplies the dedicated feeds rather than Home hero controls.",
       "conditions": "Non-Kids only; Seerr affects automatic visibility and feed supply, while explicit visibility does not override Kids restrictions.",
       "visual": "Retained numbered entry steps and short filter explanations; no extra feed illustration needed."
     },
     "upcoming": {
-      "disposition": "correct",
+      "disposition": "keep",
       "task": "Find release dates and restore a hidden Upcoming shortcut.",
       "sources": ["Sources/FeatureHomeCore/UpcomingView.swift", "Sources/FeatureHomeCore/UpcomingWeekCalendar.swift", "Sources/FeatureSettings/PreferenceDetailViews.swift"],
-      "finding": "Corrected the heading-as-destination shortcut path while retaining TV versus mobile calendar navigation and the distinction between release dates and playback availability.",
+      "finding": "Kept the inline shortcut-visibility instructions, TV week/month navigation and adaptive mobile calendar. Release dates, title hiding and season-request status remain distinct from playable library files.",
       "conditions": "TV future range, mobile past dates/adaptive calendar, personal requests and per-profile hidden titles remain separate.",
       "visual": "Calendar instructions identify each platform's actual control; a fabricated calendar image would add no trustworthy evidence."
     },
@@ -70,7 +70,7 @@
       "disposition": "keep",
       "task": "Open a larger Home-row grid and change its temporary query.",
       "sources": ["Sources/FeatureHomeCore/HomeRowBrowseFactory.swift", "Sources/FeatureHomeCore/HomeRowBrowseView.swift", "Sources/AppShelliOS/PlozziOSHomeView.swift"],
-      "finding": "TV See all and mobile heading chevrons open the original feed; Watchlist and Coming Soon route to their dedicated pages. Browser query edits do not rewrite a saved custom row.",
+      "finding": "Kept TV See all versus mobile heading chevrons, eligible original-feed browsing and dedicated Watchlist/Coming Soon routes. HomeRowBrowseFactory and model retain saved-row queries while treating browser changes as temporary.",
       "conditions": "Requires an eligible row; full-feed loading and source/profile changes retain explicit recovery.",
       "visual": "The TV/mobile contrast and concise grid procedure already explain recognition without an asset."
     },
@@ -78,63 +78,63 @@
       "disposition": "correct",
       "task": "Combine content into a saved Home row.",
       "sources": ["Sources/FeatureSettings/HomeContentPickerView.swift", "Sources/FeatureSettings/CollectionSectionSettingsView.swift", "Sources/CoreModels/CollectionSection.swift", "Sources/CoreModels/HeroSettings.swift", "Sources/FeatureHomeCore/HomeLibrarySectionGroup.swift"],
-      "finding": "Verified the alternative content pickers, nested returns and save result. Corrected the unqualified Layout choices: CollectionSectionSettingsView filters out Featured for TV Showcase, and CollectionSection.CardStyle.showcaseStyle maps a saved Featured row to Posters.",
+      "finding": "Added the source-backed Save this row? confirmation when Back leaves a changed new Apple TV draft, naming Add to Home, Discard and Keep Editing. Retained alternative Content pickers, UI-ordered choices, Showcase's Featured restriction, separate new/existing saves and error recovery.",
       "conditions": "Enabled video libraries/provider support govern inputs; existing TV rows autosave while mobile and new rows use explicit saving. Showcase restricts layouts on Apple TV with or without the hero; iPhone/iPad retain Featured.",
-      "visual": "Retained the single content-choice step and UI-ordered editor list. The Showcase limitation sits beside Layout and links to the row-style controls, explaining a missing choice without requiring a screenshot."
+      "visual": "Retained the numbered content-selection procedure and UI-ordered editor list. The exit choices sit directly after saving, and the Showcase limit remains beside Layout; a dialog image would repeat three clear labels without aiding recognition."
     },
     "watchlist": {
-      "disposition": "correct",
+      "disposition": "keep",
       "task": "Save a title, browse it and understand connected-list changes.",
       "sources": ["Sources/CoreModels/MediaItemAction.swift", "Sources/FeatureWatchlistCore/WatchlistReconciler.swift", "Sources/AppRuntime/UniversalWatchlistRuntime.swift", "Sources/FeatureSettings/ProfileSourcesView.swift"],
-      "finding": "Removal is optional prose after the save result, not a required step. The server-user link now explains identity rather than promising a decline-reset procedure absent from current source settings.",
+      "finding": "Kept saving as the completed task and removal as optional. Reconciler/runtime evidence distinguishes profile saves, connected server-user lists and pending delivery; the linked server-user guide does not promise an unwired decline reset.",
       "conditions": "Preserved profile/server identity, remote propagation, unconfirmed delivery and mobile Offline Mode limits.",
       "visual": "The save procedure ends with the visible Watchlist; the authorization callout remains beside connected-list consequences."
     },
     "customize-libraries": {
-      "disposition": "correct",
+      "disposition": "keep",
       "task": "Arrange library tabs and change Recommended presentation.",
       "sources": ["Sources/FeatureSettings/LibraryPresentationSettingsView.swift", "Sources/FeatureSettings/CardCaptionCustomizationContent.swift"],
-      "finding": "Page appearance and Recommended Page are headings, while Library Navigation and Customize labels are real links. Kept collection covers independent of member-card layout.",
+      "finding": "Kept Page appearance/Recommended Page as headings, Library Navigation/Customize labels as destinations, and independent collection-cover versus member-card presentation. CardCaptionCustomizationContent confirms shared Continue Watching labels and page overrides.",
       "conditions": "Recommended sizing is Apple TV-only; supported tabs and row/cover controls depend on library kind and provider.",
       "visual": "Existing headings separate navigation, page appearance and row styling; no page-per-toggle treatment."
     },
     "combined-libraries": {
       "disposition": "correct",
       "task": "Show All Libraries, browse matching copies and jump through TV name order.",
-      "sources": ["Sources/FeatureSettings/NavigationLibrariesDetailView.swift", "Sources/FeatureHomeCore/AllLibrariesProvider.swift", "Sources/FeatureHome/LibraryBrowseView.swift", "Sources/AppShelliOS/PlozziOSLibraryView.swift"],
-      "finding": "Both platform paths stop at App navigation and locate the inline list by heading. Restoring a hidden shortcut is conditional and comes before asking the reader to open it.",
-      "conditions": "Multiple browsable video libraries are needed; mobile has no constructed alphabet rail. Combined browsing does not transfer ownership or bypass access.",
-      "visual": "Separate platform procedures and a focused letter-navigation section make another merge diagram unnecessary."
+      "sources": ["Sources/FeatureSettings/NavigationLibrariesDetailView.swift", "Sources/FeatureHomeCore/AllLibrariesProvider.swift", "Sources/FeatureHome/LibraryBrowseView.swift", "Sources/AppShelliOS/PlozziOSLibraryView.swift", "Sources/CoreUI/PlaybackSourceMenu.swift", "Sources/FeatureHome/DetailHeroView.swift", "Sources/AppShelliOS/PlozziOSHeroViews.swift"],
+      "finding": "Verified showing a hidden All Libraries shortcut before opening it on both platforms, combined accessible copies and TV-only letter navigation. Corrected the vague copy selector to More actions, then Server and Version where offered; Source replaces Version when external streaming-service versions exist. Both detail heroes construct this shared menu.",
+      "conditions": "Multiple browsable video libraries are needed; mobile has no constructed alphabet rail. Server and Version appear only for multiple choices; unavailable servers cannot be selected. Combined browsing does not transfer ownership or bypass access.",
+      "visual": "Separate platform procedures and exact bold menu names make the copy-selection path scannable. The concise shared procedure is clearer than a second diagram or a screenshot exposing library and server names."
     },
     "home-and-navigation": {
       "disposition": "correct",
       "task": "Choose Home content, keep older progress cards and arrange shortcuts.",
-      "sources": ["Sources/FeatureSettings/PreferenceDetailViews.swift", "Sources/FeatureSettings/HomeRowsSettingsView.swift", "Sources/FeatureSettings/NavigationLibrariesDetailView.swift", "Sources/CoreModels/ContinueWatchingPolicy.swift"],
-      "finding": "Separated Hide watched content, Hide or Reorder Navigation and Liquid Glass headings from actual controls. Added explicit hold/rename/hide/show/move behavior and retained no-age/card-count cutoff with bounded share-history storage.",
+      "sources": ["Sources/FeatureSettings/PreferenceDetailViews.swift", "Sources/FeatureSettings/HomeRowsSettingsView.swift", "Sources/FeatureSettings/NavigationLibrariesDetailView.swift", "Sources/CoreModels/ContinueWatchingPolicy.swift", "Sources/CoreUI/MediaRowSection.swift", "Sources/FeatureHome/HomeView.swift", "Sources/AppShelliOS/PlozziOSHomeView.swift"],
+      "finding": "Explained the Continue Watching Refreshing status before its existing failure/retry action, without promising immediate server or iCloud delivery. Retained genuine headings versus destinations, local shortcut scope, row presets and no age/card-count cutoff; trimmed redundant wording.",
       "conditions": "Per-profile Home preferences differ from local navigation; TV layouts, mobile compact More/scrolling strip and iOS 26 appearance conditions remain explicit.",
-      "visual": "Short sections and bold controls retain hierarchy without duplicating renderer navigation or adding decorative cards."
+      "visual": "The existing layout comparison table, short sections and bold controls remain. Refreshing and Refresh details are explained beside the row rather than shown in a private-media screenshot; reduced-motion rendering does not change the instructions."
     },
     "playback": {
-      "disposition": "keep",
+      "disposition": "correct",
       "task": "Use player controls, choose editions and manage autoplay/skipping.",
-      "sources": ["Sources/FeaturePlayback/PlayerControls.swift", "Sources/FeaturePlayback/PlayerOptionsPanel.swift", "Sources/FeatureHomeCore/PlaybackVersionChoiceModel.swift", "Sources/FeatureSettings/SkipMarkerSettingsControl.swift"],
-      "finding": "Retained actual TV/mobile menu locations, version-mode/series-memory distinctions, content-gated player tabs and the community-marker privacy explanation.",
+      "sources": ["Sources/FeaturePlayback/PlayerControls.swift", "Sources/FeaturePlayback/PlayerOptionsPanel.swift", "Sources/FeatureHomeCore/PlaybackVersionChoiceModel.swift", "Sources/FeatureSettings/SkipMarkerSettingsControl.swift", "Sources/FeaturePlayback/UpNextCardView.swift", "Sources/FeaturePlayback/CustomPlayerContainer.swift", "Sources/FeaturePlayback/PlayerViewModel.swift", "Sources/AppShelliOS/PlozziOSPlayerControlsOverlay.swift", "Sources/FeaturePlayback/PlayerControlsModel.swift"],
+      "finding": "Independently verified Up Next select/dismiss actions, Back/up on TV and Dismiss Up Next on mobile, including the distinction between cancelling the card/countdown and natural-end autoplay. Retained the correct shared-card ownership and autoplay labels. Replaced compressed mobile-tabs, resume and same-source-episode wording with usable instructions, preserving version memory, seeking, accessibility, source-gated tabs and marker privacy.",
       "conditions": "Engine/source capabilities still gate chapters, source changes and markers; missing markers are not a skip guarantee.",
-      "visual": "Existing remote/touch sections and task procedures remain clearer than a dense control-map image."
+      "visual": "Kept remote/touch branches and task headings, with the dismissal consequence immediately beside the action. The card uses a source-defined Up Next heading and mobile accessibility label; a dense control map or fabricated screenshot would not improve these short instructions."
     },
     "identify-songs": {
-      "disposition": "correct",
+      "disposition": "keep",
       "task": "Identify background music and open a matched song.",
       "sources": ["Sources/FeatureSettings/PreferenceDetailViews.swift", "Sources/FeaturePlayback/PlayerSongCard.swift", "Sources/AppShelliOS/PlozziOSPlayerControlsOverlay.swift"],
-      "finding": "Identify songs is under the Audio heading on Playback, not inside a separate Audio settings destination.",
+      "finding": "Kept Identify songs under Playback's Audio heading, then Info > matched song > Open song. Recognition, service search and a supplied Apple Music link remain separate from permission to play music.",
       "conditions": "Decoded-audio recognition needs an online supported route; native/offline/remote-bypass paths are excluded and Apple Music needs a supplied URL.",
       "visual": "Kept a short Info-card procedure and platform handoff explanation; no song artwork requested."
     },
     "disc-playback": {
-      "disposition": "correct",
+      "disposition": "keep",
       "task": "Choose ordinary video or an eligible disc menu.",
       "sources": ["Sources/FeatureSettings/PreferenceDetailViews.swift", "Sources/FeaturePlayback/DiscMenuPlayerContent.swift", "Sources/ProviderShare/ShareBluRayFolder.swift"],
-      "finding": "Disc playback is a picker under the Discs heading on Playback; preserved genuine disc action dialogs and video-list navigation.",
+      "finding": "Kept the Disc playback picker under the Discs heading, genuine menu/video alternatives and numbered-playlist selection. ShareBluRayFolder and DiscMenuPlayerContent support the prerequisites and recovery, not an ordinary server-file disc-menu promise.",
       "conditions": "Complete decrypted share folders and supported menu format are required; menu/video-list playback does not gain ordinary history, downloads or external handoff.",
       "visual": "Retained prerequisites before steps and separate TV/touch actions; no copyrighted disc-menu screenshot."
     },
@@ -142,47 +142,47 @@
       "disposition": "keep",
       "task": "Choose a default or one-time player without losing authorization/progress context.",
       "sources": ["Sources/FeatureSettings/ExternalPlayerSettingsView.swift", "Sources/AppRuntime/ExternalPlaybackRuntime.swift", "Sources/AppRuntime/ExternalPlaybackExecution.swift", "Sources/AppRuntime/ExternalPlaybackRelay.swift"],
-      "finding": "Advanced > External player is a genuine nested destination. Kept compatible provider/share routes, sensitive handoff data and validated return-progress behavior rather than inferring support from installation.",
+      "finding": "Kept the genuine Advanced > External player destination, installed/default versus one-time choice and custom-player limitations. Runtime/execution/relay evidence governs playable routes, exposed credentials and validated progress returns, not an app's installed status alone.",
       "conditions": "Device-local defaults, mobile continued-processing grants, eligible regular files and custom-player limits remain explicit.",
       "visual": "Platform/provider sections and the existing safety explanation are preferable to an app-logo collection."
     },
     "streaming-quality": {
-      "disposition": "correct",
+      "disposition": "keep",
       "task": "Choose network-specific quality and recover failed conversion.",
       "sources": ["Sources/AppShelliOS/PlozziOSStreamingQuality.swift", "Sources/AppShelliOS/PlozziOSSettingsView.swift", "Sources/FeaturePlayback/CurrentStreamDetailsSection.swift", "Sources/FeatureSettings/PlaybackReadAheadControl.swift"],
-      "finding": "Verified that Streaming quality is inline on Playback. Explicitly located its Advanced button within that section, distinct from Playback's separate Advanced destination for external players. Replaced abstract active-stream facts wording with an explanation of what is playing.",
+      "finding": "Kept Streaming quality inline on mobile Playback and its Advanced button distinct from the external-player destination. CurrentStreamDetailsSection explains the selected stream; PlaybackReadAheadControl confirms that buffers are shared locally rather than synced profile preferences.",
       "conditions": "Mobile streaming controls require compatible server conversion; buffers remain device-local across profiles and native-player limits remain explicit.",
       "visual": "Retained network-choice comparisons and focused recovery; no bitrate illustration would improve the action."
     },
     "video-picture": {
-      "disposition": "correct",
+      "disposition": "keep",
       "task": "Frame the video and choose supported upscaling.",
       "sources": ["Sources/FeatureSettings/DefaultVideoZoomControl.swift", "Sources/FeatureSettings/VideoUpscalingControl.swift", "Sources/FeaturePlayback/PlayerVideoZoom.swift"],
-      "finding": "Default player zoom is under Player on the Playback page, not another Player destination. Saved defaults and in-session choices remain distinct.",
+      "finding": "Kept Default player zoom under Playback's Player heading, with in-session Zoom/Zoom Mode separate. DefaultVideoZoomControl and PlayerVideoZoom distinguish platform defaults, movie/series memory and supported automatic cropping/upscaling.",
       "conditions": "Separate device-type defaults and profile movie/series memory remain; upscaling depends on route, hardware and display.",
       "visual": "Named framing choices and their consequences suffice without unverifiable before/after imagery."
     },
     "audio": {
-      "disposition": "keep",
+      "disposition": "correct",
       "task": "Choose tracks, improve quiet audio and correct lip sync.",
-      "sources": ["Sources/FeaturePlayback/PlayerAudioMenu.swift", "Sources/FeaturePlayback/SystemPlaybackAudio.swift", "Sources/CoreModels/LosslessAudioSettings.swift"],
-      "finding": "Retained device-shared output compatibility separately from profile language memory, tvOS-wide dialogue controls and per-stream boost/timing.",
-      "conditions": "Native/AirPlay/Multiview and live-buffer limitations stay at the affected action; track channels do not promise speaker output.",
-      "visual": "Task headings and an output-scope callout keep the reference readable without speaker-layout imagery."
+      "sources": ["Sources/FeaturePlayback/PlayerAudioMenu.swift", "Sources/FeaturePlayback/SystemPlaybackAudio.swift", "Sources/CoreModels/LosslessAudioSettings.swift", "Sources/CoreModels/PlaybackPreferencesStore.swift", "Sources/CoreModels/ProfileSettingsSnapshot.swift", "Sources/EnginePlozzigen/PlozzigenVideoEngine.swift", "Sources/AppShell/MainTabView.swift", "Sources/AppShell/PlaybackEngineComposition.swift", "Sources/AppShell/LiveTVShellDestination.swift", "Sources/AppShelliOS/PlozziOSPlayerView.swift", "Sources/AppShelliOS/PlozziOSPlaybackEngineComposition.swift", "Sources/AppShelliOS/PlozziOSLiveTVDestination.swift"],
+      "finding": "Corrected the stale claim that Volume Boost is unsaved and resets for each video/channel. PlaybackPreferencesStore saves the choice under the active profile namespace; both shells inject it into movie and live engines, which restore it when supported playback is ready. It defaults Off and is not in the transferable settings allow-list. Kept this profile-local preference separate from device-shared output compatibility, tvOS-wide dialogue controls and per-stream timing.",
+      "conditions": "Native/AirPlay/Multiview and live-buffer limitations stay at the affected action. Boost restoration remains capability-gated; a dropped audio pipeline can roll back the current boost without clearing the saved choice. Track channels do not promise speaker output.",
+      "visual": "The short persistence explanation sits directly after the boost procedure and compatibility limits, with Off styled as the actual control. Existing task headings and the system-output callout suffice; imagery would not explain saved scope better."
     },
     "subtitles": {
-      "disposition": "correct",
+      "disposition": "keep",
       "task": "Choose, style, combine and synchronize captions.",
       "sources": ["Sources/AppShelliOS/PlozziOSPlayerControlsOverlay.swift", "Sources/FeaturePlayback/SubtitlePreviewControls.swift", "Sources/FeaturePlayback/SubtitleStylePanel.swift"],
-      "finding": "Second Track and Appearance are sections in mobile Advanced…, not nested destinations. Subtitle Delay is the slider there. Verified Preview/Full screen describe the same TV action.",
+      "finding": "Kept mobile Advanced… with inline Second Track/Appearance and Subtitle Delay, versus TV Style/Sync/Download and the shared Preview/Full screen action. Actual panel wiring gates text styles, dual tracks and Live TV behavior rather than labels alone.",
       "conditions": "Text/image distinctions, native second-track delivery, Live TV exclusion, style matching and file-format overrides remain beside their actions.",
       "visual": "Separate task headings and exact control names avoid a switch inventory; actual caption previews are already provided by the app."
     },
     "music": {
-      "disposition": "correct",
+      "disposition": "keep",
       "task": "Find Music, play albums and manage the queue.",
       "sources": ["Sources/FeatureSettings/PreferenceDetailViews.swift", "Sources/FeatureMusic/MusicScreens.swift", "Sources/FeatureMusic/iOS/PlayerQueue.swift", "Sources/CoreUI/NowPlayingSession.swift"],
-      "finding": "Restoring Music now uses the inline list under Hide or Reorder Navigation rather than a nonexistent child screen.",
+      "finding": "Kept restoring Music through the inline navigation list, server-owned favorites, album/playlist playback and platform-specific queue controls. MusicScreens and mobile PlayerQueue preserve dock/full-player distinctions; NowPlayingSession is the real system-interface evidence.",
       "conditions": "Mobile Music and Subsonic remain beta/development-only; lyrics privacy, server-owned favorites and TV-only Last.fm are preserved.",
       "visual": "Platform branches explain dock/full-player and queue behavior without requiring account or album-cover screenshots."
     },
@@ -190,39 +190,39 @@
       "disposition": "keep",
       "task": "Add TV sources, start a channel and approve eligible playlists for children.",
       "sources": ["Sources/FeatureLiveTV/LiveTVSourcesView.swift", "Sources/FeatureAuth/IPTVSignInView.swift", "Sources/FeatureLiveTV/LiveTVSourceApprovalControl.swift", "Sources/AppRuntime/LiveTVSourcesRuntime.swift"],
-      "finding": "Retained provider/account versus standalone-playlist setup, guide-only operation, IPTV file locality, source migration and local whole-source approval.",
+      "finding": "Kept provider/account versus standalone-playlist setup, guide-only operation and local imported files. LiveTVSourcesRuntime and approval wiring distinguish migrating a source from granting whole-source Kids approval.",
       "conditions": "Kids approval does not apply to IPTV provider accounts or inspect programs; native Silo Live TV remains distinct from library channels.",
       "visual": "Setup procedures and authorization callouts place consequences before approval; another source-type diagram is unnecessary."
     },
     "library-channels": {
-      "disposition": "correct",
+      "disposition": "keep",
       "task": "Create or refresh scheduled channels from eligible libraries.",
       "sources": ["Sources/FeatureLiveTV/LibraryChannelEditorView.swift", "Sources/FeatureLiveTVCore/LibraryChannelService.swift", "Sources/ProviderSilo/SiloLibraryChannels.swift"],
-      "finding": "Retained automatic versus custom management, UI-ordered fields, complete-name rules, schedule preview/save and default-off completion reporting.",
+      "finding": "Kept automatic versus custom management, UI-ordered fields, complete-name rules and preview before saving. LibraryChannelService/Silo wiring governs usable media and schedules; completion reporting stays default-off and separate from resume progress.",
       "conditions": "Source permissions/runtime and eligible Silo delivery still gate scheduling; Allowed ratings is a list, not a maturity ceiling.",
-      "visual": "Nested the exact-rating/unrated-content warning within the rule-selection step so the five-step procedure remains continuous and the safety limitation stays at the action it affects. Rule examples need no fabricated guide grid."
+      "visual": "Retained the exact-rating/unrated-content warning within rule selection, keeping the procedure continuous and the limit beside the affected action. Rule examples need no fabricated guide grid."
     },
     "live-tv-channels": {
-      "disposition": "correct",
+      "disposition": "keep",
       "task": "Arrange channels, browse guide times, map listings and maintain guide data.",
       "sources": ["Sources/FeatureSettings/LiveTVSettingsView.swift", "Sources/FeatureLiveTV/LiveTVChannelOrganizationView.swift", "Sources/FeatureLiveTV/LiveTVGuideMappingView.swift", "Sources/FeatureLiveTV/LiveTVPrototypeView.swift", "Sources/FeatureLiveTV/LiveTVPrototypeBrowse.swift", "Sources/FeatureLiveTV/LiveTVPrototypeControls.swift"],
-      "finding": "Verified Clean channel names is under the Channel names heading, not a child page. Independent source tracing found a reader-task omission despite existing ledger controls: a program's held menu opens Guide time, whose Earlier/Later/Now actions return to the guide. Added that workflow and trimmed repeated wording without removing source recovery or Multiview limits.",
+      "finding": "Kept Clean channel names under its heading, held-program Guide time > Earlier/Later/Now, channel organization/mapping and scoped source recovery. Actual shared guide controls support the time-browsing workflow on both platforms, without recording or replaying programs.",
       "conditions": "The program context menu is wired through shared rows on Apple TV and iPhone/iPad. Earlier/Later change the base guide offset by two hours within a one-day-back/seven-day-forward range, clear horizontal offset and dismiss the sheet; Now requests the current time. Supplied listings still limit actual dates, and browsing does not record or replay. Foreground refresh, platform menus and source-scoped identity/mapping recovery remain explicit.",
-      "visual": "Added a discoverable Browse another time heading rather than a new toggle page or invented screenshot. Other headings and the Multiview choice list retain their roles; prose alone explains the three guide-time actions."
+      "visual": "Retained the discoverable Browse another time section and Multiview choices. Prose explains the three guide-time actions without a screenshot or a new toggle page."
     },
     "downloads": {
       "disposition": "correct",
       "task": "Prepare, confirm, use and remove an offline copy.",
-      "sources": ["Sources/AppShelliOS/PlozziOSDownloadSelectionSheet.swift", "Sources/AppShelliOS/PlozziOSDownloadsModel.swift", "Sources/AppShelliOS/PlozziOSDownloadActivity.swift", "App/PlozziOS/Info.plist"],
-      "finding": "Retained copy-specific selection, explicit Downloaded completion, multi-version episode review, Offline Mode and subtitle-only repair. Independently traced Downloads versus Season Requests: only Downloads starts a show/season download. Moved existing background-transfer guidance out of the removal section into Keep downloads moving, preserving optional continued processing, Finishing and cancellation limits.",
+      "sources": ["Sources/AppShelliOS/PlozziOSDownloadSelectionSheet.swift", "Sources/AppShelliOS/PlozziOSDownloadsModel.swift", "Sources/AppShelliOS/PlozziOSDownloadActivity.swift", "App/PlozziOS/Info.plist", "Sources/AppShelliOS/PlozziOSHeroViews.swift", "Sources/CoreUI/PlaybackSourceMenu.swift"],
+      "finding": "Made the optional copy choice actionable through More actions and the shared copy-selection procedure. Verified Downloaded completion, multi-version review, Offline Mode and subtitle-only repair. Downloads starts offline transfers; Season Requests does not. DownloadActivity and the iOS app declarations distinguish optional continued processing, Finishing, pause/cancellation and ownership checks.",
       "conditions": "iPhone/iPad only; optional iOS/iPadOS 26 processing, owning-profile authorization, network/storage policy and provider audio limits remain explicit.",
-      "visual": "The dedicated background-transfer heading makes completion and pause behavior discoverable before subtitle repair and deletion. The removal warning now ends its own task; no private-media or system-activity screenshot is needed."
+      "visual": "The background-transfer heading keeps completion and pause behavior discoverable before repair/deletion. The separate removal warning remains at its task; no private-media or system-activity screenshot is needed."
     },
     "appearance": {
-      "disposition": "correct",
+      "disposition": "keep",
       "task": "Choose theme, readable cards and interface language.",
       "sources": ["Sources/FeatureSettings/CardAppearanceControls.swift", "Sources/FeatureSettings/PreferenceDetailViews.swift", "Sources/AppShelliOS/PlozziOSSettingsView.swift"],
-      "finding": "Labels and Watch indicators are headings on Cards; corrected paths to actual controls and kept labels, counts and progress independent.",
+      "finding": "Kept Cards' Labels/Watch indicators as headings, with separate label, count and progress controls. Platform theme/icon locations and language choices remain actual destinations rather than inferred category-wide profile settings.",
       "conditions": "Theme/app-icon location differs on TV/mobile; device icon and density differ from profile card preferences and language from media tracks.",
       "visual": "UI-ordered card sections and platform labels retain hierarchy; no decorative theme gallery requested."
     },
@@ -230,7 +230,7 @@
       "disposition": "keep",
       "task": "Choose image sources and tune artwork for a particular view.",
       "sources": ["Sources/FeatureSettings/ArtworkSettingsControls.swift", "Sources/MetadataKit/ArtworkRouter.swift", "Sources/CoreUI/ArtworkEnvironment.swift"],
-      "finding": "Retained presets, Home/Libraries/Across the app order, language-aware online posters and fallbacks without promising translation of server artwork.",
+      "finding": "Kept preset tradeoffs and Home/Libraries/Across the app control order. ArtworkSettingsControls filters platform-specific views; ArtworkRouter and environment wiring support language-aware online art and fallback, not translation of server images.",
       "conditions": "Platform-specific rows, spoiler policy, provider availability and valid saved-download images retain their distinctions.",
       "visual": "Source tradeoffs and actual app previews suffice; fetching film posters would add rights and privacy concerns."
     },
@@ -238,7 +238,7 @@
       "disposition": "keep",
       "task": "Hide revealing artwork, descriptions or scores until appropriate.",
       "sources": ["Sources/CoreModels/SpoilerSettings.swift", "Sources/FeatureSettings/PreferenceDetailViews.swift", "Sources/AppShelliOS/PlozziOSSettingsView.swift"],
-      "finding": "Retained Screens & Navigation > All screens entry and separate Continue Watching display controls; presentation does not change history or restrict access.",
+      "finding": "Kept Screens & Navigation > All screens and separate Continue Watching artwork choices. SpoilerSettings and actual card/detail use distinguish hiding/blur/reveal presentation from history changes or content authorization.",
       "conditions": "Watched-state and available artwork govern results; library ownership does not imply a watched title.",
       "visual": "Short focused sections explain protection without showing spoiler-bearing comparison images."
     },
@@ -246,87 +246,87 @@
       "disposition": "keep",
       "task": "Schedule or temporarily override dimming and tint.",
       "sources": ["Sources/FeatureSettings/NightShiftDetailView.swift", "Sources/AppShelliOS/PlozziOSSettingsView.swift"],
-      "finding": "Retained the reachable Circadian Mode destination, automatic/custom schedule, live playback scope and manual override behavior.",
+      "finding": "Kept Appearance's Circadian Mode destination, TV Off/Auto/Manual/Always On choices and conditional Location/time/Fade controls. The shared model and root overlay distinguish app-only warmth/dimming, previews and temporary overrides from system display settings.",
       "conditions": "Appearance changes are not a promise of changed source HDR encoding or device calibration.",
       "visual": "Mode choices and a schedule procedure are sufficient; unmeasured color-comparison imagery would mislead."
     },
     "metadata-and-ratings": {
-      "disposition": "correct",
+      "disposition": "keep",
       "task": "Choose metadata sources, save a token and diagnose mismatches.",
       "sources": ["Sources/FeatureSettings/MetadataSettingsDetailView.swift", "Sources/AppShelliOS/PlozziOSMetadataSettingsView.swift", "Sources/ProviderJellyfin/JellyfinServerRatings.swift"],
-      "finding": "Saving the optional TMDB token completes its procedure; Verify Key is a separate optional test, not a required save step. Retained shared-device provider scope and cached Jellyfin plugin ratings.",
+      "finding": "Kept saving the optional TMDB token as the completed task and Verify Key as optional testing. MetadataSettingsDetailView supplies provider order/enablement and diagnostics; JellyfinServerRatings preserves plugin-provided cached ratings and provider/account distinctions.",
       "conditions": "Non-Kids access, viewing-account Plex guidance rights, plugin/server distinctions and cache-eviction consequences remain explicit.",
       "visual": "The shorter save procedure separates completion from testing; no token-field screenshot is appropriate."
     },
     "apple-tv-profiles": {
-      "disposition": "correct",
+      "disposition": "keep",
       "task": "Remember the right profile for each Apple TV user.",
       "sources": ["Sources/AppShell/SystemProfileBridge.swift", "Sources/AppRuntime/AutomaticSignInStore.swift", "Sources/AppShell/ProfileFlowModel.swift", "Sources/CoreModels/ProfileReturnPolicy.swift"],
-      "finding": "Separated remembered selection from opt-in trusted startup access. The switch is once per Apple TV user, not per Plozz profile; turning it off need not show a picker for one unlocked profile.",
+      "finding": "Kept remembered selection distinct from opt-in trusted startup access. SystemProfileBridge/AutomaticSignInStore and the current-user entitlement support one local choice per Apple TV system user; the off/one-unlocked-profile branch does not always show a picker.",
       "conditions": "Preserved shared roster/sign-ins, manual authorization, changed-trust checks, prior-online offline PIN proof and playback-exempt browsing return policy.",
       "visual": "Verified the approved apple-tv-profiles diagram's example pairs, shared roster/sign-ins and nonpermanent-selection caption against both required sources. No new asset needed."
     },
     "profiles-and-locks": {
-      "disposition": "correct",
+      "disposition": "keep",
       "task": "Switch viewers, edit profiles and choose the intended server identity.",
       "sources": ["Sources/FeatureProfiles/ProfileActionsList.swift", "Sources/AppRuntime/AutomaticSignInStore.swift", "Sources/FeatureSettings/ProfileSourcesView.swift", "Sources/CoreModels/ProfileServerIdentityPrompts.swift"],
-      "finding": "Verified shared local automatic-sign-in scope and the sole-unlocked-profile exception. Independent review replaced the numbered Plex and Jellyfin/Emby sequence with alternatives after the shared Sources entry step: Watching as opens Plex users but is a readout for Jellyfin/Emby. No unsupported reset of a declined Plex list is instructed.",
+      "finding": "Kept switching versus editing, local automatic-sign-in scope and the single-unlocked-profile exception. ProfileSourcesView confirms Watching as opens Plex users but is a readout for Jellyfin/Emby; the guide keeps these as alternatives without an unsupported decline reset.",
       "conditions": "Plozz locks, Plex PINs, parental authorization and adding an existing server identity remain distinct; no wired forgotten-PIN reset is promised.",
       "visual": "Provider alternatives are an unordered list rather than a misleading multi-provider procedure. Switching, management and locks retain separate sections and the parental guide link; no profile-photo asset is needed."
     },
     "parental-controls": {
-      "disposition": "correct",
+      "disposition": "keep",
       "task": "Prepare suitable sources, enable Kids Profile and inspect the child's actual view.",
       "sources": ["Sources/FeatureProfiles/ProfileActionsList.swift", "Sources/CoreUI/ProfileLockCopy.swift", "Sources/AppShelliOS/PlozziOSProfileSettingsView.swift", "Sources/FeatureLiveTV/LiveTVSourceApprovalControl.swift"],
-      "finding": "Named the Turn On Kids Profile confirmation and explicitly switch into the child profile before inspecting Sources: opening its editor does not activate it.",
+      "finding": "Kept Turn On Kids Profile confirmation and switching into the child's profile before checking Sources. Profile actions/locks and source-approval wiring support parental authorization, not a universal age filter or activation merely by opening an editor.",
       "conditions": "Preserved source/Seerr setup before restrictions, household PIN versus entry locks, IPTV-account exceptions and whole-source local playlist approval.",
       "visual": "A short procedure and important access-limit callout make safety decisions visible; a child-account screenshot is unnecessary."
     },
     "profiles-and-sync": {
-      "disposition": "correct",
+      "disposition": "keep",
       "task": "Restore a setup, decide credential sharing and pair another device.",
       "sources": ["Sources/AppShelliOS/PlozziOSSyncSetupSettingsView.swift", "Sources/AppRuntime/ProviderCredentialSync.swift", "Sources/FeatureSyncSetup/SyncSetupService.swift", "Sources/FeatureSyncSetup/SyncSetupCoordinator.swift"],
-      "finding": "Verified This Device is a mobile section heading, not a destination before Set Up From Another Device. Recast nearby pairing as a receiver-first procedure, then sender selection, code/scan alternatives and verification; same-iCloud pairing remains conditional, not a prerequisite for explicit transfer. Preserved distinct cloud, nearby, history and tracker workflows.",
+      "finding": "Kept This Device as a mobile heading and nearby setup receiver-first, followed by sender selection and code/scan verification. Credential sync, restoration and nearby setup preserve distinct sign-in permissions and authorization; iCloud, server history and tracker reporting are not conflated.",
       "conditions": "Verified encrypted credential publication/ownership, local authorization, Silo and Seerr-session exclusions, Local Network/Camera conditions and destructive reset effects.",
       "visual": "Numbered receiver/sender steps clarify which device to use without a new diagram. Camera permission and matching-code verification remain beside their actions; the erase warning remains separate. Never illustrate with real pairing codes."
     },
     "trackers": {
-      "disposition": "correct",
+      "disposition": "keep",
       "task": "Connect or pause a tracker and optionally bring history into selected shares.",
       "sources": ["Sources/FeatureSettings/IntegrationsDetailView.swift", "Sources/FeatureSettings/TrackerHistorySyncSettingsView.swift", "Sources/FeatureSettings/PublicMetaDBSettingsContent.swift", "Sources/PublicMetaDBService/PublicMetaDBService.swift"],
-      "finding": "Separated AniList/MyAnimeList's Apple TV return-code requirement from the universal connection steps, which now end with confirming the account. Retained outgoing reporting versus explicit experimental incoming-share permission. Production account-tool construction and callers do not expose bulk history/list-management/export views, so no guides were manufactured for them.",
+      "finding": "Kept service-specific return codes outside the shared connection procedure. TrackerHistorySyncSettingsView distinguishes automatic outgoing reporting from explicit experimental incoming-share permission, local activation and obsolete grants; unconstructed bulk account-tool screens remain omissions.",
       "conditions": "TV-only Last.fm, configured WeTrakr, mobile PublicMetaDB key entry, share-only incoming history and device-local activation remain explicit.",
       "visual": "The shared procedure no longer visually makes service-specific code entry mandatory for every tracker. Service comparisons and recovery headings suffice without an unapproved tracker-logo grid."
     },
     "media-requests": {
-      "disposition": "correct",
+      "disposition": "keep",
       "task": "Connect the intended Seerr account and request a missing title.",
       "sources": ["Sources/FeatureSettings/SeerConnectionsView.swift", "Sources/FeatureSettings/SeerSignInForm.swift", "Sources/SeerService/SeerService.swift", "Sources/AppShelliOS/PlozziOSItemDetailView.swift"],
-      "finding": "Added the missing mobile Retry Seasons recovery action: after a failed season-status check, the toolbar button opens Requests, whose presentation triggers another check. Kept this distinct from submitting a request or starting an offline download. Retained account/API-key alternatives, request routing and explicit reauthentication.",
+      "finding": "Kept account/API-key alternatives, profile request routing and restricted-account safeguards. Mobile Retry Seasons opens Requests and triggers another eligible status check, not a new request or download; it is already documented beside season-request recovery.",
       "conditions": "Retry Seasons is conditional on a failed check in the eligible series-request toolbar, not a permanent button or a retry of a declined request. Profile binding, restricted request identities, administrator protection, session nonportability and external service access remain explicit.",
       "visual": "Placed the brief recovery explanation immediately after the season-request procedure, using the existing bold control styling. No extra callout or image is needed; a screenshot would expose account or viewing details without explaining the state better."
     },
     "platform-controls": {
-      "disposition": "correct",
+      "disposition": "keep",
       "task": "Use platform playback controls and launch authorized media from Top Shelf.",
       "sources": ["Sources/FeatureSettings/PreferenceDetailViews.swift", "Sources/FeatureSettings/SettingsView.swift", "Sources/TopShelfKit/TopShelfContentBuilder.swift", "Sources/TopShelfKit/TopShelfStore.swift", "TopShelf/ContentProvider.swift", "TopShelf/TopShelf.entitlements"],
-      "finding": "Seeking and Video are Playback headings. The real TV path is Settings > Top Shelf, grouped under Manage Plozz. OS carousel captions are not guessed. Current-user entitlements, partitioned storage and authorization checks support the guide's separate Apple TV user snapshots despite stale helper text in TopShelfSettingsView.",
+      "finding": "Kept Seeking/Video as Playback headings and Settings > Top Shelf under Manage Plozz. Current-user app/extension entitlements, partitioned Home snapshots and authorization checks govern the carousel; variable OS action captions remain described by their verified play/details actions.",
       "conditions": "Preserved motion/orientation conditions, AirPlay/PiP route limits, device-shared buffers and current-system-user authorized Home snapshots.",
       "visual": "Existing playback glossary rendering, platform sections and inline limits remain useful; a Top Shelf image would expose media without improving the verified action."
     },
     "feedback-and-bugs": {
-      "disposition": "correct",
+      "disposition": "keep",
       "task": "Report a reproducible problem and share diagnostics deliberately.",
       "sources": ["Sources/FeatureSettings/HelpDiagnosticsDetailView.swift", "Sources/AppShelliOS/PlozziOSDiagnosticsSettingsView.swift", "Sources/FeatureSettings/SendDiagnosticsCard.swift", "Sources/FeatureSettings/AppLanguagePicker.swift", "Sources/AppShelliOS/PlozziOSSettingsView.swift"],
-      "finding": "Report a Problem is a section within Help & Diagnostics, not a destination. Corrected translation feedback to Apple TV's Language picker; selecting a language explicitly supplies the report language, including English. The mobile shell instantiates a different picker without this action. Explicitly scoped Copy code and Create bug report on GitHub to mobile, retaining consent, message privacy and confirmed delivery.",
+      "finding": "Kept Report a Problem as a Help & Diagnostics section, Apple TV translation feedback in its actual Language picker and mobile Copy code/GitHub-report actions. Diagnostics consent, manual-message privacy and confirmed delivery remain distinct.",
       "conditions": "Device-local consent and configured reporting gate uploads. Apple TV translation feedback shows a QR code; mobile readers can report translations through GitHub, separately from Help & Diagnostics email.",
       "visual": "Named Discord/GitHub links retain approved marks and service-option layout; no additional icons or screenshots needed."
     },
     "troubleshooting": {
-      "disposition": "correct",
+      "disposition": "keep",
       "task": "Try narrow recovery before deleting a source or resetting sync.",
       "sources": ["Sources/FeatureAuth/AccountRecoveryScreen.swift", "Sources/FeatureSettings/HelpDiagnosticsDetailView.swift", "Sources/AppShelliOS/PlozziOSDiagnosticsSettingsView.swift"],
-      "finding": "Verified that the reporting path stops at Help & Diagnostics and locates Report a Problem as a section. Independent review separated Jellyfin, Silo and Plex Home recovery into alternatives rather than consecutive numbered steps, retaining the shared address check and safer reauthentication advice.",
+      "finding": "Kept narrow address/reauthentication checks, provider-specific Jellyfin/Silo/Plex Home alternatives and Report a Problem under Help & Diagnostics. The guide does not require unrelated provider steps or treat diagnostic viewing as upload consent.",
       "conditions": "Mobile exports and TV onscreen details differ; diagnostic viewing does not itself require upload consent.",
       "visual": "Symptom headings and provider alternatives make the relevant recovery action easier to scan without implying that every provider must be repaired. A decorative troubleshooting flowchart would duplicate the text."
     }
@@ -450,9 +450,11 @@
         "Sources/FeatureSettings/ProfileSourcesView.swift",
         "Sources/AppShelliOS/PlozziOSServerSettingsViews.swift",
         "Sources/FeatureHomeCore/AggregatedLibraryQuery.swift",
-        "Sources/FeatureHomeCore/LibraryQuerySession.swift"
+        "Sources/FeatureHomeCore/LibraryQuerySession.swift",
+        "Sources/CoreUI/PlaybackSourceMenu.swift",
+        "Sources/AppShelliOS/PlozziOSHeroViews.swift"
       ],
-      "answer": "All Libraries pages enabled non-music libraries across accounts on Apple TV, iPhone and iPad, preserving original-server ownership and merging matching identities where possible. More than one browsable library is required for its shortcut. All TV layouts support eligible shortcuts; mobile library shortcuts start hidden. Open Settings > Screens & Navigation > App navigation; under the nonselectable Hide or Reorder Navigation heading, hold All Libraries and choose Show, then open it from navigation. Compact native tabs can put it under More; the opaque bottom strip instead scrolls sideways. Individual mobile libraries can be shown there too; hiding shortcuts does not disable content. Choose an accessible copy through the title's server/version selector, in TV's header More actions when offered. Combined Home rows remain independent. Enable desired libraries within their connections under Settings > Sources before arranging shortcuts; this is separate from Screens & Navigation > Libraries styling. Partial inventory/facet failures can preserve reachable sources, and an unpublished query can rebuild without unreachable sources; this is not a guarantee of complete results or an empty result for a failed source. Reconnect and reopen All Libraries for recovered titles; published-page failures retain their retry paths."
+      "answer": "All Libraries pages enabled non-music libraries across accounts on Apple TV, iPhone and iPad, preserving original-server ownership and merging matching identities where possible. More than one browsable library is required for its shortcut. All TV layouts support eligible shortcuts; mobile library shortcuts start hidden. Open Settings > Screens & Navigation > App navigation; under the nonselectable Hide or Reorder Navigation heading, hold All Libraries and choose Show, then open it from navigation. Compact native tabs can put it under More; the opaque bottom strip instead scrolls sideways. Individual mobile libraries can be shown there too; hiding shortcuts does not disable content. On both platforms, open the title's ellipsis More actions menu. Server chooses among multiple servers; Version chooses among multiple files, and becomes Source when external streaming-service versions are included. Unavailable servers are disabled and copies still require profile access. Combined Home rows remain independent. Enable desired libraries within their connections under Settings > Sources before arranging shortcuts; this is separate from Screens & Navigation > Libraries styling. Partial inventory/facet failures can preserve reachable sources, and an unpublished query can rebuild without unreachable sources; this is not a guarantee of complete results or an empty result for a failed source. Reconnect and reopen All Libraries for recovered titles; published-page failures retain their retry paths."
     },
     "continue-watching-retention": {
       "documents": [
@@ -661,6 +663,10 @@
     "cross-server-history": {
       "documents": [
         {
+          "slug": "library",
+          "anchor": "save-titles-and-manage-history"
+        },
+        {
           "slug": "profiles-and-sync",
           "anchor": "keep-watch-history-separate"
         },
@@ -681,9 +687,10 @@
         "Sources/AppShelliOS/PlozziOSTrackerSettingsView.swift",
         "Sources/FeatureSettings/TrackerHistorySyncSettingsView.swift",
         "Sources/CoreModels/TrackerHistorySyncController.swift",
-        "Sources/AppRuntime/AccountsProvidersModel.swift"
+        "Sources/AppRuntime/AccountsProvidersModel.swift",
+        "Sources/AppRuntime/MediaItemActionCoordinator.swift"
       ],
-      "answer": "Settings > Trackers > Sync across servers defaults on and propagates watched-state/resume updates to matching accessible copies. Apple TV places it under Watch status and disables it below two servers; mobile places it first on Trackers, not Playback. Turning it off keeps changes on the originating source. This is separate from iCloud configuration/profile sync, outgoing tracker reporting and optional experimental 2-way sync: incoming tracker history can update only explicitly selected media shares in Plozz, never Plex/Emby/Silo/Jellyfin history. Tracker activation and incoming-sync permission are device-local; source identities and authorization still govern delivery."
+      "answer": "Settings > Trackers > Sync across servers defaults on and propagates watched-state/resume updates to matching accessible copies. Apple TV places it under Watch status and disables it below two servers; mobile places it first on Trackers, not Playback. Turning it off keeps changes on the originating source. Mark as Unwatched resets saved position/progress; it is not a preserve-position dismissal. Supported Remove from Continue Watching can preserve resume and does not mark watched or remove Watchlist entries. This is separate from iCloud configuration/profile sync, outgoing tracker reporting and optional experimental 2-way sync: incoming tracker history can update only explicitly selected media shares in Plozz, never Plex/Emby/Silo/Jellyfin history. Tracker activation and incoming-sync permission are device-local; source identities and authorization still govern delivery."
     },
     "version-selection": {
       "documents": [
@@ -1363,6 +1370,10 @@
         },
         {
           "slug": "playback",
+          "anchor": "autoplay-and-skipping"
+        },
+        {
+          "slug": "playback",
           "anchor": "keep-controls-visible"
         },
         {
@@ -1441,7 +1452,7 @@
         "Sources/FeaturePlayback/PlayerControls.swift",
         "Sources/FeaturePlayback/PlayerOptionsPanel.swift",
         "Sources/FeatureHomeCore/PlaybackVersionChoiceModel.swift",
-        "Sources/FeatureSettings/PlayerTabSettingsControls.swift",
+        "Sources/FeaturePlayback/UpNextCardView.swift",
         "Sources/CoreUI/PlaybackResumePrompt.swift",
         "Sources/FeatureSettings/PreferenceDetailViews.swift",
         "Sources/AppShelliOS/PlozziOSPlayerControlsOverlay.swift",
@@ -1459,7 +1470,7 @@
         "Sources/CoreModels/VideoUpscaling.swift",
         "Sources/EnginePlozzigen/PlozzigenVideoEngine.swift"
       ],
-      "summary": "Use remote/mobile controls and same-account versions with Ask every time, Choose automatically or Use first from server; the third mode preserves server order and ignores independent series memory. Ask to resume or start over is a separate opt-in control: Resume shows remaining time and Start Over full runtime when known, independently of resume rewind. The shared prompt is wired through TV and mobile hosts without dropping the pending request. Keep autoplay, Up Next, marker/category rules and community privacy limits. Player tabs orders default-on Chapters, Cast, Episodes, Playlist and Continue Watching per profile, still requiring available content; Info is retained. Continue Watching uses loaded Home progress, excludes the current title and same-source show episodes, and switches to the selected authorized source/version and position. Song recognition defaults on per profile, uses Shazam and decoded playback audio rather than the microphone, and needs internet and a supported route; Offline Mode, native playback and remote bypass cannot supply it. Every match card opens Open song with Spotify search, conditional Apple Music, YouTube Music, Amazon Music, Deezer and TIDAL searches. TV universal-link failure shows a phone QR code; mobile opens an app/browser. The focused song guide distinguishes recognition from service access and library music. Chapters needs usable source/file chapters; images are optional and cast-page navigation ends playback. Eligible videos use a per-platform saved default, initially Normal; Auto-crop black bars is opt-in; explicit zoom choices persist per profile for a movie or series and can follow strongly matched copies across servers. Live channel changes restore that platform default with no per-channel memory; sampling still requires supported local playback, not AirPlay/PiP. The external-player reference explains compatible original/converted streams from supported servers, eligible on-demand IPTV and share routes, mobile quality limits, token/password sharing, fallback and authorized progress returns. Mobile share relay requires a real OS continued-processing grant and stops on foreground return, cancellation/expiry or authorization changes. Network-share BDMV folders add profile-level Disc playback and a held detail play-button alternative. HDMV menus use directions/select and explicit return/close actions, Retry and region recovery; production does not support BD-J menus. Disc videos lists dynamic numbered playlists with durations/chapters, starts selected entries at zero, and invalidates after source changes. Menu/selected-playlist playback suppresses title progress, history, trackers, skipping and autoplay; Play video restores ordinary viewing. Held Play in is one-time, not a new default."
+      "summary": "Use remote/mobile controls and same-account versions with Ask every time, Choose automatically or Use first from server; the third mode preserves server order and ignores independent series memory. Ask to resume or start over is a separate opt-in control: Resume shows remaining time and Start Over full runtime when known, independently of resume rewind. The shared prompt is wired through TV and mobile hosts without dropping the pending request. Selecting Up Next starts the queued episode; Back/up dismisses the TV card and Dismiss Up Next closes the mobile card. Dismissal cancels the card/countdown, not natural-end autoplay. Autoplay next episode and Autoplay next playlist item default on independently of Show Up Next card; retain marker/category rules and community privacy limits. Player tabs orders default-on Chapters, Cast, Episodes, Playlist and Continue Watching per profile, still requiring available content; Info is retained. Continue Watching uses loaded Home progress, excludes the current title and same-source show episodes, and switches to the selected authorized source/version and position. Song recognition defaults on per profile, uses Shazam and decoded playback audio rather than the microphone, and needs internet and a supported route; Offline Mode, native playback and remote bypass cannot supply it. Every match card opens Open song with Spotify search, conditional Apple Music, YouTube Music, Amazon Music, Deezer and TIDAL searches. TV universal-link failure shows a phone QR code; mobile opens an app/browser. The focused song guide distinguishes recognition from service access and library music. Chapters needs usable source/file chapters; images are optional and cast-page navigation ends playback. Eligible videos use a per-platform saved default, initially Normal; Auto-crop black bars is opt-in; explicit zoom choices persist per profile for a movie or series and can follow strongly matched copies across servers. Live channel changes restore that platform default with no per-channel memory; sampling still requires supported local playback, not AirPlay/PiP. The external-player reference explains compatible original/converted streams from supported servers, eligible on-demand IPTV and share routes, mobile quality limits, token/password sharing, fallback and authorized progress returns. Mobile share relay requires a real OS continued-processing grant and stops on foreground return, cancellation/expiry or authorization changes. Network-share BDMV folders add profile-level Disc playback and a held detail play-button alternative. HDMV menus use directions/select and explicit return/close actions, Retry and region recovery; production does not support BD-J menus. Disc videos lists dynamic numbered playlists with durations/chapters, starts selected entries at zero, and invalidates after source changes. Menu/selected-playlist playback suppresses title progress, history, trackers, skipping and autoplay; Play video restores ordinary viewing. Held Play in is one-time, not a new default."
     },
     "quality": {
       "documents": [
@@ -1549,21 +1560,21 @@
         "Sources/FeatureSettings/ThemeMusicVolumeControl.swift",
         "Sources/FeatureHomeCore/ThemeMusicController.swift",
         "Sources/AppShelliOS/PlozziOSPlayerControlsOverlay.swift",
-        "Sources/FeaturePlayback/NativeVideoEngine.swift",
         "Sources/AppShelliOS/PlozziOSHeroViews.swift",
         "Sources/EnginePlozzigen/PlozzigenVideoEngine.swift",
+        "Sources/CoreModels/PlaybackPreferencesStore.swift",
+        "Sources/CoreModels/ProfileSettingsSnapshot.swift",
+        "Sources/AppShell/LiveTVShellDestination.swift",
+        "Sources/AppShelliOS/PlozziOSPlayerView.swift",
         "Sources/CoreModels/PlaybackSettings.swift",
         "Sources/FeaturePlayback/SeriesTrackMemory.swift",
         "Sources/FeatureSettings/LosslessAudioControl.swift",
-        "Sources/CoreModels/HeroBackgroundSettings.swift",
-        "Sources/FeatureSettings/HeroSettingsControls.swift",
         "Sources/FeaturePlayback/PlayerAudioSyncAdjustment.swift",
         "Sources/FeaturePlayback/PlayerMoreMenu.swift",
         "Sources/FeaturePlayback/SubtitleDownloadPanel.swift",
-        "Sources/FeaturePlayback/TrackMenuBuilder.swift",
         "Sources/CoreModels/SeriesTrackPreference.swift"
       ],
-      "summary": "Select tracks/language. A movie remembers a chosen exact track only for the same unchanged file copy and compatible track metadata; cross-copy/server reuse retains language, not an exact commentary track. Remember audio language per series controls show-language memory across episodes and strongly matched servers; it does not preserve an exact track, codec or mix. Volume Boost raises the whole mix for supported seekable/reloadable AetherEngine video and single-channel Live TV, not dialogue alone. TV Audio uses a left/right row; mobile Audio uses Off/percentage choices before Audio Sync…. The values add 25%-300% signal amplitude, not device volume or guaranteed perceived loudness. Software decoded audio and eligible loopback audio support it; any E-AC-3 track excludes loopback boost, and native/remote-bypass, audio-only and shared-audio-session playback omit it. Changes can rebuild around the playhead; new output loads/stops reset Off rather than saving a profile setting. Playback > Audio exposes default-on Prefer lossless audio in both shells. Turning it off requests AetherEngine's compressed surround-compatible output, useful for regular HDMI ARC. The adapter samples it for on-demand/live loads, not native-engine or external-app playback; reopen video/retune after changes. Actual output depends on source/equipment. It is shared across Plozz profiles on this device and excluded from sync/transfer. The same Audio page includes profile-owned, default-on Identify songs. Its reader task is answered in playback's song-identification section and linked from Audio: ShazamKit consumes played audio, never the microphone, and needs internet, Offline Mode off and a decoded-audio-capable route. A match appears with Info; an Apple Music URL is optional and requires that service's access. Explain capability-gated AetherEngine Audio Sync, its TV/mobile paths, positive-later/negative-earlier sign, Reset, ±10-second video and ±2-second live ranges, per-stream reset and possible seek/reload interruptions; retain opt-in mobile Background Audio/data use, and output-gated TV Reduce Loud Sounds/Enhance Dialogue with system-wide scope and Settings recovery. Screens & Navigation > Movie & show details > Trailers & music > Details > Detail background > Theme music plays through the shared controller on Apple TV, iPhone and iPad. Theme music volume is 0%-100%; adjusting it can preview automatically and Play preview/Stop preview provide explicit control. Preview resolution checks authorized Home titles, then can use a generated sample if none supplies a theme; a preview is not universal title availability. Leaving the page stops the preview. Detail music fades in/out, pauses outside the app, and yields to trailers/full playback. The mobile detail speaker button toggles Mute theme music/Unmute theme music only during active detail playback; session mute changes neither saved volume nor Settings previews and resets on leaving that detail. Off selects static detail art independently of Home trailers and video tracks. Trailer-source Off does not disable theme music; Home autoplay and video tracks are independent. The Select a language or track section explains original track names, conditional Commentary and Audio Description choices, and source-format labels versus actual speaker output."
+      "summary": "Select tracks/language. A movie remembers a chosen exact track only for the same unchanged file copy and compatible track metadata; cross-copy/server reuse retains language, not an exact commentary track. Remember audio language per series controls show-language memory across episodes and strongly matched servers; it does not preserve an exact track, codec or mix. Volume Boost raises the whole mix for supported seekable/reloadable AetherEngine video and single-channel Live TV, not dialogue alone. TV Audio uses a left/right row; mobile Audio uses Off/percentage choices before Audio Sync…. The values add 25%-300% signal amplitude, not device volume or guaranteed perceived loudness. Software decoded audio and eligible loopback audio support it; any E-AC-3 track excludes loopback boost, and native/remote-bypass, audio-only and shared-audio-session playback omit it. Changes can rebuild around the playhead. Boost defaults Off, but PlaybackPreferencesStore saves changes per profile on this device; both movie and live shell factories inject that store. Internal output-load/stop resets do not clear the preference, which restores once supported playback is ready. A dropped audio pipeline can roll back the current boost without clearing its saved value. The boost key is absent from ProfileSettingsTransfer's allow-list, so it does not sync or transfer. Playback > Audio exposes default-on Prefer lossless audio in both shells. Turning it off requests AetherEngine's compressed surround-compatible output, useful for regular HDMI ARC. The adapter samples it for on-demand/live loads, not native-engine or external-app playback; reopen video/retune after changes. Actual output depends on source/equipment. It is shared across Plozz profiles on this device and excluded from sync/transfer. The same Audio page includes profile-owned, default-on Identify songs. Its reader task is answered in playback's song-identification section and linked from Audio: ShazamKit consumes played audio, never the microphone, and needs internet, Offline Mode off and a decoded-audio-capable route. A match appears with Info; an Apple Music URL is optional and requires that service's access. Explain capability-gated AetherEngine Audio Sync, its TV/mobile paths, positive-later/negative-earlier sign, Reset, ±10-second video and ±2-second live ranges, per-stream reset and possible seek/reload interruptions; retain opt-in mobile Background Audio/data use, and output-gated TV Reduce Loud Sounds/Enhance Dialogue with system-wide scope and Settings recovery. Screens & Navigation > Movie & show details > Trailers & music > Details > Detail background > Theme music plays through the shared controller on Apple TV, iPhone and iPad. Theme music volume is 0%-100%; adjusting it can preview automatically and Play preview/Stop preview provide explicit control. Preview resolution checks authorized Home titles, then can use a generated sample if none supplies a theme; a preview is not universal title availability. Leaving the page stops the preview. Detail music fades in/out, pauses outside the app, and yields to trailers/full playback. The mobile detail speaker button toggles Mute theme music/Unmute theme music only during active detail playback; session mute changes neither saved volume nor Settings previews and resets on leaving that detail. Off selects static detail art independently of Home trailers and video tracks. Trailer-source Off does not disable theme music; Home autoplay and video tracks are independent. The Select a language or track section explains original track names, conditional Commentary and Audio Description choices, and source-format labels versus actual speaker output."
     },
     "subtitles": {
       "documents": [
@@ -9211,6 +9222,10 @@
     "Sources/AppShelliOS/PlozziOSPlayerControlsOverlay.swift": {
       "sources": [
         "Sources/AppShelliOS/PlozziOSPlayerControlsOverlay.swift",
+        "Sources/CoreModels/PlaybackPreferencesStore.swift",
+        "Sources/CoreModels/ProfileSettingsSnapshot.swift",
+        "Sources/AppShelliOS/PlozziOSPlayerView.swift",
+        "Sources/AppShelliOS/PlozziOSPlaybackEngineComposition.swift",
         "Sources/FeaturePlayback/VideoEngine.swift",
         "Sources/CoreModels/RemoteSubtitleContext.swift",
         "Sources/FeaturePlayback/RemoteSubtitleAcquisition.swift",
@@ -9249,7 +9264,7 @@
       ],
       "navigation": "Tap the playing mobile video; portrait consolidates options, while landscape separates menus.",
       "experience": "Seek, choose audio/subtitles, adjust supported speed/zoom, or open advanced subtitle and track options. The numeric buttons beside the timeline have accessibility labels Elapsed time and Remaining time; tapping either toggles Current time and Estimated end time outside scrubbing. This resets when controls hide; valid duration and speed are needed for the estimate. Shared lower cards appear in Info, Chapters, Cast, Episodes, Playlist, Continue Watching order, gated by profile toggles and usable content. Continue Watching saves outgoing progress and resumes the chosen Home title on its own source. A matched Info song card opens the shared Open song chooser for service searches or a supplied Apple Music song link; PlayerSongCard inventories its controls and mobile app/browser behavior. Valid skip markers segment the timeline visually without changing seeking; unreadable short sections can be omitted. AirPlay/Picture in Picture replace the local picture with a noninteractive destination message. Returning after UIApplication.didEnterBackgroundNotification stops an active PiP window and restores the mounted player; brief inactive interruptions and PiP started without leaving Plozz do not invoke that return rule.",
-      "conditions": "iPhone/iPad. Portrait Playback options orders Subtitles, Audio, Playback Speed, Quality, Zoom, Version, Upscaling and applicable disc actions. Landscape separates Audio, Subtitles and speed; Playback settings holds the remainder. No Video submenu or movie Multiview is wired. Each entry needs tracks, engine capability or provider support. Audio includes capability-gated Volume Boost percentages before Audio Sync…; boost needs seekable, reloadable AetherEngine video, decoded software audio or eligible loopback audio without any E-AC-3 track. Native/remote-bypass, audio-only and shared-audio-session playback omit it. It starts Off and resets on a new output load or stop. Audio Sync… requires adjustable delay and offers Audio Delay/Reset in 0.01-second steps within ±10 seconds. Quality presets apply immediately; Advanced… opens its sheet. Subtitles > Advanced… offers Second Track, delay and Appearance; text primaries offer Style and images Position. Images disable Second Track. Loading, empty cues and failed second-track loading have separate visible messages. Subtitle search distinguishes empty, incomplete and unavailable results; expired searches need refreshing and uncertain downloads need checking. Lower cards require their profile toggles and metadata/chapter/sequence content. Brightness/Volume gestures need active local playback, no blocking interaction and no VoiceOver. Auto-crop requires supported active-picture sampling and ready local visible playback; external playback/PiP suspends it, invalid detection fits normally and proportional cropping can leave bars. Movie/series overrides can follow matched copies independently of track memory; otherwise platform defaults start Normal. Auto-crop pinch changes cutout-safe device-type fitting; other modes switch Normal/Crop. Live channels use a separate transport and default-only framing. The optical-disc button needs menu playback or network-disc videos; primary/held actions return to Disc menu or open applicable Disc videos/Play video/Try another region. Disc input is separate, ordinary controls initially hide, and menu/playlist playback does not update title history. Track labels retain original names, language, format and accessibility qualifiers, not output-equipment facts; auto means inferred text language, not translation.",
+      "conditions": "iPhone/iPad. Portrait Playback options orders Subtitles, Audio, Playback Speed, Quality, Zoom, Version, Upscaling and applicable disc actions. Landscape separates Audio, Subtitles and speed; Playback settings holds the remainder. No Video submenu or movie Multiview is wired. Each entry needs tracks, engine capability or provider support. Audio includes capability-gated Volume Boost percentages before Audio Sync…; boost needs seekable, reloadable AetherEngine video, decoded software audio or eligible loopback audio without any E-AC-3 track. Native/remote-bypass, audio-only and shared-audio-session playback omit it. Boost defaults Off, saves per profile on this device and restores when supported playback is ready; internal output resets do not clear the saved preference. It does not sync or transfer. Audio Sync… requires adjustable delay and offers Audio Delay/Reset in 0.01-second steps within ±10 seconds. Quality presets apply immediately; Advanced… opens its sheet. Subtitles > Advanced… offers Second Track, delay and Appearance; text primaries offer Style and images Position. Images disable Second Track. Loading, empty cues and failed second-track loading have separate visible messages. Subtitle search distinguishes empty, incomplete and unavailable results; expired searches need refreshing and uncertain downloads need checking. Lower cards require their profile toggles and metadata/chapter/sequence content. Brightness/Volume gestures need active local playback, no blocking interaction and no VoiceOver. Auto-crop requires supported active-picture sampling and ready local visible playback; external playback/PiP suspends it, invalid detection fits normally and proportional cropping can leave bars. Movie/series overrides can follow matched copies independently of track memory; otherwise platform defaults start Normal. Auto-crop pinch changes cutout-safe device-type fitting; other modes switch Normal/Crop. Live channels use a separate transport and default-only framing. The optical-disc button needs menu playback or network-disc videos; primary/held actions return to Disc menu or open applicable Disc videos/Play video/Try another region. Disc input is separate, ordinary controls initially hide, and menu/playlist playback does not update title history. Track labels retain original names, language, format and accessibility qualifiers, not output-equipment facts; auto means inferred text language, not translation.",
       "controls": [
         {
           "text": "Close player",
@@ -9470,6 +9485,10 @@
         {
           "text": "Subtitle Delay",
           "source": "Sources/AppShelliOS/PlozziOSPlayerControlsOverlay.swift"
+        },
+        {
+          "text": "Up Next",
+          "source": "Sources/FeaturePlayback/PlayerControlsModel.swift"
         },
         {
           "text": "Dismiss Up Next",
@@ -22030,6 +22049,9 @@
       "sources": [
         "Sources/FeaturePlayback/CustomPlayerContainer.swift",
         "Sources/FeaturePlayback/PlayerView.swift",
+        "Sources/FeaturePlayback/UpNextCardView.swift",
+        "Sources/FeaturePlayback/PlayerControlsModel.swift",
+        "Sources/FeaturePlayback/PlayerViewModel.swift",
         "Sources/FeaturePlayback/LiveChannelPlayerView.swift",
         "Sources/FeaturePlayback/LiveChannelAuxiliaryControls.swift",
         "Sources/FeaturePlayback/RemoteSeekScan.swift",
@@ -22037,7 +22059,18 @@
         "Sources/FeaturePlayback/PlayerControls.swift"
       ],
       "omitKind": "shared-component",
-      "omitReason": "Movie-player host and UIKit remote-input implementation constructed by PlayerView/PlayerControls. Apple TV stationary surface taps cycle timeline/clock/hidden controls; edge clicks, persistent held-click scans, commit/cancel and swipe controls are inventoried on PlayerControls. Internal focus, thumbnail cadence and engine composition do not introduce a separate reader screen."
+      "omitReason": "Movie-player host and UIKit remote-input implementation constructed by PlayerView/PlayerControls. Apple TV taps, edge clicks, held-click scans and commit/cancel are inventoried on PlayerControls. It constructs the UpNextCardView overlay for PlayerView, which inventories its Up Next heading and next-episode actions; dismissing returns focus and clears the countdown, while natural-end autoplay remains a separate PlayerViewModel choice. Internal focus, thumbnail cadence and engine composition do not introduce another reader screen."
+    },
+    "Sources/FeaturePlayback/DisplayTransitionDiagnostics.swift": {
+      "sources": [
+        "Sources/FeaturePlayback/DisplayTransitionDiagnostics.swift",
+        "Sources/FeaturePlayback/PlayerView.swift",
+        "Sources/FeaturePlayback/DisplayContentMatching.swift",
+        "Sources/AppShell/RootView.swift",
+        "Sources/CoreModels/HandoffDiagnostics.swift"
+      ],
+      "omitKind": "implementation",
+      "omitReason": "The View extension observes Apple TV display-mode notifications at the app root; PlayerView also emits transition timing through the same opt-in diagnostic logger. It creates no screen, setting or selectable control. On iPhone/iPad the modifier returns the unchanged view. Existing frame-rate fade and playback-diagnostics workflows remain on their actual settings and player parents."
     },
     "Sources/FeaturePlayback/InfoPanelView.swift": {
       "sources": [
@@ -22119,6 +22152,10 @@
     "Sources/FeaturePlayback/LiveChannelPlayerView.swift": {
       "sources": [
         "Sources/FeaturePlayback/LiveChannelPlayerView.swift",
+        "Sources/CoreModels/PlaybackPreferencesStore.swift",
+        "Sources/CoreModels/ProfileSettingsSnapshot.swift",
+        "Sources/AppShell/LiveTVShellDestination.swift",
+        "Sources/AppShelliOS/PlozziOSLiveTVDestination.swift",
         "Sources/FeaturePlayback/VideoEngine.swift",
         "Sources/FeaturePlayback/LibraryLiveChannelEngine.swift",
         "Sources/FeaturePlayback/LiveChannelTransport.swift",
@@ -22155,7 +22192,7 @@
       ],
       "navigation": "Select a playable channel from Live TV, Search, Home, or an authorized guide overlay.",
       "experience": "Watch a live channel, reveal its guide, use an available rewind window, or return toward live.",
-      "conditions": "All platforms. Authorization, source availability, network policy and provider limits apply. Jump to live respects the local buffer; scheduled library channels use Jump to now, not a recording. Info and On Now are available; Guide needs guide content. Playback Info toggles diagnostics with a focused caption on TV and an accessibility label on touch. TV orders Audio, Subtitles and More; More places conditional Multiview before Zoom Mode. Mobile portrait uses Playback options; landscape separates Audio/Subtitles and places Zoom/Multiview in Playback settings. There is no live speed, quality, version, subtitle-search, dual-subtitle, session-upscaling or disc menu here. TV Audio requires alternate tracks, system-audio settings, adjustable delay or Volume Boost; mobile requires a track, delay or boost capability. Volume Boost appears in supported single-channel AetherEngine playback with a seek/reload path and eligible decoded software or loopback audio. Any E-AC-3 track excludes loopback boost. Remote bypass, native playback, audio-only and shared-audio-session Multiview omit it. LibraryLiveChannelEngine delegates boost to its underlying engine. TV uses a left/right row; mobile uses percentages; new streams/program loads reset Off. Subtitles requires a track. TV Enhance Dialogue/Reduce Loud Sounds needs system availability. Mobile level gestures require enabled settings, authorized full-screen local playback, a presented frame, no blocking interaction and no VoiceOver; Multiview excludes them. Auto-crop needs supported sampling and ready visible local playback; external playback/PiP suspends it. Invalid detection fits normally and proportional cropping may leave bars. New channels use platform zoom defaults, initially Normal, without per-channel memory. Audio Sync on TV or Audio Sync… on mobile needs eligible AetherEngine rewind/reload support, allows ±2 seconds and Reset, and can interrupt/repeat/skip audio; leaving/backgrounding/source changes cancel pending edits. Saved upscaling defaults can affect new playback but there is no session override.",
+      "conditions": "All platforms. Authorization, source availability, network policy and provider limits apply. Jump to live respects the local buffer; scheduled library channels use Jump to now, not a recording. Info and On Now are available; Guide needs guide content. Playback Info toggles diagnostics with a focused caption on TV and an accessibility label on touch. TV orders Audio, Subtitles and More; More places conditional Multiview before Zoom Mode. Mobile portrait uses Playback options; landscape separates Audio/Subtitles and places Zoom/Multiview in Playback settings. There is no live speed, quality, version, subtitle-search, dual-subtitle, session-upscaling or disc menu here. TV Audio requires alternate tracks, system-audio settings, adjustable delay or Volume Boost; mobile requires a track, delay or boost capability. Volume Boost appears in supported single-channel AetherEngine playback with a seek/reload path and eligible decoded software or loopback audio. Any E-AC-3 track excludes loopback boost. Remote bypass, native playback, audio-only and shared-audio-session Multiview omit it. LibraryLiveChannelEngine delegates boost to its underlying engine. TV uses a left/right row; mobile uses percentages. Both live shells inject the active profile's local PlaybackPreferencesStore: boost defaults Off, saves on selection and restores for supported streams/programs after load. Internal resets do not erase the preference; it does not sync or transfer. Subtitles requires a track. TV Enhance Dialogue/Reduce Loud Sounds needs system availability. Mobile level gestures require enabled settings, authorized full-screen local playback, a presented frame, no blocking interaction and no VoiceOver; Multiview excludes them. Auto-crop needs supported sampling and ready visible local playback; external playback/PiP suspends it. Invalid detection fits normally and proportional cropping may leave bars. New channels use platform zoom defaults, initially Normal, without per-channel memory. Audio Sync on TV or Audio Sync… on mobile needs eligible AetherEngine rewind/reload support, allows ±2 seconds and Reset, and can interrupt/repeat/skip audio; leaving/backgrounding/source changes cancel pending edits. Saved upscaling defaults can affect new playback but there is no session override.",
       "controls": [
         {
           "text": "Audio",
@@ -23667,6 +23704,8 @@
     },
     "Sources/FeaturePlayback/PlayerMoreMenu.swift": {
       "sources": [
+        "Sources/CoreModels/PlaybackPreferencesStore.swift",
+        "Sources/CoreModels/ProfileSettingsSnapshot.swift",
         "Sources/FeaturePlayback/VideoEngine.swift",
         "Sources/AppShelliOS/PlozziOSStreamingQuality.swift",
         "Sources/CoreModels/StreamingQuality.swift",
@@ -23695,7 +23734,7 @@
       ],
       "navigation": "Tap Playback options in portrait; landscape separates Audio, Subtitles and the current-rate Playback Speed button, with remaining options in Playback settings.",
       "experience": "Choose audio and subtitle tracks, adjust playback speed and picture fit, or change supported streaming quality. Playback Speed offers presets and Custom…; 1x restores normal speed.",
-      "conditions": "Shared menu order is Subtitles, Audio, Playback Speed, Quality, Multiview, Zoom, Version, Upscaling, then eligible disc actions. Landscape extracts Audio/Subtitles/speed into separate buttons and uses Playback settings for the rest. No Video submenu is wired. Subtitles offers dynamic tracks/Off, conditional Search & Download…, then Advanced… for supported style/delay/second-track controls; images cannot be second tracks. Audio shows a single track disabled, then capability-gated Volume Boost before Audio Sync…. Boost offers Off, 25%, 50%, 75%, 100%, 150%, 200%, 250% and 300%; these are localized numeric values, not app-defined constant labels. They represent added signal amplitude, not device volume or perceived loudness. Boost needs seekable/reloadable AetherEngine video and eligible decoded software or loopback audio; any E-AC-3 track excludes loopback boost. Remote bypass/native, music/audio-only and shared-audio-session Multiview omit it. New output loads/stops reset Off. Audio Sync… requires adjustable engine delay; shipped engines do not advertise optional engine-local dialogue enhancement. Speed presets precede Custom… and respect maximum speed. Quality needs provider conversion support; presets apply directly and Advanced… opens the Apply sheet. Unsupported choices are filtered except a disabled current value; custom captions are data-derived. Zoom contains supported modes; Custom opens its sheet and Auto-crop needs active-picture support. Version needs multiple versions. Session Upscaling offers Off/Automatic/Standard/Animation on eligible seekable on-demand AetherEngine streams, disables changes while applying and preserves defaults; live, disc menus, separate audio and custom-reader shares omit it. Movie callers supply no Multiview; live callers omit speed/quality/version/search/session-upscaling/disc actions. Disc menu/Try another region needs navigation support, Disc videos a disc source and Play video an eligible selection. Track labels preserve original names, language/format and accessibility qualifiers, not output-equipment facts; auto means inferred text language, not translation.",
+      "conditions": "Shared menu order is Subtitles, Audio, Playback Speed, Quality, Multiview, Zoom, Version, Upscaling, then eligible disc actions. Landscape extracts Audio/Subtitles/speed into separate buttons and uses Playback settings for the rest. No Video submenu is wired. Subtitles offers dynamic tracks/Off, conditional Search & Download…, then Advanced… for supported style/delay/second-track controls; images cannot be second tracks. Audio shows a single track disabled, then capability-gated Volume Boost before Audio Sync…. Boost offers Off, 25%, 50%, 75%, 100%, 150%, 200%, 250% and 300%; these are localized numeric values, not app-defined constant labels. They represent added signal amplitude, not device volume or perceived loudness. Boost needs seekable/reloadable AetherEngine video and eligible decoded software or loopback audio; any E-AC-3 track excludes loopback boost. Remote bypass/native, music/audio-only and shared-audio-session Multiview omit it. Boost defaults Off; the profile-local preference survives internal output resets and restores when supported playback is ready. It does not sync or transfer. Audio Sync… requires adjustable engine delay; shipped engines do not advertise optional engine-local dialogue enhancement. Speed presets precede Custom… and respect maximum speed. Quality needs provider conversion support; presets apply directly and Advanced… opens the Apply sheet. Unsupported choices are filtered except a disabled current value; custom captions are data-derived. Zoom contains supported modes; Custom opens its sheet and Auto-crop needs active-picture support. Version needs multiple versions. Session Upscaling offers Off/Automatic/Standard/Animation on eligible seekable on-demand AetherEngine streams, disables changes while applying and preserves defaults; live, disc menus, separate audio and custom-reader shares omit it. Movie callers supply no Multiview; live callers omit speed/quality/version/search/session-upscaling/disc actions. Disc menu/Try another region needs navigation support, Disc videos a disc source and Play video an eligible selection. Track labels preserve original names, language/format and accessibility qualifiers, not output-equipment facts; auto means inferred text language, not translation.",
       "controls": [
         {
           "text": "Playback options",
@@ -23929,6 +23968,8 @@
     },
     "Sources/FeaturePlayback/PlayerOptionsPanel.swift": {
       "sources": [
+        "Sources/CoreModels/PlaybackPreferencesStore.swift",
+        "Sources/CoreModels/ProfileSettingsSnapshot.swift",
         "Sources/FeaturePlayback/VideoEngine.swift",
         "Sources/FeaturePlayback/TrackMenuBuilder.swift",
         "Sources/FeaturePlayback/PlayerOptionsPanel.swift",
@@ -23957,7 +23998,7 @@
       ],
       "navigation": "Move up from the Apple TV timeline for available Audio, Subtitles, Playback Speed and More panels. Version is nested in More.",
       "experience": "Select supported tracks, speed, zoom, subtitle style, search, or timing adjustments.",
-      "conditions": "Apple TV orders available Audio, Subtitles, Playback Speed and More. PlaybackOptionsPane owns Speed and More's Zoom Mode/Upscaling/Version; Version needs multiple versions, uses dynamic names or Original fallback and retains position without promising cut alignment. Audio places output-gated system Enhance Dialogue and Reduce Loud Sounds first, then eligible Volume Boost, then selectable tracks. Boost is a left/right stepped number: Off, 25%, 50%, 75%, 100%, 150%, 200%, 250%, 300%; percentages are localized numeric values. It adds signal amplitude to the whole mix, not device volume or dialogue-only processing. Supported seekable/reloadable AetherEngine decoded software audio or eligible loopback audio can offer it; any E-AC-3 track excludes loopback boost. Remote/native, music/audio-only and shared-audio-session playback omit it. Adjustment coalesces for 400 ms before applying audio shaping, and output loads/stops reset Off. The Audio Sync header clock requires adjustable delay. Engine-local dialogue processing and the standalone A/V Sync category are not offered. System Enhance Dialogue opens levels or toggles; empty audio offers Back. Subtitles places Subtitle Sync and Style/conditional Dual Subtitles before tracks and Download subtitles…. Active track/provider gates timing/style/search; image primaries disable dual mode. Nested subtitle controls belong to SubtitleDownloadPanel/SubtitleStylePanel. Audio Delay uses positive-later/negative-earlier values, Reset, ±10 seconds for video or ±2 live, 0.01-second TV steps and accelerated repeats. Delayed commits cancel on dismissal/background/source changes. Track labels retain original names, language/format and accessibility qualifiers, not output-equipment facts; auto means inferred text language, not translation.",
+      "conditions": "Apple TV orders available Audio, Subtitles, Playback Speed and More. PlaybackOptionsPane owns Speed and More's Zoom Mode/Upscaling/Version; Version needs multiple versions, uses dynamic names or Original fallback and retains position without promising cut alignment. Audio places output-gated system Enhance Dialogue and Reduce Loud Sounds first, then eligible Volume Boost, then selectable tracks. Boost is a left/right stepped number: Off, 25%, 50%, 75%, 100%, 150%, 200%, 250%, 300%; percentages are localized numeric values. It adds signal amplitude to the whole mix, not device volume or dialogue-only processing. Supported seekable/reloadable AetherEngine decoded software audio or eligible loopback audio can offer it; any E-AC-3 track excludes loopback boost. Remote/native, music/audio-only and shared-audio-session playback omit it. Adjustment coalesces for 400 ms before applying audio shaping. Boost defaults Off and saves per profile on this device; internal output resets do not clear the choice, which restores for supported playback. The key is not transferable. The Audio Sync header clock requires adjustable delay. Engine-local dialogue processing and the standalone A/V Sync category are not offered. System Enhance Dialogue opens levels or toggles; empty audio offers Back. Subtitles places Subtitle Sync and Style/conditional Dual Subtitles before tracks and Download subtitles…. Active track/provider gates timing/style/search; image primaries disable dual mode. Nested subtitle controls belong to SubtitleDownloadPanel/SubtitleStylePanel. Audio Delay uses positive-later/negative-earlier values, Reset, ±10 seconds for video or ±2 live, 0.01-second TV steps and accelerated repeats. Delayed commits cancel on dismissal/background/source changes. Track labels retain original names, language/format and accessibility qualifiers, not output-equipment facts; auto means inferred text language, not translation.",
       "controls": [
         {
           "text": "Audio",
@@ -24350,6 +24391,7 @@
     "Sources/FeaturePlayback/PlayerView.swift": {
       "sources": [
         "Sources/FeaturePlayback/PlayerView.swift",
+        "Sources/FeaturePlayback/PlayerControlsModel.swift",
         "Sources/CoreUI/ArtworkEnvironment.swift",
         "Sources/CoreUI/FallbackAsyncImage.swift",
         "Sources/FeaturePlayback/UpNextCardView.swift",
@@ -24374,9 +24416,13 @@
         "iPad"
       ],
       "navigation": "Start a movie/episode with Plozz; Apple TV presents shared player cards, while iPhone/iPad hosts this video surface under its mobile overlay.",
-      "experience": "Reveal player cards, scrub, choose tracks, navigate chapters/sequence, or recover playback failure.",
-      "conditions": "All platforms. The mobile host disables shared cards and supplies PlozziOSPlayerControlsOverlay. Engine, route, media kind and provider govern capabilities; external player apps are a separate handoff. In disc-menu mode the shared DiscMenuPlayerContent replaces ordinary transport while a menu, loading state or menu failure is present. DiscVideoPicker is owned here on both platforms. Its separate records inventory navigation, failures and touch/remote actions.",
+      "experience": "Reveal player cards, scrub, choose tracks, navigate chapters/sequence, or recover playback failure. A presented Up Next card starts the next episode when selected; Back or an upward swipe dismisses the focused card on Apple TV. A passive card after seeking can receive focus with Up from the video surface.",
+      "conditions": "All platforms. The mobile host disables shared cards and supplies PlozziOSPlayerControlsOverlay, whose own close button is Dismiss Up Next. Show Up Next card and a resolved next episode are required; terminal credits or the markerless lead time govern presentation, with skip mode, autoplay, seeking and open controls affecting focus/countdown. Dismissal clears the card/countdown for this episode, not natural-end autoplay; Autoplay next episode controls that separately. Dynamic show/episode names are media data, and artwork follows spoiler settings. Engine, route, media kind and provider govern capabilities; external player apps are a separate handoff. In disc-menu mode the shared DiscMenuPlayerContent replaces ordinary transport while a menu, loading state or menu failure is present. DiscVideoPicker is owned here on both platforms. Its separate records inventory navigation, failures and touch/remote actions.",
       "controls": [
+        {
+          "text": "Up Next",
+          "source": "Sources/FeaturePlayback/PlayerControlsModel.swift"
+        },
         {
           "text": "Playback Diagnostics",
           "source": "Sources/FeaturePlayback/PlayerView.swift"
@@ -24406,6 +24452,10 @@
         {
           "slug": "playback",
           "anchor": "reach-the-controls"
+        },
+        {
+          "slug": "playback",
+          "anchor": "autoplay-and-skipping"
         },
         {
           "slug": "disc-playback"
@@ -25098,10 +25148,13 @@
         "Sources/FeaturePlayback/UpNextCardView.swift",
         "Sources/AppShelliOS/PlozziOSPlayerControlsOverlay.swift",
         "Sources/FeaturePlayback/PlayerView.swift",
+        "Sources/FeaturePlayback/CustomPlayerContainer.swift",
+        "Sources/FeaturePlayback/PlayerControlsModel.swift",
+        "Sources/FeaturePlayback/PlayerViewModel.swift",
         "Sources/FeaturePlayback/CastPanelView.swift"
       ],
       "omitKind": "shared-component",
-      "omitReason": "Shared UpNextCardView.swift implementation constructed by Sources/AppShelliOS/PlozziOSPlayerControlsOverlay.swift, Sources/FeaturePlayback/PlayerView.swift, Sources/FeaturePlayback/CastPanelView.swift. It is not a separate destination; visible controls are accounted for in these parent surfaces and their named nested-screen audits. Other repeated uses do not create an additional reader workflow."
+      "omitReason": "CustomPlayerContainer constructs this Apple TV next-episode card for PlayerView; its shared style is also used by CastPanelView. Up Next comes from PlayerControlsModel, while dynamic show/episode metadata is not a fixed label. Select advances; Back/up dismisses; play/pause controls the current episode. These actions and state conditions belong to PlayerView. Mobile constructs its separate PlozziOSUpNextCard in PlozziOSPlayerControlsOverlay, which inventories Up Next and Dismiss Up Next. Sharing a style does not create another destination."
     },
     "Sources/FeaturePlayback/VideoEngine.swift": {
       "sources": [

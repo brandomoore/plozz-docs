@@ -4,13 +4,13 @@ Bring favorite collections, playlists, or libraries into one Home row. Save a fi
 
 ## Choose the content
 
-Select your Plozz profile first. Library choices need an enabled, accessible video library; music libraries are excluded. Home history feeds can include titles from libraries hidden from browsing.
+Select your Plozz profile. Library choices need enabled, accessible video libraries; music is excluded. Home history can include titles from libraries hidden from browsing.
 
 1. Open **Settings > Screens & Navigation > Home > Rows > Add row > Custom row**.
 2. Open **Content** and select Home feeds, libraries, or recommendation rows. For named lists instead, open **Collections** or **Playlists**, choose a **Source**, select lists, then choose **Done** to return to Content. You can combine several choices.
 3. Check **Selected**; its remove buttons undo selections. Choose **Done** to return to the row editor.
 
-Lists and recommendations depend on your provider and server user. This does not create a server playlist, move files, or grant access to another account's media.
+Lists and recommendations depend on your provider and server user. Your row does not create server playlists, move files, or grant access.
 
 ## Set the order and appearance
 
@@ -23,10 +23,12 @@ The editor presents these choices in order:
 
 The preview below shows the result without opening or playing its cards. Choose **Add to Home** to save; on iPhone/iPad, use the checkmark with that label.
 
+On Apple TV, Back from a changed new row asks **Save this row?**. Choose **Add to Home**, **Discard** to leave without saving, or **Keep Editing**.
+
 ## Change or repair a row
 
 Reopen it under **Home > Rows**; on iPhone/iPad, you can also hold its Home heading and choose **Edit**. Existing Apple TV rows save automatically; names save when the keyboard closes, including with Back. Mobile edits need the **Save changes** checkmark. **Remove from Home** removes the row, not its media.
 
-For **Unavailable source**, check the enabled library and server user, then reselect content if needed. Use **Retry** for loading errors. If saving fails, retry the save; existing Apple TV rows offer Retry. An empty preview can mean nothing matches your filter.
+For **Unavailable source**, check the library and server user, then reselect content if needed. Use **Retry** for loading errors. If saving fails, try saving again; existing Apple TV rows offer Retry. An empty preview can mean nothing matches your filter.
 
 To explore more titles, [open the row's larger grid](/browse-home-rows/). Changes there are temporary; edit the row to change Home.

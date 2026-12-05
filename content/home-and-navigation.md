@@ -1,6 +1,6 @@
 # Home and navigation
 
-Choose featured titles, arrange Home rows, and organize your Plozz profile's shortcuts.
+Choose featured titles, arrange Home rows, and organize your profile's shortcuts.
 
 ## Choose the hero
 
@@ -23,7 +23,7 @@ Under **Home > Row style**, **Showcase** fills the background with the focused t
 
 Open **Settings > Screens & Navigation > Home > Rows**.
 
-Under **Preset**, choose **Match server** to follow available server rows, adapting as sources change, or **Combined rows** to group libraries. Some rows stay separate. Confirming replaces your Home arrangement, not server settings. Plex follows promoted rows, not another client's pins.
+Under **Preset**, choose **Match server** to follow server rows as sources change, or **Combined rows** to group libraries; some rows stay separate. Confirming replaces your Home arrangement, not server settings. Plex follows promoted rows, not another client's pins.
 
 Choose **Add row**, or open a row for **Remove from Home**. Choose **Edit**, move rows, then **Done**; holding a row also offers **Reorder**. Manual arrangement changes select **Custom**, stopping automatic adaptation. Reselect Match server to resume it.
 
@@ -31,7 +31,7 @@ Removing rows does not restrict access. Unavailable rows stay saved: open **Deta
 
 ## Clear an empty-row message
 
-In **Classic** or mobile Home, **No titles to show** means nothing matched your settings.
+In **Classic** or mobile Home, **No titles to show** means nothing matched.
 
 **Dismiss** hides the message, not future titles; **Customize Home** opens settings. Restore it with the row's **Show empty message** under **Home > Rows**. Showcase omits these messages.
 
@@ -43,7 +43,7 @@ Use **Add row > Custom row** to [build a collection row](/custom-home-rows/).
 
 Under **Home > Rows**, open a row and edit **Row name** (**Name** for custom rows). For shortcuts, open **App navigation**. Under **Hide or Reorder Navigation**, hold a shortcut, choose **Rename**, then edit Name.
 
-On Apple TV, closing the name keyboard saves, even with Back; choose **Retry** after **Couldn't save**. On mobile, use the **Save changes** checkmark. A blank name restores the default.
+On Apple TV, closing the keyboard saves, even with Back; choose **Retry** after **Couldn't save**. On mobile, use the **Save changes** checkmark. A blank name restores the default.
 
 Home-row names can [sync](/profiles-and-sync/). Shortcut names stay local, except Watchlist uses its Home-row name.
 
@@ -57,7 +57,7 @@ Brief plays can save progress without adding a card. Watch one minute, or 5% of 
 
 Under **Rows > Continue Watching**, turn off **Include Next Up** for separate rows; it defaults on. Removing Continue Watching also separates Next Up; **Continue Watching settings** remains available.
 
-After a failed refresh, select the exclamation-mark **Refresh details** beside Continue Watching's heading, then **Try Again**. This preserves your history; see [when Home refreshes](/library/#catch-up-after-watching-elsewhere).
+**Refreshing** beside Continue Watching means Plozz is checking your progress. If it fails, select the exclamation-mark **Refresh details**, then **Try Again**. Your history stays intact; see [when Home refreshes](/library/#catch-up-after-watching-elsewhere).
 
 ## Hide watched Home suggestions
 
@@ -66,7 +66,7 @@ Open **Home > Filtering**. Under **Hide watched content**, choose independently:
 - **Recently Added**: hides completed titles. It defaults off; in-progress videos and shows with unwatched episodes remain.
 - **Hero & discovery**: hides watched hero and Discovery suggestions. It defaults on.
 
-These affect suggestions, not history, access, Browse, or Continue Watching. Recently Added checks a limited selection; turn its filter off if too few titles appear.
+These change suggestions, not history, access, Browse, or Continue Watching. Recently Added checks a limited selection; turn its filter off if too few titles appear.
 
 ## Arrange shortcuts and details
 

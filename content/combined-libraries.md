@@ -22,9 +22,9 @@ Mobile library shortcuts start hidden; hiding one does not disable its libraries
 
 ## Choose among copies
 
-Movies and shows can appear together; music libraries are excluded. Matching titles from several sources can share one card. Matching depends on the available identity information, so not every duplicate is guaranteed to merge.
+Movies and shows can appear together; music libraries are excluded. Matching copies can share one card, but some duplicates may remain.
 
-Open the title and use its server/version selector where offered. On Apple TV, this is in the header's **More actions** menu. Each copy still belongs to its original server and must be accessible to your profile.
+Open the title's ellipsis **More actions** menu. Use **Server** to choose a server and **Version** to choose a file, where offered. **Source** replaces Version when streaming-service links are included. Each copy still belongs to its original server and needs your profile's access.
 
 This is separate from [combined Home rows](/home-and-navigation/).
 

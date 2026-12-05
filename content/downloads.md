@@ -4,7 +4,7 @@ Save videos on iPhone/iPad for offline viewing. Apple TV has no offline download
 
 ## Save a video
 
-1. Open a movie or episode's details, select the server/version if offered, then choose **Download**.
+1. Open a movie or episode's details. To change copies, use [**More actions**](/combined-libraries/#choose-among-copies) if offered; then choose **Download**.
 2. Review the selected files and **Quality** when prompted, then choose **Download**.
 3. Open **Downloads**, wait for **Downloaded**, then play. A full progress bar isn't confirmation.
 
