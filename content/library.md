@@ -8,7 +8,9 @@ Open **Search** and enter a movie, show, or episode name. Results update as you 
 
 On iPhone/iPad, type in **Movies, shows, and episodes**. Tap outside the field to hide the keyboard without clearing your results. **Clear search**, inside the field, removes the text; **Cancel search**, beside it, also closes the keyboard.
 
-Search uses your enabled libraries and authorized server users. With [Seerr](/media-requests/), **Not in Your Library** results let you request missing titles if permitted; they do not grant playback. Use [Discover](/discover/) when you want suggestions instead.
+Search uses your enabled libraries and authorized server users. **Top Results** combines the strongest matches; select a media-type tab to narrow them. Adding the release year can help distinguish remakes.
+
+With [Seerr](/media-requests/), missing-title results can offer requests, not playback. [Search and Discover](/discover/#search-instead-of-browsing) explains the result labels. Leave Search empty for suggestions.
 
 ## Browse a library
 
@@ -43,7 +45,7 @@ Choose **Folders** to follow the server's original organization instead. Open a 
 
 Below the videos and cast, read **About**, **Ratings**, [Release & Availability](/media-requests/#read-release-and-availability-information), **Details**, **Crew**, and **Playback**, when available. Playback describes the selected file, not measured connection speed. **Total Seasons** and **Total Episodes** count the whole show, not your available or unwatched episodes.
 
-Select a shortened description or a field marked **MORE** to read its full information. On iPhone/iPad, choose **Done** in an expanded group or the **Close** button in the full-description reader. On Apple TV, press Back.
+Select a shortened description or **MORE** for full information. On mobile, choose **Done** in an expanded group or **Close** in the description reader. On Apple TV, press Back.
 
 Select a cast member for a biography and **Known for** titles, followed by credits grouped under your library names. Select **MORE** on a shortened biography, or a credit to open its details. Known for can include titles outside your library; a credit does not grant playback. Related titles open their own detail pages too.
 
@@ -55,7 +57,7 @@ On details, choose **Trailer** or **Watch on YouTube** when offered. [Trailers a
 
 Scroll to **Extras** on details for bonus videos. Select one to watch, or use **Try Again** after a loading error.
 
-Another source may offer different extras; the row disappears when none are returned. Reopen an extra to resume when supported. Plex can keep recent progress locally for this profile and server user, but older positions may disappear as local history fills.
+Other sources may offer different extras; an empty row disappears. Reopen to resume when supported. Plex keeps recent progress locally for this profile and server user; older positions may disappear as history fills.
 
 Watching an extra or trailer does not mark the main movie or episode watched, copy progress to matching titles on other servers, or send a watch to connected trackers. Trailers never appear in Continue Watching.
 

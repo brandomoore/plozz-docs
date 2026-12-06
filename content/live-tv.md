@@ -37,9 +37,9 @@ For unreliable URL-based IPTV accounts, try your provider's backup addresses. Im
 
 ## Try another Xtream live format
 
-In the source page, **Live stream format** offers **HLS** (default) or **MPEG-TS**. Switch if channels fail. It applies to newly opened channels, not on-demand videos.
+Open **Settings > Sources** and select your Xtream account. **Live stream format** defaults to **MPEG-TS**; if channels fail, try **HLS** and reopen the channel.
 
-Provider support can override this; direct links keep their format. The preference stays local to this profile's account.
+Provider support can override this. Direct links and on-demand videos are unchanged. This profile's account preference stays on this device.
 
 ## Use a connected server
 

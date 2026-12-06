@@ -1,10 +1,26 @@
-# Open a title with a link
+# Open a title with a link or shortcut
 
-Open a link from a shortcut or automation on the device running Plozz. It opens details; add `?play` for playback with your usual resume preference.
+Use a link, Siri, or a shortcut to reach a library title without browsing for it. These actions use the profile on the device running Plozz, not another device's library.
+
+## Use Siri or Shortcuts
+
+On iPhone/iPad, turn **Offline Mode** off, then choose a Plozz action in Apple's Shortcuts app:
+
+- **Play a Title in Plozz** starts a movie, episode, or a show's next episode with your usual resume preference.
+- **Play a Trailer** follows your [trailer-source choices](/trailers-and-previews/#choose-trailers-and-previews), including an external YouTube link when allowed.
+- **Add to Plozz Watchlist** and **Remove from Plozz Watchlist** save or unsave the matched movie or show. [Connected lists can change too](/watchlist/#understand-connected-lists).
+
+1. Enter the full title; add its release year to distinguish remakes.
+2. Run the shortcut, or ask Siri to run it. Complete any profile or PIN prompt.
+3. If **Choose a title** appears, compare the year and source before selecting.
+
+These title actions need an accessible library copy; they cannot save an arbitrary online listing. They do not bypass locks or server permissions. For an unavailable title, check its spelling, source, and profile, then retry.
+
+On Apple TV, a Siri search delivered to Plozz opens **Search** with the spoken text. Select a result to open details; search alone does not start playback.
 
 ## Make a movie or series link
 
-On [The Movie Database](https://www.themoviedb.org/), copy the number after `/movie/` or `/tv/` in your title's address. For `/tv/1396-breaking-bad`, use `1396`. Replace the example ID with yours.
+Links open details; add `?play` for playback. On [The Movie Database](https://www.themoviedb.org/), copy the number after `/movie/` or `/tv/` in the title's address. For `/tv/1396-breaking-bad`, use `1396`. Replace the example ID with yours.
 
 ## Movies
 

@@ -23,7 +23,7 @@ Use **Offline Mode** to browse saved videos without connecting to sources.
 2. Choose the profile that owns the downloads and complete any Profile Lock or Plex PIN prompt.
 3. Browse **Home**, your libraries, **Search**, or **Watchlist**, or play directly from **Downloads**.
 
-Only usable, completed copies for the authorized profile and server user appear. Online descriptions or related titles may be unavailable. **Discover** and **Live TV** cannot connect.
+Only usable, completed copies for the authorized profile and server user appear. Online descriptions may be unavailable. Search has no discovery suggestions; **Live TV** cannot connect.
 
 > [!IMPORTANT]
 > Sign in to the intended Plex Home user online on this device before travelling. If Plozz asks you to sign in online once, turn Offline Mode off, reconnect, and sign in. A changed profile or server identity can require this again.

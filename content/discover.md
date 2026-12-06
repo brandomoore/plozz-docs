@@ -4,13 +4,11 @@ Find popular and upcoming movies and shows, including titles outside your librar
 
 ## Open Discover
 
-Choose **Discover** in the main navigation. If it is missing:
+Open **Search** with its field empty to browse suggestions. Typing replaces the rows with results; clearing the text brings the rows back.
 
-1. Open **Settings > Screens & Navigation > App navigation**.
-2. Under **Hide or Reorder Navigation**, press and hold **Discover**, then choose **Show**.
-3. Return to browsing and open Discover. On iPhone/iPad, check **More** if shown, or swipe the scrolling bottom shortcuts sideways.
+If suggestions are missing, open **Settings > Screens & Navigation > App navigation**. Under **Search**, enable **Show Discover in Search**, then return to Search.
 
-A Seerr connection can show Discover automatically; without one, it normally starts hidden. Kids profiles do not offer Discover.
+This choice stays with your profile on this device; **Reset Navigation** leaves it unchanged. Kids profiles cannot enable discovery. On iPhone/iPad, suggestions also need a network connection and **Offline Mode** off.
 
 ## Find something to watch
 
@@ -22,15 +20,25 @@ To follow dates for shows you watch and movies you save or request, use your [Up
 
 ## Narrow the recommendations
 
-Open the funnel menu at the top, labeled **All** on Apple TV:
+Clear the search field. On iPhone/iPad, also tap outside it to dismiss the keyboard and reveal the filters.
 
-- **Available now** keeps titles Plozz can match to a playable copy in your enabled libraries. It also hides both Upcoming rows. A title marked available in Seerr may still be inaccessible to your Plozz profile; check the source connection if an expected title is missing.
+Open the funnel menu beside the first row heading on Apple TV, or in the page header or toolbar on mobile. On Apple TV, its **All** label changes to your choices or their count.
+
+- **Available now** keeps titles with a playable copy in your enabled libraries and hides both Upcoming rows. Seerr availability alone does not guarantee your profile can play a title; check the source connection if one is missing.
 - **Hide watched** removes titles Plozz knows you have watched.
 
-Both start off and are saved for your profile. **Clear Filters** restores the full selection; these filters are separate from Home's hero filters.
+Both start off and are saved for your profile. **Clear Filters** resets them without changing Home's hero filters.
+
+## Search instead of browsing
+
+Enter a title in Search. **Top Results** brings the strongest matches together; **Movies**, **TV Shows**, **Episodes**, and **Other** appear when they have results.
+
+With Seerr connected and Show Discover in Search enabled, results can include missing titles. Apple TV offers a **Not in Your Library** tab; mobile marks those titles within the other result tabs. Open details to review a request, not to play an unavailable file.
+
+**More Seasons** on a library show means Plozz found additional requestable seasons. Open its [season requests](/media-requests/#request-missing-seasons) to review them; it does not request anything automatically.
 
 ## If a row will not load
 
-Choose **Try Again** beside the failed row. For an empty filtered row, use **Clear Filters**.
+Choose **Try Again** beside the failed row. For empty filtered rows, use **Clear Filters**.
 
-Seerr is not required just to browse. If you have connected it, check that connection when recommendations fail. Otherwise, check your [metadata settings](/metadata-and-ratings/).
+Seerr is not required to browse. If you have connected it, check that connection when recommendations fail. Otherwise, check your [metadata settings](/metadata-and-ratings/).

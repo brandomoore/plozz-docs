@@ -485,7 +485,7 @@
           "source": "Sources/AppShell/MainTabView.swift"
         },
         {
-          "text": "Not in Your Library",
+          "text": "Top Results",
           "source": "Sources/FeatureSearchCore/SearchSection.swift"
         },
         {
@@ -670,11 +670,11 @@
   },
   {
     "slug": "library-links",
-    "title": "Open a title with a link",
-    "seoTitle": "Open or play a Plozz library title with a deep link",
-    "description": "Open a movie, season, or episode with a Plozz link. Find a TMDB ID, choose what plays, or send a library link to Apple TV with Home Assistant.",
+    "title": "Open a title with a link or shortcut",
+    "seoTitle": "Open Plozz titles with Siri, Shortcuts, or library links",
+    "description": "Run Plozz title, trailer, and Watchlist shortcuts, search with Siri on Apple TV, or open a movie, season, or episode using a library link.",
     "section": "Library",
-    "kind": "guide",
+    "kind": "reference",
     "file": "library-links.md",
     "platforms": ["Apple TV", "iPhone", "iPad"],
     "sources": [
@@ -687,22 +687,35 @@
       "Sources/AppShelliOS/PlozziOSItemDetailView.swift",
       "Sources/FeatureHomeCore/HeroPlayTargetResolver.swift",
       "Sources/FeatureHomeCore/SeriesResume.swift",
-      "Sources/AppRuntime/MediaShareAccountConfigurationService.swift",
+      "Sources/AppShelliOS/PlozziOSProfilePickerView.swift",
       "Sources/ProviderShare/ShareMediaParser.swift",
       "App/Resources/Info.plist",
       "App/PlozziOS/Info.plist",
-      "docs/feature-home/library-browsing.md"
+      "App/Shared/PlozzVideoIntents.swift",
+      "App/Plozz/PlozzApp.swift",
+      "Sources/AppShell/RootView.swift",
+      "Sources/AppRuntime/VideoIntentAction.swift",
+      "Sources/CoreModels/VideoActionInbox.swift",
+      "project.yml"
     ],
     "watch": [
       "Sources/CoreModels/MediaDeepLink",
       "Sources/AppRuntime/IdentityIndexModel",
-      "Sources/AppShelliOS/PlozziOSMediaLink",
-      "Sources/FeatureHomeCore/HeroPlayTargetResolver"
+      "App/Shared/",
+      "Sources/AppRuntime/VideoIntentAction.swift",
+      "Sources/CoreModels/VideoActionInbox.swift",
+      "Sources/CoreUI/VideoActionDelivery.swift"
     ],
     "ui": {
       "references": [
         { "text": "Choose a title", "source": "Sources/AppShell/HomeTab.swift" },
-        { "text": "Choose a title", "source": "Sources/AppShelliOS/PlozziOSMediaLinkDestination.swift" }
+        { "text": "Choose a title", "source": "Sources/AppShelliOS/PlozziOSMediaLinkDestination.swift" },
+        { "text": "Play a Title in Plozz", "source": "App/Shared/PlozzVideoIntents.swift" },
+        { "text": "Play a Trailer", "source": "App/Shared/PlozzVideoIntents.swift" },
+        { "text": "Add to Plozz Watchlist", "source": "App/Shared/PlozzVideoIntents.swift" },
+        { "text": "Remove from Plozz Watchlist", "source": "App/Shared/PlozzVideoIntents.swift" },
+        { "text": "Search", "source": "App/Plozz/PlozzApp.swift" },
+        { "text": "Offline Mode", "source": "Sources/AppShelliOS/PlozziOSProfilePickerView.swift" }
       ],
       "emphasis": []
     }
@@ -845,8 +858,8 @@
   {
     "slug": "discover",
     "title": "Discover movies and shows",
-    "seoTitle": "Discover popular and upcoming movies and shows in Plozz",
-    "description": "Open Discover, browse popular and upcoming titles, filter for playable library copies or unwatched suggestions, and request missing titles through Seerr.",
+    "seoTitle": "Browse Discover suggestions and Search results in Plozz",
+    "description": "Find Discover inside Search, filter suggestions, use result tabs, and understand missing-title and More Seasons labels before requesting through Seerr.",
     "section": "Library",
     "kind": "guide",
     "file": "discover.md",
@@ -856,33 +869,34 @@
       "iPad"
     ],
     "sources": [
-      "Sources/AppShell/HomeTab.swift",
+      "Sources/AppShell/SearchTab.swift",
       "Sources/AppShelliOS/PlozziOSRootView.swift",
       "Sources/AppShelliOS/PlozziOSDiscoverView.swift",
       "Sources/FeatureHomeCore/DiscoverBrowseView.swift",
       "Sources/FeatureHomeCore/DiscoverBrowseModel.swift",
       "Sources/AppRuntime/DiscoverRuntime.swift",
-      "Sources/AppRuntime/HeroDiscoveryRuntime.swift",
-      "Sources/MetadataKit/TMDbDiscoveryProvider.swift",
+      "Sources/FeatureSearch/SearchView.swift",
+      "Sources/AppShelliOS/PlozziOSProfilePickerView.swift",
       "Sources/SeerService/SeerService.swift",
-      "Sources/CoreModels/MediaItem.swift",
+      "Sources/FeatureSearchCore/SearchViewModel.swift",
       "Sources/CoreModels/DiscoverFeed.swift",
       "Sources/CoreUI/DiscoverFilterMenu.swift",
       "Sources/CoreUI/BrowseQueryControls.swift",
       "Sources/CoreModels/NavigationStyleSettingsStore.swift",
-      "Sources/CoreModels/ProfileSettingsSnapshot.swift",
+      "Sources/FeatureSearchCore/SearchSection.swift",
       "Sources/FeatureSettings/NavigationLibrariesDetailView.swift",
       "Sources/FeatureSettings/PreferenceDetailViews.swift",
       "Sources/CoreUI/ProfileSettingsCategory.swift",
-      "Sources/CoreUI/LiftableReorderList.swift"
+      "Sources/AppShelliOS/PlozziOSSearchView.swift",
+      "Sources/AppShelliOS/PlozziOSSettingsView.swift"
     ],
     "watch": [
       "Sources/FeatureHomeCore/Discover",
-      "Sources/AppRuntime/DiscoverRuntime.swift",
-      "Sources/CoreModels/DiscoverFeed.swift",
       "Sources/CoreUI/DiscoverFilterMenu.swift",
-      "Sources/AppShelliOS/PlozziOSDiscoverView.swift",
-      "Sources/CoreModels/NavigationStyleSettingsStore.swift"
+      "Sources/CoreModels/NavigationStyleSettingsStore.swift",
+      "Sources/FeatureSearch",
+      "Sources/AppShell/SearchTab.swift",
+      "Sources/AppShelliOS/PlozziOSSearchView.swift"
     ],
     "ui": {
       "references": [
@@ -891,8 +905,12 @@
           "source": "Sources/FeatureSettings/NavigationLibrariesDetailView.swift"
         },
         {
-          "text": "Discover",
-          "source": "Sources/FeatureSettings/NavigationLibrariesDetailView.swift"
+          "text": "Search",
+          "source": "Sources/AppShelliOS/PlozziOSRootView.swift"
+        },
+        {
+          "text": "Search",
+          "source": "Sources/FeatureSettings/PreferenceDetailViews.swift"
         },
         {
           "text": "Settings",
@@ -907,17 +925,16 @@
           "source": "Sources/FeatureSettings/PreferenceDetailViews.swift"
         },
         {
-          "text": "Hide or Reorder Navigation",
+          "text": "Show Discover in Search",
           "source": "Sources/FeatureSettings/PreferenceDetailViews.swift"
         },
         {
-          "text": "Show",
-          "source": "Sources/CoreUI/LiftableReorderList.swift"
+          "text": "Reset Navigation",
+          "source": "Sources/FeatureSettings/NavigationLibrariesDetailView.swift"
         },
         {
-          "text": "More",
-          "source": "Sources/AppShelliOS/PlozziOSRootView.swift",
-          "system": "uikit-more"
+          "text": "Offline Mode",
+          "source": "Sources/AppShelliOS/PlozziOSProfilePickerView.swift"
         },
         {
           "text": "Trending",
@@ -958,6 +975,34 @@
         {
           "text": "Try Again",
           "source": "Sources/FeatureHomeCore/DiscoverBrowseView.swift"
+        },
+        {
+          "text": "Top Results",
+          "source": "Sources/FeatureSearchCore/SearchSection.swift"
+        },
+        {
+          "text": "Movies",
+          "source": "Sources/FeatureSearchCore/SearchSection.swift"
+        },
+        {
+          "text": "TV Shows",
+          "source": "Sources/FeatureSearchCore/SearchSection.swift"
+        },
+        {
+          "text": "Episodes",
+          "source": "Sources/FeatureSearchCore/SearchSection.swift"
+        },
+        {
+          "text": "Other",
+          "source": "Sources/FeatureSearchCore/SearchSection.swift"
+        },
+        {
+          "text": "Not in Your Library",
+          "source": "Sources/FeatureSearchCore/SearchSection.swift"
+        },
+        {
+          "text": "More Seasons",
+          "source": "Sources/FeatureSearchCore/SearchSection.swift"
         }
       ],
       "emphasis": []
@@ -1965,6 +2010,10 @@
         },
         {
           "text": "Hide or Reorder Navigation",
+          "source": "Sources/FeatureSettings/PreferenceDetailViews.swift"
+        },
+        {
+          "text": "Show Discover in Search",
           "source": "Sources/FeatureSettings/PreferenceDetailViews.swift"
         },
         {
@@ -5044,10 +5093,6 @@
         },
         {
           "text": "Watchlist",
-          "source": "Sources/AppShelliOS/PlozziOSRootView.swift"
-        },
-        {
-          "text": "Discover",
           "source": "Sources/AppShelliOS/PlozziOSRootView.swift"
         },
         {
