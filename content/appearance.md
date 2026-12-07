@@ -19,6 +19,14 @@ The icon choice applies to all Plozz profiles on this device, not your other dev
 
 If **Couldn't change the app icon** appears, choose **OK** and try again. The selected card shows your current icon.
 
+## Change your profile's name or avatar
+
+From a non-Kids profile, open **Settings > Profiles**. On iPhone/iPad, choose **Edit Profiles** first. Select the profile, complete any lock prompt, then open **Appearance**.
+
+Change **Name**. Under **Avatar**, choose **Emoji**, **Photo**, or **Symbol**. Photos come from connected accounts, not your device's photo library. Borrowing one does not switch your server user or grant access to their media; it can update when their server photo changes.
+
+On Apple TV, existing-profile edits save automatically; **Revert All Changes** restores how it looked when you opened the editor. Choose **Done** to close. On mobile, choose **Save**.
+
 ## Make cards easier to read
 
 Open **Cards**. Under **Labels**, choose **App default**, **Show labels everywhere**, or **Hide labels everywhere**. A preset replaces your individual choices.

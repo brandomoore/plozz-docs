@@ -1,6 +1,6 @@
 # IPTV and Live TV
 
-Watch live channels or scheduled videos from your library.
+Watch live channels or scheduled library videos.
 
 ## Add IPTV
 
@@ -21,13 +21,13 @@ Enable any provider-supplied **Movies** or **TV Shows** libraries under the acco
 
 Open **Settings > Sources** and select the IPTV or media-server connection. In **Live TV**, **Show in guide** controls its channel lineup, independently of library browsing.
 
-With it on, **Manage channels** lets you find and check stations to show. **Find a channel** searches the list. **Refresh channels** reloads the lineup; **Refresh guide**, when offered, reloads listings. **TV Sources** opens these controls too.
+With it on, open **Manage channels**, use **Find a channel**, and check stations to show. **Refresh channels** reloads the lineup; **Refresh guide**, when offered, reloads listings. **TV Sources** has these controls too.
 
 For media servers, Plozz checks TV support first; enable Show in guide afterward.
 
 ## Add backup IPTV addresses
 
-For unreliable URL-based IPTV accounts, try your provider's backup addresses. Imported files and standalone playlists do not offer this.
+For unreliable URL-based IPTV, try your provider's backup addresses. Imported files and standalone playlists do not offer this.
 
 1. On the account's source page, enable **Show in guide**, then open **Alternate server addresses**.
 2. Enter **Server address**, including `https://`, then choose **Add**. Use **Edit > Remove selected** to remove backups and confirm **Remove**.
@@ -45,11 +45,13 @@ Provider support can override this. Direct links and on-demand videos are unchan
 
 Choose **Jellyfin, Emby, Plex** on the empty Live TV page, or **TV Sources > Media server** later. Select a connected server enabled for this profile, then **Add channels**. **Add guide only**, when offered, supplies listings without playback.
 
-Server permissions and subscription requirements apply. Silo has no native Live TV.
+Server permissions and subscriptions apply. Silo has no native Live TV.
 
 ## Search the guide
 
 Open **Search**. Apple TV offers **Channels** or **Programs**; mobile combines categories, channels, and programs. Results cover retained current/upcoming listings. **Watch channel** tunes live, not the program's beginning.
+
+[Replay supported IPTV programs](/live-tv-replay/#replay-a-program) from the guide. Audio-only stations show artwork or a radio symbol.
 
 ## Approve playlist sources for Kids
 
@@ -73,7 +75,7 @@ On mobile, **Stop without Wi-Fi or Ethernet** in **Settings > Live TV** stops pl
 
 ## Add movies and shows to a playlist connection
 
-Open **TV Sources**, select a standalone playlist, then **Connect as IPTV account** when offered for authentication or on-demand titles. The old source and its channel choices stay saved; disable it to avoid duplicates. The new account does not use [Kids playlist approvals](/parental-controls/#choose-suitable-media-sources).
+In **TV Sources**, select a standalone playlist, then **Connect as IPTV account** when offered for authentication or on-demand titles. The old source stays saved; disable it to avoid duplicates. The new account does not use [Kids playlist approvals](/parental-controls/#choose-suitable-media-sources).
 
 ## Check unavailable channel links
 
@@ -91,6 +93,6 @@ On both platforms, **Preview after watching** keeps a channel behind the guide a
 
 Open **TV Sources > Plozz channels** to schedule accessible Plex, Jellyfin, Emby, or Silo videos, not IPTV or network shares.
 
-[Create library channels](/library-channels/) explains automatic lineups, custom rules, schedule previews, and watch-history choices.
+[Create library channels](/library-channels/) explains lineups, rules, previews, and watch history.
 
 See [rewind and buffering](/platform-controls/#live-tv-remote-controls-and-rewind), [audio controls](/audio/), or [Troubleshooting](/troubleshooting/).

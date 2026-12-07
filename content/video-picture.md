@@ -28,13 +28,13 @@ Choosing a mode or custom amount in a movie or episode remembers it for that mov
 Open **Settings > Playback > Video upscaling** for this profile:
 
 - **Off** disables enhancement.
-- **Automatic**, the default, selects Animation for anime or animation metadata, otherwise Standard.
-- **Standard** enhances supported 8-bit SDR below 1080p.
-- **Animation** enhances drawn SDR up to 1080p.
+- **Automatic**, the default, enhances supported video at 720p or below, choosing an animation-friendly method for anime or animation metadata.
+- **Standard** uses regular enhancement, including eligible 1080p video.
+- **Animation** favors drawn artwork, including eligible 1080p video.
 
-Choose Standard or Animation yourself if the metadata leads to the wrong choice.
+Choose Standard or Animation if Automatic looks wrong.
 
-Enhancement needs AetherEngine, supported hardware, and a larger display. HDR and 4K are not enhanced. It does not apply to Apple's native player or another player app. Choose Off to compare the original appearance.
+Enhancement needs iOS/iPadOS/tvOS 26 or later, AetherEngine, supported SDR video and hardware, and a higher-resolution display. HDR and 4K are not enhanced. Apple's native player and other player apps are unaffected.
 
 Settings apply to new playback, including Live TV. During playback, **More > Upscaling** on Apple TV or **Upscaling** in **Playback options**/**Playback settings** on mobile changes upscaling without changing your saved default. Playback reloads around your position; this is not an instant comparison. Live TV, disc menus, separate-audio videos, and some share connections do not offer that switch.
 

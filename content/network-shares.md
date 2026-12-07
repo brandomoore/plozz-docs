@@ -48,7 +48,7 @@ For each share, Plozz keeps at most 2,000 recent history entries per profile, so
 Keep shortcuts to streaming-service titles alongside your own videos using `.strmlnk` files. These small text files open the destination outside Plozz instead of playing video in Plozz.
 
 1. In your shared folder, create a UTF-8 text file named for the movie or episode, ending in `.strmlnk`.
-2. Put one direct HTTPS title link inside, with no other text. Supported destinations are Apple TV, Prime Video, YouTube, Movies Anywhere, and Fandango at Home. Service homepages, YouTube Shorts, and shortened links other than `youtu.be` are not accepted. The file must be no larger than 8 KiB.
+2. Put one direct HTTPS title link inside, with no other text. Supported destinations are Apple TV, Netflix, Prime Video, YouTube, Movies Anywhere, and Fandango at Home. For Netflix, use a `/title/` link, not a `/watch/` link. Service homepages, YouTube Shorts, and shortened links other than `youtu.be` are not accepted. The file must be no larger than 8 KiB.
 3. Rescan the share and open the title. If other copies are available, open the ellipsis **More actions** menu. Choose the share under **Server**, then the link under **Source**, where offered.
 4. Choose the button naming the destination service, or **Open Link** if the destination has not loaded yet.
 

@@ -6,9 +6,9 @@ Find popular and upcoming movies and shows, including titles outside your librar
 
 Open **Search** with its field empty to browse suggestions. Typing replaces the rows with results; clearing the text brings the rows back.
 
-If suggestions are missing, open **Settings > Screens & Navigation > App navigation**. Under **Search**, enable **Show Discover in Search**, then return to Search.
+If suggestions are missing, open **Settings > Screens & Navigation > Search**, enable **Show Discover in Search**, then return to Search.
 
-This choice stays with your profile on this device; **Reset Navigation** leaves it unchanged. Kids profiles cannot enable discovery. On iPhone/iPad, suggestions also need a network connection and **Offline Mode** off.
+This choice can [sync or transfer with your profile](/profiles-and-sync/); **Reset Navigation** leaves it unchanged. Kids profiles cannot enable discovery. On iPhone/iPad, suggestions need a connection and **Offline Mode** off.
 
 ## Find something to watch
 
@@ -16,7 +16,7 @@ Browse **Trending**, **Popular Movies**, **Upcoming Movies**, **Popular Series**
 
 Open a title to see its details. An accessible library copy can play normally. You can save missing titles to your [Watchlist](/watchlist/) or [request them through Seerr](/media-requests/) when those actions are offered. Upcoming release information is not a playable file or a promised addition.
 
-To follow dates for shows you watch and movies you save or request, use your [Upcoming calendar](/upcoming/) instead.
+Follow release dates for titles you watch, save, or request in your [Upcoming calendar](/upcoming/).
 
 ## Narrow the recommendations
 
@@ -31,7 +31,7 @@ Both start off and are saved for your profile. **Clear Filters** resets them wit
 
 ## Search instead of browsing
 
-Enter a title in Search. **Top Results** brings the strongest matches together; **Movies**, **TV Shows**, **Episodes**, and **Other** appear when they have results.
+Enter a title or person's name. **Top Results** combines the strongest matches; **Movies**, **TV Shows**, **Episodes**, **Other**, and **Cast & Crew** appear when they have results. [Open a person](/library/#find-cast-and-crew) for credits.
 
 With Seerr connected and Show Discover in Search enabled, results can include missing titles. Apple TV offers a **Not in Your Library** tab; mobile marks those titles within the other result tabs. Open details to review a request, not to play an unavailable file.
 

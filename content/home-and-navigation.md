@@ -1,6 +1,6 @@
 # Home and navigation
 
-Choose featured titles and arrange rows and shortcuts.
+Arrange featured titles, rows, and shortcuts.
 
 ## Choose the hero
 
@@ -11,7 +11,7 @@ Open **Settings > Screens & Navigation > Home > Hero**.
 3. For Random from Library, open **Choose libraries** to narrow the selection. For Collections, open **Choose collections** and select the collections you want. Discovery reveals **Discovery providers**; suggestions may be outside your library and requests need Seerr.
 4. Return to Hero to set **Items to show**, **Advance automatically**, and **Ratings**. **Trailers & music** opens [preview choices](/trailers-and-previews/#choose-trailers-and-previews).
 
-Kids profiles exclude Discovery; [Discover filters](/discover/) are separate.
+Kids profiles exclude Discovery.
 
 ## Choose row style on Apple TV
 
@@ -25,7 +25,7 @@ Open **Settings > Screens & Navigation > Home > Rows**.
 
 Under **Preset**, choose **Match server** to follow server rows as sources change, or **Combined rows** to group libraries; some rows stay separate. Confirming replaces your Home arrangement, not server settings. Plex follows promoted rows, not another client's pins.
 
-Choose **Add row**, or open a row for **Remove from Home**. Choose **Edit**, move rows, then **Done**; holding a row offers **Reorder**. Manual changes select **Custom**, stopping automatic adaptation. Reselect Match server to resume it.
+Choose **Add row**, or open a row for **Remove from Home**. Choose **Edit**, move rows, then **Done**; holding a row offers **Reorder**. Manual changes select **Custom**, stopping automatic adaptation; Match server resumes it.
 
 Removing rows does not restrict access. Unavailable rows stay saved: open **Details**, check the source and server user, then **Retry**. **Section unavailable in the latest refresh** can mean an empty or changed row.
 
@@ -41,11 +41,13 @@ Use **Add row > Custom row** to [build a collection row](/custom-home-rows/).
 
 ## Rename rows and shortcuts
 
-Under **Home > Rows**, open a row and edit **Row name** (**Name** for custom rows). For shortcuts, open **App navigation**. Under **Hide or Reorder Navigation**, hold a shortcut, choose **Rename**, then edit Name.
+Under **Home > Rows**, open a row and edit **Name**. Most also offer **Layout**: keep **Default** or use the [custom-row card choices](/custom-home-rows/#set-the-order-and-appearance). Continue Watching has [separate artwork choices](/spoiler-protection/#change-continue-watching-cards).
+
+For shortcuts, open **App navigation**. Under **Hide or Reorder Navigation**, hold a shortcut, choose **Rename**, then edit Name.
 
 On Apple TV, closing the keyboard saves, including Back; choose **Retry** after **Couldn't save**. On mobile, use the **Save changes** checkmark. A blank name restores the default.
 
-Home-row names can [sync](/profiles-and-sync/). Shortcut names stay local, except Watchlist uses its Home-row name.
+Home-row names and appearance can [sync](/profiles-and-sync/). Shortcut names stay local, except Watchlist uses its Home-row name.
 
 ## Keep older Continue Watching titles
 
@@ -78,15 +80,15 @@ Open **Settings > Screens & Navigation > App navigation**. On Apple TV, choose a
 | **Sidebar** | The native sidebar opens from the top left. |
 | **Top Bar** | Destinations scroll across the top. |
 
-Leave Settings to apply. All support [All Libraries](/combined-libraries/).
+Leave Settings to apply. All support [combined libraries](/combined-libraries/).
 
 Under **Hide or Reorder Navigation**, hold a shortcut to rename, hide, show, or move it; drag to reorder on mobile. **Reset Navigation** restores shortcut order and visibility, not names, library tabs, access, or **Show Discover in Search**. Navigation stays local to this profile and device.
 
 Apple TV sidebars always retain **Settings**; if hidden in Top Bar, use the profile picker.
 
-On mobile, Home, Upcoming, Downloads, and Search start shown when relevant. Libraries and **All Libraries** start **Hidden**: hold one and choose **Show**.
+On mobile, libraries and **All Libraries** start **Hidden**: hold one and choose **Show**.
 
-Below the shortcut list, **Show Discover in Search** controls [Search suggestions](/discover/) and Seerr results, not Home's Discovery content.
+Configure [Search suggestions](/discover/) separately under **Screens & Navigation > Search > Show Discover in Search**.
 
 If mobile **Settings** is missing, use your profile avatar on **Home**, **Search**, **Downloads**, or a library.
 
@@ -94,4 +96,4 @@ Compact native navigation puts extra shortcuts under **More**. On iOS/iPadOS 26 
 
 Under **Screens & Navigation > Movie & show details**, choose [Trailers & music](/trailers-and-previews/#choose-trailers-and-previews), scores, and age recommendations.
 
-See [library customization](/customize-libraries/), [appearance](/appearance/), and [Continue Watching artwork](/spoiler-protection/#change-continue-watching-cards).
+See [library customization](/customize-libraries/) and [appearance](/appearance/).

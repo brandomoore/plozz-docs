@@ -12,7 +12,7 @@ Loaded rows with more titles can offer a larger grid: **Recently Added**, suppor
 
 The Home **Watchlist** shortcut opens the regular [Watchlist page](/watchlist/#filter-and-sort-the-page), with its saved browse preferences.
 
-**Coming Soon** opens your [Upcoming calendar](/upcoming/), not the filterable grid described below.
+Home's **Upcoming** row opens your [calendar](/upcoming/), not the filterable grid described below.
 
 ## Edit a Home row on iPhone/iPad
 

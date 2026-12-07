@@ -1,16 +1,22 @@
 # Find and organize media
 
-Browse your libraries, search for a title, or [open one from a shortcut](/library-links/).
+Browse your libraries, find people, or [open a title from a shortcut](/library-links/).
 
 ## Search for a title
 
-Open **Search** and enter a movie, show, or episode name. Results update as you type; select a result to open its details.
+Open **Search** and enter a movie, show, episode, or person's name. Results update as you type; select a result for details.
 
-On iPhone/iPad, type in **Movies, shows, and episodes**. Tap outside the field to hide the keyboard without clearing your results. **Clear search**, inside the field, removes the text; **Cancel search**, beside it, also closes the keyboard.
+The field says **Movies, shows, and people**. On iPhone/iPad, tap outside to hide the keyboard. **Clear search** removes text; **Cancel search** also closes the keyboard.
 
 Search uses your enabled libraries and authorized server users. **Top Results** combines the strongest matches; select a media-type tab to narrow them. Adding the release year can help distinguish remakes.
 
-With [Seerr](/media-requests/), missing-title results can offer requests, not playback. [Search and Discover](/discover/#search-instead-of-browsing) explains the result labels. Leave Search empty for suggestions.
+With [Seerr](/media-requests/), missing-title results can offer requests, not playback. [Search and Discover](/discover/#search-instead-of-browsing) explains the labels and empty-field suggestions.
+
+## Find cast and crew
+
+Search an actor or filmmaker's name, then choose **Cast & Crew** when offered. Select a person for their biography and credits, or open them from a title's cast.
+
+**Known for** can include titles outside your library; other credits group under library names. Select **MORE** on a shortened biography, or a credit for details. Names and credits depend on your sources; finding a title does not grant playback access.
 
 ## Browse a library
 
@@ -45,9 +51,7 @@ Choose **Folders** to follow the server's original organization instead. Open a 
 
 Below the videos and cast, read **About**, **Ratings**, [Release & Availability](/media-requests/#read-release-and-availability-information), **Details**, **Crew**, and **Playback**, when available. Playback describes the selected file, not measured connection speed. **Total Seasons** and **Total Episodes** count the whole show, not your available or unwatched episodes.
 
-Select a shortened description or **MORE** for full information. On mobile, choose **Done** in an expanded group or **Close** in the description reader. On Apple TV, press Back.
-
-Select a cast member for a biography and **Known for** titles, followed by credits grouped under your library names. Select **MORE** on a shortened biography, or a credit to open its details. Known for can include titles outside your library; a credit does not grant playback. Related titles open their own detail pages too.
+Select a shortened description or **MORE**. On mobile, choose **Done** in an expanded group or **Close** in the description reader. On Apple TV, press Back.
 
 ## Watch a trailer
 

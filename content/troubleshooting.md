@@ -40,7 +40,7 @@ Before deleting copies, check [Offline Mode](/downloads/#browse-only-your-downlo
 
 ## Sync or tracker settings keep changing
 
-Check your profile/account. Use [Tracker Retry](/trackers/) before reconnecting. For [sync errors](/profiles-and-sync/#recover-sync-without-erasing-your-setup), check iCloud status; don't reset a temporary outage.
+Check your profile/account. [Retry the connection](/trackers/#recover-a-connection) before reconnecting a tracker. For [sync errors](/profiles-and-sync/#recover-sync-without-erasing-your-setup), check iCloud status; don't reset during outages.
 
 ## Report a problem
 
@@ -52,4 +52,4 @@ Use [Playback Info](/platform-controls/#read-playback-information) for stream/bu
 
 In mobile **Recent Activity**, choose **Refresh**, then filter or search. **Copy** saves a summary without message text. Review messages or screenshots for private details before sharing.
 
-Error details need no [sharing consent](/feedback-and-bugs/#choose-diagnostics-sharing); developer submissions do. Remove secrets and private playlist URLs before posting.
+Error details need no [sharing consent](/feedback-and-bugs/#choose-diagnostics-sharing); developer submissions do. Remove secrets and playlist URLs before posting.

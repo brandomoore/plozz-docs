@@ -1,6 +1,6 @@
 # Organize channels and fix listings
 
-Find stations, browse schedules, and fix [Live TV](/live-tv/) listings without removing sources.
+Find stations and fix [Live TV](/live-tv/) listings without removing sources.
 
 ## Choose where Live TV opens
 
@@ -20,7 +20,7 @@ In **More > Filters**, choose **Category**, **Language**, **Country**, **Favorit
 
 Hold a program in the guide and choose **Guide time**. Select **Earlier** or **Later** to jump in two-hour steps, or **Now** for current listings. The guide reopens at that time.
 
-These controls browse listings, not recordings. Available dates depend on your source.
+Supported IPTV programs can offer [**Replay** or **Watch from Start**](/live-tv-replay/#replay-a-program). Available dates depend on your source.
 
 ## Wait for an IPTV guide
 
@@ -42,7 +42,7 @@ On Apple TV, open **Manage channels** in Live TV's sidebar. On iPhone/iPad, open
 - In **Countries and languages**, enable **Filter IPTV by country or language** and select tags. A country or language match is enough. Playlists supply the tags; untagged channels may be hidden.
 - In **Hidden channels**, use **Show channel** to make an individual exception. **Reset category and region visibility** keeps individually hidden channels and scan exclusions.
 
-Check other filters too; unavailable favorites stay saved.
+Unavailable favorites stay saved.
 
 ## Tidy channel names
 

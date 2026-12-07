@@ -34,4 +34,4 @@ Eligible completions can reach [connected trackers](/trackers/) and matching cop
 
 Select a custom channel's name to edit it; hold it for **Delete channel**. Deleting removes the channel, not its media.
 
-Changes begin after already-published programs; check the preview's start time. Let the [library catalogue finish syncing](/profiles-and-sync/#sync-live-tv-deliberately) before expecting the same schedule on another device.
+Changes begin after already-published programs; check the preview's start time. For matching lineups elsewhere, enable [schedule sync](/profiles-and-sync/#sync-live-tv-deliberately) on each device and let it finish.

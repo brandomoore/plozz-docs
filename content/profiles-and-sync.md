@@ -1,25 +1,25 @@
 # Profiles and sync
 
-Bring profiles, preferences, and supported sign-ins to another device.
+Bring your profiles, preferences, and supported sign-ins to another device.
 
 ## Use the right profile
 
-Manage [profiles and authorization](/profiles-and-locks/) in **Settings > Profiles**.
+Manage [profiles](/profiles-and-locks/) in **Settings > Profiles**.
 
 ## Sync settings
 
 1. Use the same iCloud account on each device. Choose **Enable iCloud Sync** during setup, or open **Settings > iCloud Sync** later. Turn on **Sync With iCloud** on Apple TV, or **iCloud Sync** on iPhone/iPad. **Not now** leaves an existing cloud setup untouched.
 2. Choose **Sync Now**, then complete setup for servers marked **Needs sign-in**.
 
-iCloud Sync carries profiles, preferences, server details, watchlist state, supported Live TV configuration, and tracker sign-ins—not videos. Sign-ins use encrypted storage; server access is still required.
+iCloud Sync carries profiles, preferences, server details, watchlist state, supported Live TV configuration, and tracker sign-ins—not videos. Sign-ins are encrypted; server access is still required.
 
 Compatible Silo servers can automatically approve this device for a PIN-free profile. Otherwise, sign in and obtain approval; saved PIN authorization is not copied.
 
-[Source selections and names](/servers/#rename-or-remove-a-source), [library arrangements](/customize-libraries/), and [Watchlist browse choices](/watchlist/#filter-and-sort-the-page) sync. Open Plozz on Apple TV to receive changes. Turning sync off keeps cloud data.
+[Source choices](/servers/#rename-or-remove-a-source), [library arrangements](/customize-libraries/), [Watchlist sorting](/watchlist/#filter-and-sort-the-page), and [Search suggestions](/discover/#open-discover) sync too. Open Plozz on Apple TV to receive changes. Turning sync off keeps cloud data.
 
 ## Decide which sign-ins to save
 
-With sync on, **Save Sign-ins to iCloud?** can appear for existing sign-ins after setup. Review the servers and users:
+With sync on, **Save Sign-ins to iCloud?** can appear after setup. Review the servers and users:
 
 - **Keep on This Device** declines that upload; profiles and settings still sync.
 - **Save to iCloud** lets your other devices restore these sign-ins.
@@ -28,9 +28,9 @@ New sign-ins can sync after Plozz verifies the iCloud account. Changing iCloud a
 
 ## Restore an existing setup
 
-During first setup, **Restoring setup from iCloud…** shows profiles, servers, and sign-in progress.
+During setup, **Restoring setup from iCloud…** shows progress.
 
-For **Couldn't restore your setup**, check internet and iCloud sign-in, then **Retry**. **Set up manually** pauses stalled or failed restoration while you finish setup. Sync stays on; cloud data stays intact.
+For **Couldn't restore your setup**, check internet and iCloud sign-in, then **Retry**. **Set up manually** pauses stalled restoration; sync stays on and cloud data stays intact.
 
 ## Keep device-specific choices local
 
@@ -42,7 +42,9 @@ Downloads, [Offline Mode](/downloads/#browse-only-your-downloads), automatic sig
 
 ## Sync Live TV deliberately
 
-Source addresses, channel settings, guide mappings, and library schedules can sync per profile. Playlist/guide addresses and supported imported playlists use encrypted storage. Library channels need their catalogue synced to reproduce schedules.
+Source addresses, channel settings, guide mappings, and library schedules can sync per profile. Playlist/guide addresses and supported imported playlists use encrypted storage.
+
+With iCloud Sync on, **Sync on This Device** offers **Sync Auto-Generated Plozz Channels**, initially on. It controls library-channel definitions and schedules, including custom channels, for all profiles here. Turning it off keeps cloud copies and does not stop other Live TV settings syncing. When re-enabled, let sync finish before comparing lineups.
 
 IPTV account sign-in's **Playlist file** stays on this device. Use a URL or import the M3U elsewhere.
 
@@ -50,7 +52,7 @@ Grant Kids-profile [playlist approvals](/live-tv/#approve-playlist-sources-for-k
 
 ## Set up another device
 
-Use the same local network and allow Local Network access.
+Use the same network and allow Local Network access.
 
 1. On the device receiving your setup, choose **Set up from another device** on Apple TV or **Set Up from Another Device** on iPhone/iPad. After mobile setup, find **Set Up From Another Device** under **This Device** in **Settings > iCloud Sync**.
 2. On the configured device, open **Settings > iCloud Sync**. On Apple TV, also choose **Set Up Another Device**.
@@ -58,9 +60,7 @@ Use the same local network and allow Local Network access.
 
 When verification codes appear, approve only if they match. QR and same-iCloud pairing can verify without comparison.
 
-Apple TV can also display a setup QR code for iPhone/iPad.
-
-Check **Needs sign-in** afterward. Silo needs separate approval. Seerr account sessions stay local; supported API-key connections can transfer without replacing existing connections. Older apps can need manual Seerr setup.
+Check **Needs sign-in** afterward. Silo needs separate approval. Seerr sessions stay local; supported API-key connections transfer without replacing existing ones. Older apps may need manual setup.
 
 ## Keep watch history separate
 
@@ -74,13 +74,13 @@ Updates wait while offline or a source is unreachable. Turn **Offline Mode** off
 
 ## Understand sync data sizes
 
-In **Settings > iCloud Sync > Troubleshooting**, **Sync Data on This Device** shows prepared data. Choose **Refresh Breakdown** to update it.
+Under **Settings > iCloud Sync > Troubleshooting**, choose **Refresh Breakdown** to update **Sync Data on This Device**.
 
-Sizes aren't iCloud storage usage; counts omit deletions. Plozz Channels includes its catalogue, but downloads, guides, iCloud Keychain logins, and separate Trakt sign-ins are excluded.
+Sizes aren't iCloud storage usage; counts omit deletions. Downloads, guides, iCloud Keychain logins, and separate Trakt sign-ins are excluded.
 
 ## Recover sync without erasing your setup
 
-Check the iCloud account and **Needs sign-in**, then try **Sync Now**. For a temporary iCloud outage, wait rather than reset. A data-preparation error does not mean saved data was removed.
+Check the iCloud account and **Needs sign-in**, then try **Sync Now**. Wait out temporary iCloud outages rather than reset. A preparation error does not mean saved data was removed.
 
 Under **Settings > iCloud Sync > Troubleshooting**, **Reload From iCloud** retries shared settings. **Reset Sync** replaces iCloud data with this device's copy; choose the setup you intend to keep.
 

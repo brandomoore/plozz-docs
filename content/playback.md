@@ -57,7 +57,7 @@ Enable **Settings > Playback > Ask to resume or start over** to choose before re
 
 ## Autoplay and skipping
 
-Under **Settings > Playback**, **Autoplay next episode** and **Autoplay next playlist item** default on. **Show Up Next card** controls the preview separately; its lead time applies without credits markers.
+Under **Settings > Playback**, **Autoplay next episode** and **Autoplay next playlist item** default on. **Show Up Next card** controls the preview separately; **Time before the end** applies without credits markers.
 
 Select **Up Next** to start the next episode. To keep watching the credits, press Back or swipe up while the card is focused on Apple TV, or tap the mobile **Dismiss Up Next** close button. Dismissing cancels the countdown, not end-of-episode autoplay. Turn off Autoplay next episode to stop that.
 
@@ -75,7 +75,7 @@ Choose a chapter under **Chapters** below the timeline; paused playback stays pa
 
 Open **Continue Watching** below the timeline: press down on Apple TV, or scroll the tabs sideways on iPhone/iPad if needed.
 
-Choose a card to save your place and resume that title after any prompts. The list uses Home's loaded titles, leaving out this video and other episodes of its show from the same source. It hides when nothing remains.
+Choose a card to save your place and resume that title after any prompts. The list uses Home's loaded titles, excluding this video and its show's other episodes from the same source. It hides when nothing remains.
 
 In **Settings > Playback > Player tabs**, enable **Chapters**, **Cast**, **Episodes**, **Playlist**, or **Continue Watching**. Tabs need content; **Info** stays available.
 
