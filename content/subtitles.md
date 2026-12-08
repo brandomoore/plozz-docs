@@ -10,7 +10,7 @@ Choose captions while watching, then save your language and appearance preferenc
 
 Original track names help distinguish versions in the same language. An **auto** label means Plozz inferred the language from the text, not that it translated the captions.
 
-Search requires server subtitle services; shares use existing subtitles. **File match** means the server matched this video file, not just its title or language. Try a marked result when captions drift.
+For missing languages, [find and download captions](/find-subtitles/) through your server or an optional online service, including for network shares. **File match** means the server matched this video file, not just its title or language; it is not a timing guarantee.
 
 On iPhone/iPad, [update offline subtitles](/downloads/#update-offline-subtitles) while connected, then test the saved copy offline.
 
@@ -56,7 +56,7 @@ Turn it off to restore the file's styling. **Reset to App Default** restores Plo
 
 **Settings > Subtitles** controls automatic display, language, downloads, and SDH preferences.
 
-On iPhone/iPad, **Preferred language code** accepts a code such as `en` for English; leave it blank to follow the device language.
+Choose **Subtitle language**, or **Device Default** to follow the device language. On iPhone/iPad, **More languages** opens a searchable list; select a language to apply it and return.
 
 Enable **Set separately for movies, TV shows & anime** to give each its own rule; otherwise **Show subtitles** applies to everything.
 
@@ -70,9 +70,7 @@ For mistimed text, use the **Subtitle Sync** clock button on Apple TV. On mobile
 
 ## Missing, wrong, or drifting subtitles
 
-Check the version, language, and remembered series choice. For unavailable or incomplete searches, check account permissions and server subtitle providers; incomplete results do not mean no matches.
-
-Search again after results expire. If a download cannot be confirmed, check the track list before retrying; it may already be added.
+Check the version, language, and remembered series choice. For search/download errors, see [subtitle service recovery](/find-subtitles/#if-search-or-download-fails).
 
 Use delay for a steady offset. Increasing drift suggests a different release or cut; try a matching track instead.
 

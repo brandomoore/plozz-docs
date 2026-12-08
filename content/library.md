@@ -1,16 +1,22 @@
 # Find and organize media
 
-Browse your libraries, find people, or [open a title from a shortcut](/library-links/).
+Browse libraries, find people, or [use a shortcut](/library-links/).
 
 ## Search for a title
 
-Open **Search** and enter a movie, show, episode, or person's name. Results update as you type; select a result for details.
+Open **Search** and enter a title or person's name. Select a result for details.
 
-The field says **Movies, shows, and people**. On iPhone/iPad, tap outside to hide the keyboard. **Clear search** removes text; **Cancel search** also closes the keyboard.
+The field says **Movies, shows, and people**. On iPhone/iPad, **Clear search** removes text; tapping outside hides only the keyboard.
 
-Search uses your enabled libraries and authorized server users. **Top Results** combines the strongest matches; select a media-type tab to narrow them. Adding the release year can help distinguish remakes.
+Search covers enabled libraries and authorized server users. **Top Results** combines matches; media-type tabs narrow them. Add a release year to distinguish remakes.
 
-With [Seerr](/media-requests/), missing-title results can offer requests, not playback. [Search and Discover](/discover/#search-instead-of-browsing) explains the labels and empty-field suggestions.
+With [Seerr](/media-requests/), missing titles can offer requests, not playback. [Discover](/discover/#search-instead-of-browsing) explains these labels and browsing suggestions.
+
+## Reopen a recent result on iPhone or iPad
+
+Tap the empty search field. Under **Recently Searched**, select a title or person to reopen it. These device-local shortcuts remember opened results, not typed queries. They belong to this profile; access or online/offline changes can hide entries.
+
+Choose **Clear** to remove shortcuts, not your Watchlist or watch history. **Cancel search** restores enabled browsing suggestions.
 
 ## Find cast and crew
 
@@ -37,15 +43,13 @@ Press and hold a card on Apple TV, or touch and hold on iPhone/iPad, for actions
 
 To choose another copy, open the detail page's ellipsis **More actions** menu. See [Choose among copies](/combined-libraries/#choose-among-copies) for its server and file choices.
 
-Network shares can hold [streaming-service shortcuts](/network-shares/#open-links-to-streaming-services).
-
-For a Blu-ray folder, use [disc playback](/disc-playback/) to choose the main video, a supported menu, or a numbered disc playlist.
+See [streaming-service shortcuts](/network-shares/#open-links-to-streaming-services) for share links, or [disc playback](/disc-playback/) for Blu-ray folders, menus and numbered playlists.
 
 ## Browse an Emby mixed-content library
 
 Open the library enabled under **Settings > Sources**. **Browse** brings its movies and shows together, including titles inside folders.
 
-Choose **Folders** to follow the server's original organization instead. Open a folder to see its contents, then select a movie or show. A folder containing just one movie still opens before the movie. These choices do not rearrange server files.
+Choose **Folders** for the server's original organization, then open a folder and select a title. Even a single-movie folder opens before the movie. These choices do not rearrange server files.
 
 ## Read more about a title
 
@@ -55,13 +59,13 @@ Select a shortened description or **MORE**. On mobile, choose **Done** in an exp
 
 ## Watch a trailer
 
-On details, choose **Trailer** or **Watch on YouTube** when offered. [Trailers and previews](/trailers-and-previews/) explains in-app versus external playback, autoplay, sound, and Apple TV's full-screen controls.
+On details, choose **Trailer** or **Watch on YouTube**. See [Trailers and previews](/trailers-and-previews/) for availability, autoplay, sound and full-screen controls.
 
 ## Watch extras
 
 Scroll to **Extras** on details for bonus videos. Select one to watch, or use **Try Again** after a loading error.
 
-Other sources may offer different extras; an empty row disappears. Reopen to resume when supported. Plex keeps recent progress locally for this profile and server user; older positions may disappear as history fills.
+An empty row disappears. Reopen to resume when supported. Plex keeps recent progress locally for this profile and server user; older positions may disappear as history fills.
 
 Watching an extra or trailer does not mark the main movie or episode watched, copy progress to matching titles on other servers, or send a watch to connected trackers. Trailers never appear in Continue Watching.
 
@@ -79,6 +83,6 @@ Check the [profile and server user](/profiles-and-locks/), library checkmarks in
 
 ## Catch up after watching elsewhere
 
-After watching elsewhere or changing your server's library, return to Plozz while connected. Home refreshes on app return, or after about 15 seconds away within Plozz. After five minutes away, details recheck your progress and, for shows, seasons and episodes.
+After watching elsewhere or changing the server library, return while connected. Home refreshes on app return or after about 15 seconds away within Plozz. After five minutes away, details recheck progress, seasons and episodes.
 
 For stale episode availability on iPhone/iPad, open the show's **Downloads**, select a season, then choose **Refresh Episodes**. [Season Requests](/media-requests/#request-missing-seasons) separately checks missing seasons. Unavailable episode entries are not downloadable files.

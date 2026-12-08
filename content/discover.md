@@ -4,7 +4,7 @@ Find popular and upcoming movies and shows, including titles outside your librar
 
 ## Open Discover
 
-Open **Search** with its field empty to browse suggestions. Typing replaces the rows with results; clearing the text brings the rows back.
+Open **Search** to browse suggestions; typing shows results. Return by clearing the field on Apple TV or choosing **Cancel search** on iPhone/iPad. An active empty mobile field shows [recently opened results](/library/#reopen-a-recent-result-on-iphone-or-ipad) instead.
 
 If suggestions are missing, open **Settings > Screens & Navigation > Search**, enable **Show Discover in Search**, then return to Search.
 
@@ -14,15 +14,15 @@ This choice can [sync or transfer with your profile](/profiles-and-sync/); **Res
 
 Browse **Trending**, **Popular Movies**, **Upcoming Movies**, **Popular Series**, and **Upcoming Series**, in that order. Move along a row to load more titles.
 
-Open a title to see its details. An accessible library copy can play normally. You can save missing titles to your [Watchlist](/watchlist/) or [request them through Seerr](/media-requests/) when those actions are offered. Upcoming release information is not a playable file or a promised addition.
+Open a title for details. An accessible library copy can play. Save missing titles to your [Watchlist](/watchlist/) or [request them through Seerr](/media-requests/) when offered. Release information is not a playable file or a promised addition.
 
 Follow release dates for titles you watch, save, or request in your [Upcoming calendar](/upcoming/).
 
 ## Narrow the recommendations
 
-Clear the search field. On iPhone/iPad, also tap outside it to dismiss the keyboard and reveal the filters.
+Leave the field empty on Apple TV. On iPhone/iPad, **Cancel search** restores rows and filters; hiding the keyboard alone does not.
 
-Open the funnel menu beside the first row heading on Apple TV, or in the page header or toolbar on mobile. On Apple TV, its **All** label changes to your choices or their count.
+Open the funnel menu beside the first row heading on Apple TV, or in the page header on mobile. On Apple TV, its **All** label changes to your choices or their count.
 
 - **Available now** keeps titles with a playable copy in your enabled libraries and hides both Upcoming rows. Seerr availability alone does not guarantee your profile can play a title; check the source connection if one is missing.
 - **Hide watched** removes titles Plozz knows you have watched.

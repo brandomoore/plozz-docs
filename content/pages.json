@@ -481,6 +481,14 @@
           "source": "Sources/AppShelliOS/PlozziOSSearchView.swift"
         },
         {
+          "text": "Recently Searched",
+          "source": "Sources/AppShelliOS/PlozziOSSearchView.swift"
+        },
+        {
+          "text": "Clear",
+          "source": "Sources/AppShelliOS/PlozziOSSearchView.swift"
+        },
+        {
           "text": "Settings",
           "source": "Sources/AppShell/MainTabView.swift"
         },
@@ -955,6 +963,10 @@
         {
           "text": "Show Discover in Search",
           "source": "Sources/FeatureSettings/PreferenceDetailViews.swift"
+        },
+        {
+          "text": "Cancel search",
+          "source": "Sources/AppShelliOS/PlozziOSSearchView.swift"
         },
         {
           "text": "Reset Navigation",
@@ -3736,7 +3748,15 @@
           "source": "Sources/AppShelliOS/PlozziOSSettingsView.swift"
         },
         {
-          "text": "Preferred language code",
+          "text": "Subtitle language",
+          "source": "Sources/AppShelliOS/PlozziOSSettingsView.swift"
+        },
+        {
+          "text": "Device Default",
+          "source": "Sources/AppShelliOS/PlozziOSSettingsView.swift"
+        },
+        {
+          "text": "More languages",
           "source": "Sources/AppShelliOS/PlozziOSSettingsView.swift"
         },
         {
@@ -3762,6 +3782,118 @@
         {
           "text": "Behavior",
           "source": "Sources/AppShelliOS/PlozziOSSettingsView.swift"
+        }
+      ],
+      "emphasis": []
+    }
+  },
+  {
+    "slug": "find-subtitles",
+    "title": "Find and download subtitles",
+    "seoTitle": "Find and download subtitles with Plozz or OpenSubtitles",
+    "description": "Find missing captions through your server or optional OpenSubtitles access. Set up direct search, choose a release, and understand privacy and download limits.",
+    "section": "Playback",
+    "kind": "guide",
+    "file": "find-subtitles.md",
+    "sources": [
+      "Sources/FeaturePlayback/PlayerOptionsPanel.swift",
+      "Sources/AppShelliOS/PlozziOSPlayerControlsOverlay.swift",
+      "Sources/AppShelliOS/PlozziOSSettingsView.swift",
+      "Sources/CoreUI/ProfileSettingsCategory.swift",
+      "Sources/FeatureSettings/OpenSubtitlesControls.swift",
+      "Sources/FeatureSettings/PreferenceDetailViews.swift",
+      "Sources/CoreModels/SubtitleBehavior.swift",
+      "Sources/OpenSubtitlesService/OpenSubtitlesClient.swift",
+      "Sources/FeaturePlayback/OpenSubtitlesFiles.swift",
+      "Sources/FeaturePlayback/RemoteSubtitleAcquisition.swift",
+      "Sources/FeaturePlayback/PlayerViewModel.swift",
+      "Sources/CoreModels/RemoteSubtitleContext.swift",
+      "Sources/FeaturePlayback/SubtitleDownloadPanel.swift",
+      "Sources/FeaturePlayback/PlayerOptionsMenuButton.swift",
+      "Sources/FeaturePlayback/PlayerMoreMenu.swift",
+      "Sources/CoreModels/SubtitleBehaviorStore.swift",
+      "Sources/CoreModels/ProfileSettingsSnapshot.swift",
+      "Sources/CoreSecureStore/Keychain.swift",
+      "Sources/AppShelliOS/PlozziOSOfflineSubtitles.swift",
+      "Sources/FeaturePlayback/TrackMenuBuilder.swift"
+    ],
+    "watch": [
+      "Sources/OpenSubtitlesService/",
+      "Sources/FeatureSettings/OpenSubtitlesControls.swift",
+      "Sources/FeaturePlayback/RemoteSubtitleAcquisition.swift",
+      "Sources/FeaturePlayback/OpenSubtitlesFiles.swift",
+      "Sources/CoreModels/SubtitleBehavior.swift",
+      "Sources/AppShelliOS/PlozziOSOfflineSubtitles.swift"
+    ],
+    "ui": {
+      "references": [
+        {
+          "text": "Settings",
+          "source": "Sources/AppShelliOS/PlozziOSSettingsView.swift"
+        },
+        {
+          "text": "Subtitles",
+          "source": "Sources/CoreUI/ProfileSettingsCategory.swift"
+        },
+        {
+          "text": "OpenSubtitles",
+          "source": "Sources/FeatureSettings/OpenSubtitlesControls.swift"
+        },
+        {
+          "text": "Use OpenSubtitles",
+          "source": "Sources/FeatureSettings/OpenSubtitlesControls.swift"
+        },
+        {
+          "text": "Sign in to OpenSubtitles",
+          "source": "Sources/FeatureSettings/OpenSubtitlesControls.swift"
+        },
+        {
+          "text": "Username",
+          "source": "Sources/FeatureSettings/OpenSubtitlesControls.swift"
+        },
+        {
+          "text": "Password",
+          "source": "Sources/FeatureSettings/OpenSubtitlesControls.swift"
+        },
+        {
+          "text": "Sign In",
+          "source": "Sources/FeatureSettings/OpenSubtitlesControls.swift"
+        },
+        {
+          "text": "Disconnect OpenSubtitles",
+          "source": "Sources/FeatureSettings/OpenSubtitlesControls.swift"
+        },
+        {
+          "text": "Playback options",
+          "source": "Sources/FeaturePlayback/PlayerOptionsMenuButton.swift"
+        },
+        {
+          "text": "Download subtitles…",
+          "source": "Sources/FeaturePlayback/PlayerOptionsPanel.swift"
+        },
+        {
+          "text": "Search & Download…",
+          "source": "Sources/FeaturePlayback/PlayerMoreMenu.swift"
+        },
+        {
+          "text": "Subtitle added",
+          "source": "Sources/FeaturePlayback/SubtitleDownloadPanel.swift"
+        },
+        {
+          "text": "Downloading subtitles",
+          "source": "Sources/FeatureSettings/PreferenceDetailViews.swift"
+        },
+        {
+          "text": "Automatically download",
+          "source": "Sources/FeatureSettings/PreferenceDetailViews.swift"
+        },
+        {
+          "text": "Download subtitles automatically",
+          "source": "Sources/AppShelliOS/PlozziOSSettingsView.swift"
+        },
+        {
+          "text": "Off",
+          "source": "Sources/FeaturePlayback/TrackMenuBuilder.swift"
         }
       ],
       "emphasis": []

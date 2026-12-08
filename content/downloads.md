@@ -38,7 +38,7 @@ Select episodes with their circles; open a row to change versions.
 
 One recommended version starts selected per episode; selecting more uses more storage. Movies allow one version. On a saved episode's details, hold the download button for **Choose Versions** to add another copy.
 
-Check **Selected** and free space under **Available**. Original shows **Size** when all file sizes are known. Smaller qualities need support from every listed item.
+Check **Selected** and **Available** space. Original shows **Size** when all file sizes are known; smaller qualities need support from every item.
 
 If preparation fails, check the connection and choose **Try Again**. **Cancel** starts no download.
 
@@ -70,9 +70,11 @@ On iOS/iPadOS 26 or later, a Live Activity can help background transfers. **Fini
 
 After a subtitle-saving warning, the video can still be complete.
 
-Reconnect, turn **Offline Mode** off, and open the movie/episode's menu in **Downloads**. Choose **Retry Subtitles**, or **Update Subtitles** to fetch changed subtitle files. Keep Plozz open under the owning profile; download network and speed limits still apply. This does not download the video again.
+Reconnect with **Offline Mode** off. In **Downloads**, open the movie/episode's menu and choose **Retry Subtitles** or **Update Subtitles**. Keep Plozz open in the profile that saved the video; download network and speed limits apply.
 
-Unsupported or oversized subtitle files can remain unavailable. Play the copy offline and check **Subtitles** afterward.
+Updates fetch captions from the video's source, without downloading video again. They do not include [direct OpenSubtitles downloads](/find-subtitles/).
+
+Check **Subtitles** offline afterward; unsupported or oversized files may be unavailable.
 
 ## Pause, resume, or remove
 
