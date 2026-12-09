@@ -21,6 +21,8 @@ Several movies can also share one folder. To give each movie its own poster, cop
 
 `Dark.S01E01.mkv` and `Dark 1x01.mkv` both identify season 1, episode 1 of *Dark*. Plozz also recognizes `Season 1 Episode 1`. The episode title is optional, and the show name can come from the folder instead: `Dark/Season 01/S01E01.mkv`.
 
+When two shows have the same title, give each its own folder with the year the series began, such as `Dark Matter (2015)` and `Dark Matter (2024)`. For an exact match, add the show's provider ID to the folder name. For example, `Dark Matter (2024) [tvdb-393159]` identifies the 2024 series. Use the show's ID, not an episode ID.
+
 Here's one way to add a show poster, season poster, and episode thumbnail:
 
 ```
