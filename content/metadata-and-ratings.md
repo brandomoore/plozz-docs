@@ -28,9 +28,19 @@ The optional token stays on this device and uses your TMDB rate limit. Never sha
 
 ## Use local metadata for network shares
 
-For movie/TV shares, NFO files alongside videos and images such as `poster.jpg`/`fanart.jpg` can supply descriptions and artwork. Match filenames (`Movie.mkv`/`Movie.nfo`), or use `tvshow.nfo` at the show's root.
+These filenames work on all [supported network shares](/network-shares/) scanned for movies or TV shows. They don't set folder icons in Personal Videos.
 
-[Rescan](/network-shares/#find-files-and-refresh) after changes. Invalid or ambiguous NFO files may be ignored; artwork preferences still determine which images appear.
+| What you want | Where to put the image |
+|---|---|
+| Movie poster | Beside `Night Train (2024).mkv`, use `Night Train (2024).jpg`. In a folder for just one movie, `poster.jpg` also works. |
+| Movie backdrop or logo | Beside that movie, use `Night Train (2024)-fanart.jpg` or `Night Train (2024)-clearlogo.png`. |
+| Show poster, backdrop or logo | In the show folder, above its seasons, use `poster.jpg`, `fanart.jpg` or `logo.png`. |
+| Season poster | Use `season 1-poster.jpg` in the show folder, or `poster.jpg` inside `Season 1`. |
+| Episode thumbnail | Beside `Harbor Lights S01E01.mkv`, use `Harbor Lights S01E01.jpg` or `Harbor Lights S01E01-thumb.jpg`. |
+
+When movies share a folder, match each video's filename so the image belongs to the right movie. For descriptions, use a matching `.nfo` file beside the video, or `tvshow.nfo` in the show folder.
+
+[Rescan the share](/network-shares/#find-files-and-refresh) after adding or renaming files. If online images still appear, check whether your [artwork preferences](/artwork/) put library images first. An online image can fill in for a missing or unreadable file.
 
 ## Understand scores and age information
 
