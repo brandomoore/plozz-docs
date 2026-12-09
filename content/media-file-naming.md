@@ -1,6 +1,6 @@
 # Name movies, episodes, and artwork
 
-If Plozz already finds the right movies and episodes, leave your files as they are. There's no required naming template or renaming app. These examples show what Plozz recognizes on [any supported network share](/network-shares/) and how to add your own artwork if you want it.
+For reliable matching, include the title and release year for movies, and the show name, season, and episode number for TV. Pick a consistent style that's easy for you to read. Plozz recognizes several ways to write those details on [any supported network share](/network-shares/); the examples below aren't required templates.
 
 ## Name a movie
 
@@ -15,7 +15,7 @@ Movies/
     logo.png
 ```
 
-If several movies share a folder, leave them there. Instead of `poster.jpg`, copy the video's *whole* name up to the extension: `Arrival (2016) [1080p].mkv` pairs with `Arrival (2016) [1080p].jpg`. For its backdrop or logo, add `-fanart` or `-clearlogo` to that same name before the image extension.
+Several movies can also share one folder. To give each movie its own poster, copy the video's *whole* name up to the extension: `Arrival (2016) [1080p].mkv` pairs with `Arrival (2016) [1080p].jpg`. For its backdrop or logo, add `-fanart` or `-clearlogo` to that same name before the image extension.
 
 ## Name a TV episode
 
@@ -48,6 +48,8 @@ Plozz reads the resulting filenames, not your renamer settings. If you already u
 - [Radarr](https://wiki.servarr.com/radarr/settings#movie-naming), *Standard Movie Format*: `{Movie CleanTitle} ({Release Year})` produces `Arrival (2016).mkv`.
 - [Sonarr](https://wiki.servarr.com/sonarr/settings#episode-naming), *Standard Episode Format*: `{Series Title} - S{season:00}E{episode:00} - {Episode Title}` produces `Dark - S01E01 - Secrets.mkv`.
 
-## If a title or picture looks wrong
+## Check a naming pattern
 
-If a movie or episode is misidentified, try a clearer name on just that file and [rescan the share](/network-shares/#find-files-and-refresh). If the title is right but the picture is wrong, leave the video alone. Check the image's folder, filename, and format, then check whether your profile [prefers library artwork](/artwork/#choose-the-main-source). An online image can fill in when local art is missing or unreadable.
+Try the pattern on one title before renaming a whole library. For example, `01.mkv` alone doesn't identify a show, but `Dark - S01E01.mkv` does. If an image is named after the video, update its name too. [Rescan the share](/network-shares/#find-files-and-refresh), then open the movie and check its title and year, or open the show and check that the episode appears in the expected season with the right number.
+
+If only the picture is wrong, check the image's folder, filename, and format, then check whether your profile [prefers library artwork](/artwork/#choose-the-main-source). An online image can fill in when local art is missing or unreadable.
