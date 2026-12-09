@@ -28,19 +28,9 @@ The optional token stays on this device and uses your TMDB rate limit. Never sha
 
 ## Use local metadata for network shares
 
-These filenames work on all [supported network shares](/network-shares/) scanned for movies or TV shows. They don't set folder icons in Personal Videos.
+For posters, backdrops, logos, and episode thumbnails, see [Name movies, episodes, and artwork](/media-file-naming/). These images belong to matched movies and shows, not folders in Personal Videos.
 
-| What you want | Where to put the image |
-|---|---|
-| Movie poster | Beside `Night Train (2024).mkv`, use `Night Train (2024).jpg`. In a folder for just one movie, `poster.jpg` also works. |
-| Movie backdrop or logo | Beside that movie, use `Night Train (2024)-fanart.jpg` or `Night Train (2024)-clearlogo.png`. |
-| Show poster, backdrop or logo | In the show folder, above its seasons, use `poster.jpg`, `fanart.jpg` or `logo.png`. |
-| Season poster | Use `season 1-poster.jpg` in the show folder, or `poster.jpg` inside `Season 1`. |
-| Episode thumbnail | Beside `Harbor Lights S01E01.mkv`, use `Harbor Lights S01E01.jpg` or `Harbor Lights S01E01-thumb.jpg`. |
-
-When movies share a folder, match each video's filename so the image belongs to the right movie. For descriptions, use a matching `.nfo` file beside the video, or `tvshow.nfo` in the show folder.
-
-[Rescan the share](/network-shares/#find-files-and-refresh) after adding or renaming files. If online images still appear, check whether your [artwork preferences](/artwork/) put library images first. An online image can fill in for a missing or unreadable file.
+For descriptions, put `Arrival (2016).nfo` beside `Arrival (2016).mkv`, or `tvshow.nfo` in a show's folder. [Rescan the share](/network-shares/#find-files-and-refresh) after adding or renaming files.
 
 ## Understand scores and age information
 

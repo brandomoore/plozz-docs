@@ -416,6 +416,27 @@
     }
   },
   {
+    "slug": "media-file-naming",
+    "title": "Name movies, episodes, and artwork",
+    "seoTitle": "Name network-share movies, TV episodes, and artwork for Plozz",
+    "description": "See where posters and thumbnails go, which image formats Plozz reads, and how to name videos with Sonarr, Radarr, or FileBot.",
+    "section": "Connect",
+    "kind": "reference",
+    "file": "media-file-naming.md",
+    "platforms": ["Apple TV", "iPhone", "iPad"],
+    "sources": [
+      "Sources/ProviderShare/ShareMediaParser.swift",
+      "Sources/ProviderShare/ShareLocalArtwork.swift",
+      "Sources/ProviderShare/ShareLocalArtworkProbeWorker.swift",
+      "Sources/ProviderShare/ShareScanner.swift",
+      "Sources/FeatureShareOnboarding/MediaShareTransportCatalog.swift",
+      "Sources/FeatureSettings/ServerDetailView.swift",
+      "Sources/CoreModels/ArtworkSettings.swift"
+    ],
+    "watch": ["Sources/ProviderShare/ShareLocalArtwork", "Sources/ProviderShare/ShareMediaParser"],
+    "ui": { "references": [], "emphasis": [] }
+  },
+  {
     "slug": "library",
     "platforms": [
       "Apple TV",

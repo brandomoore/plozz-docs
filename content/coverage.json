@@ -2369,6 +2369,10 @@
           "anchor": "use-local-metadata-for-network-shares"
         },
         {
+          "slug": "media-file-naming",
+          "anchor": "choose-an-image-format"
+        },
+        {
           "slug": "appearance",
           "anchor": "choose-artwork"
         }
