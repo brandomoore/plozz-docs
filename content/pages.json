@@ -419,7 +419,7 @@
     "slug": "media-file-naming",
     "title": "Name movies, episodes, and artwork",
     "seoTitle": "Name network-share movies, TV episodes, and artwork for Plozz",
-    "description": "See where posters and thumbnails go, which image formats Plozz reads, and how to name videos with Sonarr, Radarr, or FileBot.",
+    "description": "See examples of movie and episode names Plozz recognizes, where to put your own artwork, and optional patterns for Sonarr and Radarr.",
     "section": "Connect",
     "kind": "reference",
     "file": "media-file-naming.md",

@@ -33,7 +33,7 @@ Shares do not offer server-based streaming-quality controls; [offline downloads]
 
 Complete, decrypted Blu-ray folders can open as one title. See [disc playback](/disc-playback/) for main-video playback, supported menus, and history limits.
 
-For folder examples and Sonarr, Radarr, or FileBot settings, see [Name movies, episodes, and artwork](/media-file-naming/). For descriptions stored beside a video, see [local NFO files](/metadata-and-ratings/#use-local-metadata-for-network-shares).
+For examples of filenames Plozz recognizes and where to put your own posters, see [Name movies, episodes, and artwork](/media-file-naming/). For descriptions stored beside a video, see [local NFO files](/metadata-and-ratings/#use-local-metadata-for-network-shares).
 
 ## Keep your place
 
