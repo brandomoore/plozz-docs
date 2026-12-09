@@ -417,15 +417,18 @@
   },
   {
     "slug": "media-file-naming",
-    "title": "Name movies, episodes, and artwork",
-    "seoTitle": "Name network-share movies, TV episodes, and artwork for Plozz",
-    "description": "See examples of movie and episode names Plozz recognizes, where to put your own artwork, and optional patterns for Sonarr and Radarr.",
+    "title": "Name videos and artwork on a network share",
+    "seoTitle": "Name movies, TV episodes, personal videos, and artwork for Plozz",
+    "description": "See how Plozz matches movies and episodes, how personal video folders stay organized, where artwork goes, and optional Sonarr and Radarr examples.",
     "section": "Connect",
     "kind": "reference",
     "file": "media-file-naming.md",
     "platforms": ["Apple TV", "iPhone", "iPad"],
     "sources": [
       "Sources/ProviderShare/ShareMediaParser.swift",
+      "Sources/ProviderShare/ShareLibraryStore.swift",
+      "Sources/ProviderShare/ShareCatalogModels.swift",
+      "Sources/AppShell/UnifiedAddShareView.swift",
       "Sources/ProviderShare/ShareLocalArtwork.swift",
       "Sources/ProviderShare/ShareLocalArtworkProbeWorker.swift",
       "Sources/ProviderShare/ShareScanner.swift",
@@ -434,7 +437,10 @@
       "Sources/CoreModels/ArtworkSettings.swift"
     ],
     "watch": ["Sources/ProviderShare/ShareLocalArtwork", "Sources/ProviderShare/ShareMediaParser"],
-    "ui": { "references": [], "emphasis": [] }
+    "ui": {
+      "references": [{"text": "Personal Videos", "source": "Sources/AppShell/UnifiedAddShareView.swift"}],
+      "emphasis": []
+    }
   },
   {
     "slug": "library",

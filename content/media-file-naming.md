@@ -1,6 +1,6 @@
-# Name movies, episodes, and artwork
+# Name videos and artwork on a network share
 
-For reliable matching, include the title and release year for movies, and the show name, season, and episode number for TV. Pick a consistent style that's easy for you to read. Plozz recognizes several ways to write those details on [any supported network share](/network-shares/); the examples below aren't required templates.
+For movies and TV, use names that identify the title and distinguish it from similar releases. For home videos, use names that mean something to you. These examples work on [any supported network share](/network-shares/); they aren't required templates.
 
 ## Name a movie
 
@@ -34,6 +34,21 @@ TV Shows/
 ```
 
 The outer poster belongs to the show; the inner one belongs to season 1. You can also put `season 1-poster.jpg` in the show folder. Show backdrops and logos go beside the show poster as `fanart.jpg` and `logo.png`. The image named after the episode is its thumbnail; `Dark - S01E01 - Secrets-thumb.jpg` works too.
+
+Use season zero (`S00E01`) for a numbered special. For a date-based show, include the season and episode number if you know them; an air date alone doesn't reliably identify the episode. A file named `S01E01-E02` plays as one file, not two separately tracked episodes.
+
+## Organize personal videos
+
+When [connecting the folder](/network-shares/#connect-a-folder), choose **Personal Videos** for home movies and recordings. Group them by event, date, or whatever you'll look for later:
+
+```
+Family/
+  Summer trip/
+    2024-07-12 Lake walk.mov
+    First swim.mp4
+```
+
+Plozz shows the folders and filenames (without the video extension). It won't look up a movie or series for these clips, even if a name contains a year or `S01E01`. Choose a separate folder for personal videos if you also want Plozz to match commercial movies or shows.
 
 ## Choose an image format
 

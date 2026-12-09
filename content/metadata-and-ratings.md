@@ -28,7 +28,7 @@ The optional token stays on this device and uses your TMDB rate limit. Never sha
 
 ## Use local metadata for network shares
 
-For posters, backdrops, logos, and episode thumbnails, see [Name movies, episodes, and artwork](/media-file-naming/). These images belong to matched movies and shows, not folders in Personal Videos.
+For posters, backdrops, logos, and episode thumbnails, see [video naming and artwork examples](/media-file-naming/). These images belong to matched movies and shows, not folders in Personal Videos.
 
 For descriptions, put `Arrival (2016).nfo` beside `Arrival (2016).mkv`, or `tvshow.nfo` in a show's folder. [Rescan the share](/network-shares/#find-files-and-refresh) after adding or renaming files.
 
