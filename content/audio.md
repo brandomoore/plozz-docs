@@ -10,9 +10,11 @@ Compare the language, format, and any original track name to distinguish version
 
 In **Settings > Playback**, find **Audio**, then set **Preferred audio language**. Choose **Original language**, **Device language**, or a particular language. Enable **Set separately for movies, TV shows & anime** if you prefer different languages for each.
 
-Plozz can restore a movie's chosen track for the same unchanged copy, helping you keep commentary or a particular mix. Other matching copies can reuse its language, not that exact track. **Remember audio language per series** remembers a show's language across episodes and matching servers.
+Plozz can restore a movie's chosen track for the same unchanged copy, helping you keep commentary or a particular mix. Other matching copies can reuse its language, not that exact track.
 
-Remembered choices override your general preference. Choose again in **Audio**, or try [another version](/playback/) for missing tracks.
+**Remember audio per series** keeps a show's language and, when identifiable, its particular dub, commentary, or audio-description choice across episodes and matching servers. It looks for the closest unambiguous soundtrack match; it does not reuse an episode's track number.
+
+Remembered choices override your general preference. If that soundtrack is missing or ambiguous, Plozz still prefers its language when known, but may choose a different track. Choose again in **Audio**, or try [another version](/playback/) for missing tracks.
 
 ## Make a quiet video louder
 

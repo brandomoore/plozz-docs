@@ -1,16 +1,14 @@
 # Find and organize media
 
-Browse libraries, find people, or [use a shortcut](/library-links/).
+Find a title, person, or studio in your libraries, or [use a shortcut](/library-links/).
 
 ## Search for a title
 
-Open **Search** and enter a title or person's name. Select a result for details.
-
-The field says **Movies, shows, and people**. On iPhone/iPad, **Clear search** removes text; tapping outside hides only the keyboard.
+In **Search**, enter a title in **Movies, shows, people, and studios**. Select a result for details. Mobile's **Clear search** removes text; tapping outside hides only the keyboard.
 
 Search covers enabled libraries and authorized server users. **Top Results** combines matches; media-type tabs narrow them. Add a release year to distinguish remakes.
 
-With [Seerr](/media-requests/), missing titles can offer requests, not playback. [Discover](/discover/#search-instead-of-browsing) explains these labels and browsing suggestions.
+With [Seerr](/media-requests/), missing titles can offer requests, not playback. [Discover](/discover/#search-instead-of-browsing) explains suggestions and result tabs.
 
 ## Reopen a recent result on iPhone or iPad
 
@@ -22,16 +20,22 @@ Choose **Clear** to remove shortcuts, not your Watchlist or watch history. **Can
 
 Search an actor or filmmaker's name, then choose **Cast & Crew** when offered. Select a person for their biography and credits, or open them from a title's cast.
 
-**Known for** can include titles outside your library; other credits group under library names. Select **MORE** on a shortened biography, or a credit for details. Names and credits depend on your sources; finding a title does not grant playback access.
+**Known for** can include titles outside your library; other credits group under library names. Select **MORE** on a shortened biography. Credits depend on your sources; finding a title does not grant playback access.
+
+## Find films by studio
+
+Enter a studio's name in **Search**, then choose a film under **Movies**. Studio matches appear alongside title matches, not on a separate studio page.
+
+Matches depend on studio credits in enabled Plex, Jellyfin, Emby, Silo, or share libraries—not a complete online filmography. Shares use saved local metadata. Turn **Offline Mode** off on iPhone/iPad.
 
 ## Browse a library
 
 1. Open a library, or [All Libraries](/combined-libraries/).
 2. Use **Browse** for the catalogue. [Customize library pages](/customize-libraries/) to arrange tabs and Recommended rows.
 3. Filter or sort where supported. **Genre** and **Year** narrow results together with the selected quick filter; **Clear Filters** resets all three.
-4. Open a title for details. For a show, choose a season, then an episode. Sources can also offer collections and playlists.
+4. Open a title. For a show, choose a season, then an episode. Sources can also offer collections and playlists.
 
-Apple TV's name-sorted Browse can show an [A-Z rail](/combined-libraries/#jump-through-a-large-library); other sorts and collection-member lists do not.
+For Apple TV's letter rail, see [A-Z navigation](/combined-libraries/#jump-through-a-large-library).
 
 With **All**, **Name** sorting, and no genre/year filter, supported sources group movies into collections. Open one for its members. All Libraries can mix collections and individual movies.
 
@@ -41,21 +45,21 @@ For **Preparing library filter…**, wait or choose **Cancel**; your library sta
 
 Press and hold a card on Apple TV, or touch and hold on iPhone/iPad, for actions. **Go to Show**, **Go to Movie**, and **Go to Episode** open details; a share's **Browse Files** opens original folders.
 
-To choose another copy, open the detail page's ellipsis **More actions** menu. See [Choose among copies](/combined-libraries/#choose-among-copies) for its server and file choices.
+To choose another copy, open the detail page's ellipsis [**More actions** menu](/combined-libraries/#choose-among-copies).
 
-See [streaming-service shortcuts](/network-shares/#open-links-to-streaming-services) for share links, or [disc playback](/disc-playback/) for Blu-ray folders, menus and numbered playlists.
+See [share streaming-service shortcuts](/network-shares/#open-links-to-streaming-services) or [disc playback](/disc-playback/).
 
 ## Browse an Emby mixed-content library
 
-Open the library enabled under **Settings > Sources**. **Browse** brings its movies and shows together, including titles inside folders.
+Open the library enabled in **Settings > Sources**. **Browse** combines movies and shows, including titles inside folders.
 
 Choose **Folders** for the server's original organization, then open a folder and select a title. Even a single-movie folder opens before the movie. These choices do not rearrange server files.
 
 ## Read more about a title
 
-Below the videos and cast, read **About**, **Ratings**, [Release & Availability](/media-requests/#read-release-and-availability-information), **Details**, **Crew**, and **Playback**, when available. Playback describes the selected file, not measured connection speed. **Total Seasons** and **Total Episodes** count the whole show, not your available or unwatched episodes.
+Below the videos and cast, read **About**, **Ratings**, [Release & Availability](/media-requests/#read-release-and-availability-information), **Details**, **Crew**, and **Playback**, when available. Playback describes the selected file, not connection speed. **Total Seasons** and **Total Episodes** count the whole show, not available or unwatched episodes.
 
-Select a shortened description or **MORE**. On mobile, choose **Done** in an expanded group or **Close** in the description reader. On Apple TV, press Back.
+Select a shortened description or **MORE**. Mobile offers **Done** in expanded groups or **Close** for descriptions; Apple TV uses Back.
 
 ## Watch a trailer
 
@@ -67,11 +71,11 @@ Scroll to **Extras** on details for bonus videos. Select one to watch, or use **
 
 An empty row disappears. Reopen to resume when supported. Plex keeps recent progress locally for this profile and server user; older positions may disappear as history fills.
 
-Watching an extra or trailer does not mark the main movie or episode watched, copy progress to matching titles on other servers, or send a watch to connected trackers. Trailers never appear in Continue Watching.
+Extras and trailers do not mark the main title watched, copy progress to matching titles, or report watches to trackers. Trailers never appear in Continue Watching.
 
 ## Save titles and manage history
 
-Use **Add to Watchlist** on a movie/show. [Watchlist](/watchlist/) explains connected-list effects, filtering, sorting, and missing entries; saving grants no playback access.
+Use **Add to Watchlist** on a movie/show. [Watchlist](/watchlist/) explains connected-list effects and missing entries; saving grants no playback access.
 
 Choose **Mark as Watched** to record a completed title. **Mark as Unwatched** also clears your saved position: use it to start fresh, not just hide a progress card. **Mark Watched Up to Here** includes earlier episodes and, on Apple TV, earlier seasons; use carefully.
 
@@ -79,10 +83,10 @@ Choose **Mark as Watched** to record a completed title. **Mark as Unwatched** al
 
 ## A title or library is missing
 
-Check the [profile and server user](/profiles-and-locks/), library checkmarks inside **Settings > Sources**, and filters. Unchecked libraries differ from hidden shortcuts or [Home rows](/home-and-navigation/). For shares, check [scanning and content type](/network-shares/); for wrong artwork or descriptions, see [Metadata and ratings](/metadata-and-ratings/).
+Check the [profile and server user](/profiles-and-locks/), library checkmarks inside **Settings > Sources**, and filters. Unchecked libraries differ from hidden shortcuts or [Home rows](/home-and-navigation/). For shares, check [scanning and content type](/network-shares/); for wrong pictures or descriptions, see [Metadata and ratings](/metadata-and-ratings/).
 
 ## Catch up after watching elsewhere
 
-After watching elsewhere or changing the server library, return while connected. Home refreshes on app return or after about 15 seconds away within Plozz. After five minutes away, details recheck progress, seasons and episodes.
+Return while connected after watching elsewhere or changing the library. Home refreshes on app return or after about 15 seconds away within Plozz. After five minutes away, details recheck progress, seasons and episodes.
 
 For stale episode availability on iPhone/iPad, open the show's **Downloads**, select a season, then choose **Refresh Episodes**. [Season Requests](/media-requests/#request-missing-seasons) separately checks missing seasons. Unavailable episode entries are not downloadable files.

@@ -25,6 +25,8 @@ From a non-Kids profile, open **Settings > Profiles**. On iPhone/iPad, choose **
 
 Change **Name**. Under **Avatar**, choose **Emoji**, **Photo**, or **Symbol**. Photos come from connected accounts, not your device's photo library. Borrowing one does not switch your server user or grant access to their media; it can update when their server photo changes.
 
+Choose **Emoji** or **Symbol** if you do not want server photos to replace your avatar. If a borrowed photo cannot load, Plozz can show your fallback avatar instead; your server access stays unchanged.
+
 On Apple TV, existing-profile edits save automatically; **Revert All Changes** restores how it looked when you opened the editor. Choose **Done** to close. On mobile, choose **Save**.
 
 ## Make cards easier to read

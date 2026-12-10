@@ -424,7 +424,7 @@
     ],
     "title": "Find and organize media",
     "seoTitle": "Browse, search, and organize your media in Plozz",
-    "description": "Find titles, cast, and crew; browse libraries, choose copies, read details, watch extras, and manage progress without confusing library access with Home visibility.",
+    "description": "Find titles, people, and studio films; reopen recent results, browse libraries, choose copies, and manage progress in Plozz.",
     "section": "Library",
     "kind": "reference",
     "file": "library.md",
@@ -440,7 +440,6 @@
       "Sources/FeatureHome/DetailHeroView.swift",
       "Sources/CoreModels/MediaItem+Trailer.swift",
       "Sources/CoreUI/SettingsCopy.swift",
-      "Sources/AppRuntime/MediaItemActionCoordinator.swift",
       "Sources/AppShelliOS/PlozziOSItemDetailView.swift",
       "Sources/CoreUI/DetailInformationSections.swift",
       "Sources/CoreUI/DetailMoreContent.swift",
@@ -448,15 +447,16 @@
       "Sources/FeatureHomeCore/PersonDetailView.swift",
       "Sources/CoreModels/MediaProvider.swift",
       "Sources/CoreModels/LibraryQuery.swift",
-      "Sources/CoreUI/ExpandableOverviewText.swift"
+      "Sources/CoreUI/ExpandableOverviewText.swift",
+      "Sources/AppShelliOS/PlozziOSOfflineModeView.swift"
     ],
     "watch": [
       "Sources/FeatureHome",
-      "Sources/AppRuntime/WatchMutation",
-      "Sources/AppRuntime/MediaItemActionCoordinator.swift",
-      "Sources/FeatureSearchCore/",
-      "Sources/ProviderPlex/PlexLibraryQuery.swift",
-      "Sources/ProviderJellyfin/Jellyfin"
+      "Sources/FeatureSearch",
+      "Sources/AppShelliOS/PlozziOSSearchView.swift",
+      "Sources/CoreModels/LibrarySearchQuery.swift",
+      "Sources/ProviderPlex/PlexLibrary",
+      "Sources/ProviderJellyfin/JellyfinLibrary"
     ],
     "ui": {
       "references": [
@@ -469,7 +469,7 @@
           "source": "Sources/AppShelliOS/PlozziOSSearchView.swift"
         },
         {
-          "text": "Movies, shows, and people",
+          "text": "Movies, shows, people, and studios",
           "source": "Sources/AppShelliOS/PlozziOSSearchView.swift"
         },
         {
@@ -674,6 +674,14 @@
         },
         {
           "text": "Cast & Crew",
+          "source": "Sources/FeatureSearchCore/SearchSection.swift"
+        },
+        {
+          "text": "Offline Mode",
+          "source": "Sources/AppShelliOS/PlozziOSOfflineModeView.swift"
+        },
+        {
+          "text": "Movies",
           "source": "Sources/FeatureSearchCore/SearchSection.swift"
         }
       ],
@@ -2425,19 +2433,19 @@
       "Sources/CoreUI/AutomaticVersionInfoButton.swift",
       "Sources/CoreModels/PlayerOptionalTab.swift",
       "Sources/FeatureHomeCore/PlaybackVersionChoiceView.swift",
-      "Sources/FeaturePlayback/UpNextCardView.swift",
       "Sources/FeaturePlayback/PlayerViewModel.swift",
       "Sources/FeaturePlayback/PlayerSongCard.swift",
       "Sources/CoreModels/PlaybackSettings.swift",
-      "Sources/AppShelliOS/PlozziOSPlayerControlsOverlay.swift"
+      "Sources/AppShelliOS/PlozziOSPlayerControlsOverlay.swift",
+      "Sources/FeaturePlayback/CustomPlayerContainer.swift"
     ],
     "watch": [
-      "Sources/FeaturePlayback/Player",
+      "Sources/FeaturePlayback/",
       "Sources/AppShelliOS/PlozziOSPlayer",
-      "Sources/FeaturePlayback/Remote",
-      "Sources/FeaturePlayback/ControlsAutoHidePolicy.swift",
-      "Sources/FeaturePlayback/CustomPlayerContainer.swift",
-      "Sources/FeatureHomeCore/PlaybackVersion"
+      "Sources/FeatureHomeCore/PlaybackVersion",
+      "Sources/FeatureSettings/PreferenceDetailViews.swift",
+      "Sources/CoreModels/PlaybackSettings.swift",
+      "Sources/CoreModels/PlaybackVersionSelectionMode.swift"
     ],
     "platforms": [
       "Apple TV",
@@ -2527,7 +2535,7 @@
           "source": "Sources/FeatureSettings/PreferenceDetailViews.swift"
         },
         {
-          "text": "Time before the end",
+          "text": "Show at least",
           "source": "Sources/FeatureSettings/PreferenceDetailViews.swift"
         },
         {
@@ -2685,6 +2693,10 @@
         {
           "text": "Volume Boost",
           "source": "Sources/FeaturePlayback/PlayerMoreMenu.swift"
+        },
+        {
+          "text": "Show and hide controls by tapping the remote",
+          "source": "Sources/FeatureSettings/PreferenceDetailViews.swift"
         }
       ],
       "emphasis": []
@@ -3030,23 +3042,23 @@
       "Sources/AppShelliOS/PlozziOSSettingsView.swift",
       "Sources/CoreUI/ProfileSettingsCategory.swift",
       "Sources/CoreModels/StreamingQualitySupport.swift",
-      "Sources/AppRuntime/ExternalPlaybackRuntime.swift",
       "Sources/ProviderJellyfin/JellyfinStreamingQuality.swift",
       "Sources/ProviderPlex/PlexStreamingQuality.swift",
       "Sources/ProviderSilo/SiloStreamingQuality.swift",
       "Sources/AppShelliOS/PlozziOSPlayerControlsOverlay.swift",
       "Sources/CoreModels/PlaybackReadAhead.swift",
-      "Sources/FeatureSettings/PreferenceDetailViews.swift",
       "Sources/FeaturePlayback/PlayerViewModel.swift",
-      "Sources/FeaturePlayback/StreamingPlaybackFeedback.swift"
+      "Sources/FeaturePlayback/StreamingPlaybackFeedback.swift",
+      "Sources/FeaturePlayback/StreamingPlaybackState.swift",
+      "Sources/FeaturePlayback/PlayerView.swift"
     ],
     "watch": [
       "Sources/CoreModels/Streaming",
       "Sources/FeatureSettings/PlaybackReadAhead",
       "Sources/AppShelliOS/PlozziOSStreamingQuality",
       "Sources/AppShelliOS/PlozziOSPlayer",
-      "Sources/FeaturePlayback/PlayerMoreMenu.swift",
-      "Sources/ProviderSilo/SiloStreamingQuality.swift"
+      "Sources/FeaturePlayback/StreamingPlayback",
+      "Sources/FeaturePlayback/Player"
     ],
     "ui": {
       "references": [
@@ -3145,6 +3157,10 @@
         {
           "text": "Playback",
           "source": "Sources/CoreUI/ProfileSettingsCategory.swift"
+        },
+        {
+          "text": "Try original quality",
+          "source": "Sources/FeaturePlayback/StreamingPlaybackFeedback.swift"
         }
       ],
       "emphasis": [
@@ -3301,7 +3317,7 @@
     "slug": "audio",
     "title": "Audio tracks and output",
     "seoTitle": "Choose Plozz audio tracks, use Volume Boost, and correct lip sync",
-    "description": "Choose audio languages, boost quiet videos, correct lip sync, adjust Apple TV dialogue and output, or keep listening in the background on iPhone and iPad.",
+    "description": "Choose and remember soundtracks, boost quiet videos, correct lip sync, adjust Apple TV output, or listen in the background on iPhone and iPad.",
     "section": "Playback",
     "kind": "reference",
     "file": "audio.md",
@@ -3320,20 +3336,20 @@
       "Sources/FeaturePlayback/PlayerOptionsPanel.swift",
       "Sources/FeaturePlayback/PlayerMoreMenu.swift",
       "Sources/FeaturePlayback/SubtitleDownloadPanel.swift",
-      "Sources/EnginePlozzigen/PlozzigenVideoEngine.swift",
-      "Sources/CoreModels/PlaybackPreferencesStore.swift",
+      "Sources/CoreModels/AudioLanguagePolicy.swift",
       "Sources/AppShelliOS/PlozziOSPlayerControlsOverlay.swift",
       "Sources/CoreModels/PlaybackSettings.swift",
       "Sources/FeaturePlayback/TrackMenuBuilder.swift",
-      "Sources/CoreModels/SeriesTrackPreference.swift"
+      "Sources/CoreModels/SeriesTrackPreference.swift",
+      "Sources/FeaturePlayback/SeriesTrackMemory.swift"
     ],
     "watch": [
       "Sources/FeatureHomeCore/ThemeMusic",
       "Sources/FeaturePlayback/",
       "Sources/FeatureSettings/LosslessAudioControl.swift",
-      "Sources/EnginePlozzigen/PlozzigenVideoEngine.swift",
       "Sources/AppShelliOS/PlozziOSPlayerControlsOverlay.swift",
-      "Sources/CoreModels/PlaybackPreferencesStore.swift"
+      "Sources/CoreModels/PlaybackPreferencesStore.swift",
+      "Sources/CoreModels/SeriesTrackPreference.swift"
     ],
     "platforms": [
       "Apple TV",
@@ -3367,7 +3383,7 @@
           "source": "Sources/FeatureSettings/PreferenceDetailViews.swift"
         },
         {
-          "text": "Remember audio language per series",
+          "text": "Remember audio per series",
           "source": "Sources/FeatureSettings/PreferenceDetailViews.swift"
         },
         {
@@ -5466,16 +5482,16 @@
       "Sources/FeatureSettings/PlozzLogoPicker.swift",
       "Sources/FeatureProfiles/ProfileActionsList.swift",
       "Sources/FeatureProfiles/ProfileEditorView.swift",
-      "Sources/FeatureSettings/ProfileAppearancePage.swift",
-      "Sources/AppRuntime/ServerPhotoRefresh.swift"
+      "Sources/AppRuntime/ServerPhotoRefresh.swift",
+      "Sources/CoreModels/ProfileStore.swift"
     ],
     "watch": [
       "Sources/FeatureSettings/PreferenceDetailViews.swift",
       "Sources/FeatureSettings/Card",
       "Sources/FeatureSettings/PlozzLogoPicker.swift",
-      "Sources/FeatureProfiles/ProfileEditorView.swift",
-      "Sources/FeatureProfiles/ProfileActionsList.swift",
-      "Sources/AppRuntime/ServerPhotoRefresh.swift"
+      "Sources/FeatureProfiles/Profile",
+      "Sources/AppRuntime/ServerPhotoRefresh.swift",
+      "Sources/CoreModels/ProfileStore.swift"
     ],
     "ui": {
       "references": [
@@ -6733,21 +6749,21 @@
       "Sources/AppShell/SyncSetupSenderPicker.swift",
       "Sources/CoreUI/SignInSyncPermission.swift",
       "Sources/AppRuntime/ProviderCredentialSync.swift",
-      "Sources/AppShell/AppState+CloudSync.swift",
       "Sources/AppShelliOS/PlozziOSTrackerSettingsView.swift",
-      "Sources/CoreModels/ProfileSettingsSnapshot.swift",
       "Sources/FeatureSettings/SyncEraseDataView.swift",
       "Sources/AppShelliOS/PlozziOSOfflineModeView.swift",
       "Sources/FeatureSettings/ICloudOnboardingView.swift",
-      "Sources/FeatureSyncSetup/SyncSecrets.swift"
+      "Sources/FeatureSyncSetup/SyncSecrets.swift",
+      "Sources/FeatureSettings/LocalNetworkRecovery.swift",
+      "Sources/AppShelliOS/PlozziOSSyncSetupSendFlow.swift"
     ],
     "watch": [
-      "Sources/FeatureSyncSetup/",
-      "Sources/FeatureSyncCloud/",
+      "Sources/FeatureSync",
       "Sources/AppShelliOS/PlozziOSSyncSetup",
       "Sources/AppRuntime/ProviderCredentialSync.swift",
       "Sources/AppShell/AppState+CloudSync.swift",
-      "Sources/AppShelliOS/PlozziOSAppModel+"
+      "Sources/AppShelliOS/PlozziOSAppModel+",
+      "Sources/FeatureSettings/LocalNetworkRecovery.swift"
     ],
     "platforms": [
       "Apple TV",
@@ -6927,6 +6943,14 @@
         {
           "text": "Sync Auto-Generated Plozz Channels",
           "source": "Sources/FeatureSettings/SyncDataBreakdown.swift"
+        },
+        {
+          "text": "Open Settings",
+          "source": "Sources/FeatureSettings/LocalNetworkRecovery.swift"
+        },
+        {
+          "text": "Try Again",
+          "source": "Sources/AppShelliOS/PlozziOSSyncSetupSendFlow.swift"
         }
       ],
       "emphasis": []
@@ -7725,22 +7749,22 @@
       "Sources/FeatureLiveTV/LiveTVCatalogStorageView.swift",
       "Sources/AppShelliOS/PlozziOSOfflineModeView.swift",
       "Sources/FeatureLiveTV/LiveTVServerSetupView.swift",
-      "Sources/CoreModels/LibraryLoadDiagnostic.swift",
       "Sources/CoreUI/ContentStateView.swift",
       "Sources/AppRuntime/PlexHomeUsersModel.swift",
       "Sources/CoreModels/StreamingQuality.swift",
       "Sources/CoreUI/SettingsCopy.swift",
       "Sources/CoreUI/HomeSectionStatusView.swift",
       "Sources/FeatureLiveTV/LiveTVPrototypeControls.swift",
-      "Sources/CoreUI/ManagedProviderSetupRouter.swift"
+      "Sources/CoreUI/ManagedProviderSetupRouter.swift",
+      "Sources/FeatureSettings/LocalNetworkRecovery.swift"
     ],
     "watch": [
-      "Sources/CoreUI/Playback",
+      "Sources/FeatureSettings/LocalNetworkRecovery.swift",
+      "Sources/AppRuntime/PlexHomeUsersModel.swift",
+      "Sources/FeatureHome",
       "Sources/FeatureLiveTV/LiveTVCatalogStorageView.swift",
-      "Sources/FeatureHomeCore/ItemDetailViewModel.swift",
-      "Sources/FeatureHomeCore/HomeViewModel.swift",
-      "Sources/FeatureHome/LibraryBrowseView.swift",
-      "Sources/CoreUI/ManagedProviderSetupRouter.swift"
+      "Sources/AppShelliOS/PlozziOSLibrarySelectionView.swift",
+      "Sources/AppShelliOS/PlozziOSSyncSetup"
     ],
     "platforms": [
       "Apple TV",
@@ -7876,6 +7900,10 @@
         {
           "text": "Unlock profile",
           "source": "Sources/CoreUI/ManagedProviderSetupRouter.swift"
+        },
+        {
+          "text": "Open Settings",
+          "source": "Sources/FeatureSettings/LocalNetworkRecovery.swift"
         }
       ],
       "emphasis": []

@@ -8,9 +8,9 @@ Open **Settings > Playback** and find **Streaming quality**. Set **Local network
 
 Local versus remote describes your source connection, not Wi-Fi use.
 
-**Maximum** asks for no quality reduction, but the server may still convert for compatibility. Lower limits allow the original only when its reported resolution and total bitrate fit. Missing information can require conversion.
+**Maximum** asks for no reduction, but compatibility can still need conversion. Lower limits allow the original only when its reported resolution and total bitrate fit; missing information can require conversion.
 
-Open **Advanced** in the Streaming quality section to choose a conversion codec or **Force transcoding**, even at Maximum. **Prefer HEVC (H.265)** can fall back to H.264 at the same limit. Conversion needs server support, permission, and capacity.
+Open **Advanced** in this section for a conversion codec or **Force transcoding**, even at Maximum. **Prefer HEVC (H.265)** can fall back to H.264 at the same limit. Conversion needs server support, permission, and capacity.
 
 **Custom…** takes a maximum resolution and a total bitrate in whole-number Kbps. For **Invalid custom quality**, choose a preset or correct the limit.
 
@@ -20,24 +20,24 @@ Compatible [external players](/external-players/#check-your-source) can receive 
 
 Reveal controls. Open the ellipsis **Playback options** menu in portrait or **Playback settings** in landscape, then **Quality**. Choose a preset to apply it immediately.
 
-For custom limits, codec choices, or Force transcoding, choose **Advanced…**, make your changes, then **Apply**. Neither path overwrites saved network defaults.
+For custom limits, codecs, or Force transcoding, choose **Advanced…**, then **Apply**. Neither path overwrites network defaults.
 
 Playback reloads around your position. Conversion can alter HDR, audio, or subtitles; **Playing in SDR** identifies an SDR conversion. **Current stream** describes what's playing, not the original file. **Declared stream bitrate** is advertised, not measured speed. **Not available** means that detail is unknown.
 
-Silo conversion uses H.264 with mono/stereo AAC audio, at 480p/720p/1080p/4K limits based on video height. It cannot convert to HEVC; unsupported choices are unavailable.
+Silo converts to H.264 with mono/stereo AAC at 480p/720p/1080p/4K limits based on height, not HEVC.
 
 ## Buffering or unavailable choices
 
-If Maximum buffers, try a lower session limit.
+If Maximum buffers, try a lower session limit. Open a failure's **Details** to distinguish conversion and connection problems.
 
-If **Force transcoding** is on and playback fails, reopen **Advanced** under **Streaming quality** and turn it off. If offered, open the error's **Details** to distinguish conversion failure from a connection problem.
+**Try original quality**, when offered after a conversion refusal, retries this version without the session's quality limit or forced conversion. It can use more data; saved defaults stay unchanged. Plozz does not silently remove your limit.
 
-Shares have no server conversion or Quality control.
+For other forced-conversion failures, turn off **Force transcoding** in Advanced and retry. Shares have no Quality control.
 
 ## Adjust the video buffer
 
 On all platforms, **Settings > Playback > Video buffer** controls how much video Plozz loads ahead, using temporary storage. Video size and free space limit it. It is shared across this device's profiles but does not sync, transfer, or affect Apple's native player. Reopen the video afterward.
 
-A filled buffer can bridge brief interruptions, not fix a source that stays too slow. [Live TV buffer](/platform-controls/#live-tv-remote-controls-and-rewind) is separate.
+A filled buffer bridges brief interruptions, not a persistently slow source. [Live TV buffer](/platform-controls/#live-tv-remote-controls-and-rewind) is separate.
 
 Streaming limits don't shrink saved copies; [downloads](/downloads/) and [video upscaling](/video-picture/#enhance-lower-resolution-video) have separate settings. Check [supported formats](https://plozz.app/formats).
