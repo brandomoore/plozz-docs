@@ -1281,8 +1281,8 @@
   {
     "slug": "browse-home-rows",
     "title": "Browse more from Home",
-    "seoTitle": "Browse and filter more titles from Plozz Home rows",
-    "description": "Open and filter larger Home row grids, use the row-editing shortcut on iPhone or iPad, and recover loading errors without changing your library's settings.",
+    "seoTitle": "Browse Home rows and start live channels in Plozz",
+    "description": "Open and filter larger Home row grids, start live channels directly from Home, and use the row-editing shortcut on iPhone or iPad.",
     "section": "Library",
     "kind": "guide",
     "file": "browse-home-rows.md",
@@ -1300,26 +1300,26 @@
       "Sources/CoreUI/MediaRowBrowseCard.swift",
       "Sources/CoreUI/MediaRowView.swift",
       "Sources/FeatureHomeCore/HomeRowBrowseView.swift",
-      "Sources/FeatureHomeCore/HomeRowBrowseModel.swift",
       "Sources/FeatureHomeCore/HomeRowBrowseFactory.swift",
       "Sources/FeatureHomeCore/HomeRow.swift",
       "Sources/CoreUI/HomeContentQueryControls.swift",
       "Sources/CoreModels/WatchlistBrowsePreferences.swift",
       "Sources/CoreModels/MediaProvider.swift",
-      "Sources/CoreModels/HomeRowFeed.swift",
       "Sources/CoreModels/HomeLibraryVisibility.swift",
-      "Sources/CoreModels/HomeContentPageLoader.swift",
-      "Sources/ProviderJellyfin/JellyfinHomeLayout.swift",
-      "Sources/ProviderPlex/PlexHomeLayout.swift",
-      "Sources/ProviderSilo/SiloHomeLayout.swift"
+      "Sources/AppRuntime/HomeLiveTVRuntime.swift",
+      "Sources/CoreUI/HomeLiveTVCard.swift",
+      "Sources/CoreModels/HomeRowCustomization.swift",
+      "Sources/FeatureSettings/HomeRowsSettingsView.swift",
+      "Sources/FeatureSettings/HomeSectionSettingsViews.swift",
+      "Sources/FeatureLiveTV/LiveTVPrototypeView.swift"
     ],
     "watch": [
       "Sources/FeatureHomeCore/HomeRow",
-      "Sources/CoreUI/Browse",
       "Sources/CoreModels/Home",
-      "Sources/ProviderJellyfin/JellyfinHomeLayout.swift",
-      "Sources/ProviderPlex/PlexHomeLayout.swift",
-      "Sources/ProviderSilo/SiloHomeLayout.swift"
+      "Sources/AppRuntime/HomeLiveTVRuntime.swift",
+      "Sources/CoreUI/HomeLiveTVCard.swift",
+      "Sources/FeatureSettings/HomeSectionSettingsViews.swift",
+      "Sources/FeatureLiveTV/LiveTVPrototypeView.swift"
     ],
     "ui": {
       "references": [
@@ -1358,6 +1358,14 @@
         {
           "text": "Upcoming",
           "source": "Sources/CoreModels/HomeLibraryVisibility.swift"
+        },
+        {
+          "text": "Live TV",
+          "source": "Sources/CoreModels/HomeRowCustomization.swift"
+        },
+        {
+          "text": "Add row",
+          "source": "Sources/FeatureSettings/HomeRowsSettingsView.swift"
         },
         {
           "text": "Media",
@@ -2056,12 +2064,12 @@
       "Sources/FeatureSettings/HomeRowsSettingsView.swift",
       "Sources/FeatureSettings/HomeSectionSettingsViews.swift",
       "Sources/CoreUI/MediaRowSection.swift",
+      "Sources/CoreModels/HomeRowCustomization.swift",
       "Sources/CoreUI/HomeSectionStatusView.swift",
       "Sources/CoreModels/HomeSectionIssue.swift",
       "Sources/FeatureSettings/ContinueWatchingNextUpControl.swift",
       "Sources/FeatureSettings/HeroSettingsControls.swift",
       "Sources/FeatureSettings/HomeHeroEnabledPicker.swift",
-      "Sources/FeatureSettings/HomeRowStylePicker.swift",
       "Sources/CoreModels/NavigationStyle.swift",
       "Sources/FeatureSettings/NavigationLibrariesDetailView.swift",
       "Sources/AppShell/NavigationRailView.swift",
@@ -2119,6 +2127,10 @@
         {
           "text": "Add row",
           "source": "Sources/FeatureSettings/HomeRowsSettingsView.swift"
+        },
+        {
+          "text": "Live TV",
+          "source": "Sources/CoreModels/HomeRowCustomization.swift"
         },
         {
           "text": "Remove from Home",
@@ -2270,7 +2282,7 @@
         },
         {
           "text": "Classic",
-          "source": "Sources/FeatureSettings/HomeRowStylePicker.swift"
+          "source": "Sources/FeatureSettings/HomeRowsSettingsView.swift"
         },
         {
           "text": "Content sources",
@@ -2331,7 +2343,7 @@
         },
         {
           "text": "Showcase",
-          "source": "Sources/FeatureSettings/HomeRowStylePicker.swift"
+          "source": "Sources/FeatureSettings/HomeRowsSettingsView.swift"
         },
         {
           "text": "Continue Watching",
@@ -4168,7 +4180,7 @@
     "slug": "live-tv",
     "title": "IPTV and Live TV",
     "seoTitle": "Set up IPTV, guide listings, and library channels in Plozz",
-    "description": "Set up Live TV from IPTV or a supported media server, manage account channels, choose Xtream live format, and watch several channels in Multiview.",
+    "description": "Set up IPTV or media-server Live TV, manage channels, choose Apple TV guide previews, and watch several channels in Multiview.",
     "section": "Playback",
     "kind": "reference",
     "file": "live-tv.md",
@@ -4185,10 +4197,10 @@
       "Sources/FeatureLiveTV/LiveTVMultiviewOverlay.swift",
       "Sources/FeatureSettings/LiveTVSettingsView.swift",
       "Sources/FeatureLiveTV/LiveTVPreviewIntroductionView.swift",
+      "Sources/CoreUI/LiveTVPreviewStylePicker.swift",
       "Sources/FeatureLiveTV/LiveTVSourceAccessGate.swift",
       "Sources/FeatureLiveTV/LiveTVAccountChannels.swift",
       "Sources/FeatureSettings/ProfileSourcesView.swift",
-      "Sources/AppShelliOS/PlozziOSSettingsView.swift",
       "Sources/CoreUI/SettingsCopy.swift",
       "Sources/CoreModels/XtreamLiveFormat.swift",
       "Sources/FeatureLiveTV/LiveTVSetupWelcome.swift",
@@ -4196,11 +4208,11 @@
     ],
     "watch": [
       "Sources/FeatureAuth/IPTV",
-      "Sources/FeatureLiveTV/",
-      "Sources/FeatureLiveTVCore/",
+      "Sources/FeatureLiveTV",
       "Sources/ProviderIPTV/",
-      "Sources/AppRuntime/AccountsProvidersModel+AlternateAddresses.swift",
-      "Sources/CoreModels/IPTVCredential.swift"
+      "Sources/CoreUI/LiveTV",
+      "Sources/FeatureSettings/LiveTV",
+      "Sources/CoreModels/LiveTV"
     ],
     "platforms": [
       "Apple TV",
@@ -4346,16 +4358,24 @@
           "source": "Sources/FeatureSettings/LiveTVSettingsView.swift"
         },
         {
-          "text": "Auto preview",
+          "text": "Live previews",
           "source": "Sources/FeatureSettings/LiveTVSettingsView.swift"
         },
         {
-          "text": "Turn on previews",
+          "text": "Enable live previews?",
           "source": "Sources/FeatureLiveTV/LiveTVPreviewIntroductionView.swift"
         },
         {
-          "text": "Keep previews off",
-          "source": "Sources/FeatureLiveTV/LiveTVPreviewIntroductionView.swift"
+          "text": "Behind the guide",
+          "source": "Sources/CoreUI/LiveTVPreviewStylePicker.swift"
+        },
+        {
+          "text": "Top right",
+          "source": "Sources/CoreUI/LiveTVPreviewStylePicker.swift"
+        },
+        {
+          "text": "No preview",
+          "source": "Sources/CoreUI/LiveTVPreviewStylePicker.swift"
         },
         {
           "text": "Keep watching while browsing",
@@ -4371,7 +4391,7 @@
         },
         {
           "text": "Settings",
-          "source": "Sources/AppShelliOS/PlozziOSSettingsView.swift"
+          "source": "Sources/FeatureLiveTV/LiveTVPrototypeControls.swift"
         },
         {
           "text": "Add TV Source",

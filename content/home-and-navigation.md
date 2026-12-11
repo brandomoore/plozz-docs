@@ -8,7 +8,7 @@ Open **Settings > Screens & Navigation > Home > Hero**.
 
 1. On Apple TV, choose **On** or **Off**; on mobile, use **Show hero**. Hiding it keeps your rows.
 2. With it on, open **Content sources** on Apple TV or **Hero content sources** on mobile. Enable **Continue Watching**, **Recently Added**, **Watchlist**, **Random from Library**, **Collections**, or **Discovery**.
-3. For Random from Library, open **Choose libraries** to narrow the selection. For Collections, open **Choose collections** and select the collections you want. Discovery reveals **Discovery providers**; suggestions may be outside your library and requests need Seerr.
+3. Use **Choose libraries** for Random from Library, or **Choose collections** for Collections. Discovery reveals **Discovery providers**; suggestions may be outside your library and requests need Seerr.
 4. Return to Hero to set **Items to show**, **Advance automatically**, and **Ratings**. **Trailers & music** opens [preview choices](/trailers-and-previews/#choose-trailers-and-previews).
 
 Kids profiles exclude Discovery.
@@ -25,7 +25,7 @@ Open **Settings > Screens & Navigation > Home > Rows**.
 
 Under **Preset**, choose **Match server** to follow server rows as sources change, or **Combined rows** to group libraries; some rows stay separate. Confirming replaces your Home arrangement, not server settings. Plex follows promoted rows, not another client's pins.
 
-Choose **Add row**, or open a row for **Remove from Home**. Choose **Edit**, move rows, then **Done**; holding a row offers **Reorder**. Manual changes select **Custom**, stopping automatic adaptation; Match server resumes it.
+Choose **Add row** to add rows, including **Live TV** for [watching channels from Home](/browse-home-rows/#watch-a-channel-from-home). Open a row for **Remove from Home**. Choose **Edit**, move rows, then **Done**; holding a row offers **Reorder**. Manual changes select **Custom**, stopping automatic adaptation; Match server resumes it.
 
 Removing rows does not restrict access. Unavailable rows stay saved: open **Details**, check the source and server user, then **Retry**. **Section unavailable in the latest refresh** can mean an empty or changed row.
 
