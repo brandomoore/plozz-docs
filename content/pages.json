@@ -2571,6 +2571,10 @@
           "source": "Sources/FeatureSettings/PreferenceDetailViews.swift"
         },
         {
+          "text": "Jump without showing controls",
+          "source": "Sources/FeatureSettings/PreferenceDetailViews.swift"
+        },
+        {
           "text": "Resume",
           "source": "Sources/CoreUI/PlaybackResumePrompt.swift"
         },
@@ -3348,20 +3352,20 @@
       "Sources/FeaturePlayback/PlayerOptionsPanel.swift",
       "Sources/FeaturePlayback/PlayerMoreMenu.swift",
       "Sources/FeaturePlayback/SubtitleDownloadPanel.swift",
-      "Sources/CoreModels/AudioLanguagePolicy.swift",
       "Sources/AppShelliOS/PlozziOSPlayerControlsOverlay.swift",
       "Sources/CoreModels/PlaybackSettings.swift",
       "Sources/FeaturePlayback/TrackMenuBuilder.swift",
-      "Sources/CoreModels/SeriesTrackPreference.swift",
-      "Sources/FeaturePlayback/SeriesTrackMemory.swift"
+      "Sources/FeaturePlayback/PlaybackVolumeBoost.swift",
+      "Sources/FeaturePlayback/NativeVideoEngine.swift",
+      "Sources/EnginePlozzigen/PlozzigenNativeGain.swift"
     ],
     "watch": [
       "Sources/FeatureHomeCore/ThemeMusic",
       "Sources/FeaturePlayback/",
       "Sources/FeatureSettings/LosslessAudioControl.swift",
-      "Sources/AppShelliOS/PlozziOSPlayerControlsOverlay.swift",
+      "Sources/AppShelliOS/PlozziOSPlay",
       "Sources/CoreModels/PlaybackPreferencesStore.swift",
-      "Sources/CoreModels/SeriesTrackPreference.swift"
+      "Sources/EnginePlozzigen/"
     ],
     "platforms": [
       "Apple TV",
@@ -7401,12 +7405,20 @@
           "source": "Sources/CoreModels/PlaybackSettings.swift"
         },
         {
-          "text": "Skip backward",
+          "text": "Jump back",
           "source": "Sources/FeatureSettings/PreferenceDetailViews.swift"
         },
         {
-          "text": "Skip forward",
+          "text": "Jump forward",
           "source": "Sources/FeatureSettings/PreferenceDetailViews.swift"
+        },
+        {
+          "text": "Jump back",
+          "source": "Sources/AppShelliOS/PlozziOSSettingsView.swift"
+        },
+        {
+          "text": "Jump forward",
+          "source": "Sources/AppShelliOS/PlozziOSSettingsView.swift"
         },
         {
           "text": "Seek without pausing",

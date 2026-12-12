@@ -24,9 +24,9 @@ Use **Volume Boost** when a movie or channel is still too quiet at a comfortable
 2. On Apple TV, focus **Volume Boost** and press left/right to adjust it. On iPhone/iPad, open **Volume Boost** and choose a percentage.
 3. Start with 25% and increase gradually. Choose **Off** to compare or remove the boost.
 
-The choices add 25%-300% boost to the audio signal; they are not your device's volume percentage or a promise of perceived loudness. Changing boost can briefly interrupt playback as it restarts around your position.
+The choices add 25%-300% boost to the audio signal; they are not your device's volume percentage or a promise of perceived loudness.
 
-It appears for supported AetherEngine streams that can seek and restart around your position. Apple's native player, wireless AirPlay, Music, and Multiview do not offer it. When Plozz repackages video for playback, any E-AC-3 audio track prevents boosting, even if you select another track.
+The control appears when the current stream supports boosting, including supported native playback. Availability can change with the selected audio track or output. Wireless AirPlay, Music, and Multiview do not offer it.
 
 Boost defaults to **Off**. Plozz remembers your choice for this profile on this device and restores it for supported videos and channels. Choose **Off** when you no longer need it.
 

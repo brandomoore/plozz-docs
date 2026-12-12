@@ -4,9 +4,9 @@ Control playback and watch on another screen.
 
 ## Apple TV
 
-Open **Settings > Playback**. Under **Seeking**, set **Skip backward** and **Skip forward** for left/right jumps.
+Open **Settings > Playback**. Under **Seeking**, set **Jump back** and **Jump forward** for left/right jumps.
 
-**Seek without pausing** determines whether a playing video responds to scrubbing. When off, pause first, scrub, then press Play.
+**Seek without pausing** controls swipe scrubbing. When off, pause first, scrub, then press Play.
 
 In **Settings > Screens & Navigation > App navigation**, **Prevent Accidental Exit** stops a short Back press from leaving Plozz while a navigation shortcut is focused. Hold Back or use the remote's Home button to leave. Details, menus, and player controls keep their own Back actions.
 
@@ -38,11 +38,11 @@ Artwork follows [Appearance > Artwork](/artwork/); full-screen episode text and 
 
 ## iPhone and iPad
 
-Tap the video to reveal controls. With a keyboard, use the space bar to play/pause and left/right arrows to skip. Shortcuts yield while menus, sheets, or player interactions are active.
+Tap the video to reveal controls. With a keyboard, use the space bar to play/pause and left/right arrows to skip. Shortcuts yield during menus, sheets, or player interactions.
 
 During supported local playback, double-tap the left/right side to skip or hold the picture for a temporary speed boost. Pinching adjusts [framing](/video-picture/#choose-how-the-picture-fits) in **Auto-crop black bars**, or switches **Normal**/**Crop** in other modes. Vertical drags near the left edge adjust brightness; near the right edge, volume. VoiceOver disables hold, pinch, side-tap, and level-drag shortcuts.
 
-Turn off **Settings > Playback > Volume and brightness gestures** to disable vertical drags.
+In **Settings > Playback**, set **Jump back** and **Jump forward** under **Seeking** for double-taps and keyboard arrows. Turn off **Volume and brightness gestures** to disable vertical drags.
 
 On iPhone, **Settings > Playback > Player orientation** controls full-screen video and Live TV. **Follow device orientation** respects the system rotation lock. **Portrait** stays upright. **Landscape auto** stays sideways, using device motion to choose the direction even with rotation lock on. **Landscape left**/**Landscape right** fixes the phone's top to that side. iPad follows system rotation. If rotation fails, use a full-screen window; if motion sensing is unavailable, choose a fixed landscape option.
 
@@ -72,4 +72,4 @@ With AetherEngine, **AVPlayer time** and **AVPlayer window** describe the system
 
 ## Open another player app
 
-Use [another video player](/external-players/) for defaults, one-time choices, and privacy/progress limits. This sends a link, not AirPlay.
+[Choose another video player](/external-players/) for link handoff, not AirPlay.

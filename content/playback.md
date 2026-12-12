@@ -1,6 +1,6 @@
 # Player controls
 
-Resume, choose editions, control autoplay, or use [disc menus](/disc-playback/).
+Control playback, choose editions, or use [disc menus](/disc-playback/).
 
 ## Reach the controls
 
@@ -16,7 +16,9 @@ VoiceOver and Switch Control prevent automatic hiding in the movie/episode playe
 
 ## Seek on Apple TV
 
-Close playback options, then click the [remote's left/right edge](/platform-controls/) to jump by your skip interval. Swipe to scrub; **Seek without pausing** determines whether to pause first.
+Close options, then click the [remote's left/right edge](/platform-controls/) to jump by your chosen interval. Swipe to scrub; **Seek without pausing** determines whether to pause first.
+
+**Jump without showing controls** in **Settings > Playback** starts on. A jump briefly shows only the timeline if controls were hidden. Turn it off to reveal the full controls.
 
 Hold a left/right click to scan; scanning continues after release. Click the same direction to speed up, or the opposite to slow down and reverse.
 
@@ -29,7 +31,7 @@ Press the center button to seek, or play/pause to seek and resume. Back cancels.
 
 Estimates need a known duration and account for playback speed.
 
-Apple TV's **Show and hide controls by tapping the remote** in **Settings > Playback** starts on. Turn it off to ignore light taps; clicking the center reveals hidden controls without pausing.
+Apple TV's **Show and hide controls by tapping the remote** in **Settings > Playback** starts on. When off, light taps do nothing; center-clicking reveals hidden controls without pausing.
 
 ## Choose audio or a version
 
@@ -39,11 +41,11 @@ Open **Audio** for tracks or [**Volume Boost**](/audio/#make-a-quiet-video-loude
 
 Change **Settings > Playback > Version selection**:
 
-- **Use first from server**: follow server order unless you choose a version yourself.
+- **Use first from server**: follow server order.
 - **Ask every time**: choose before multi-version videos, including autoplay.
-- **Choose automatically**: use a remembered or device-recommended version without the picker.
+- **Choose automatically**: use a remembered or device-recommended version.
 
-**How automatic selection works** explains device suitability, not network speed.
+**How automatic selection works** explains device suitability.
 
 **Remember series version choices** reuses your version type across episodes in automatic mode, or preselects it when asked. Missing types use an alternative in automatic mode.
 
@@ -65,7 +67,7 @@ To keep watching, press Back or swipe up with the card focused on Apple TV, or t
 
 Enable **Skip intros, credits & more**, then open **Customize**. Choose **Default behavior**: **Show skip button**, **Skip instantly**, or **Skip after** (1-30 seconds). Select movies, TV shows, or anime under **Enable for**.
 
-Open an intro, credits, recap, preview, or commercial marker's settings for per-category behavior, including **Off**. **Use default** restores shared behavior. Enable disabled categories on the previous page first. Skipping needs timings.
+Open a marker's settings for per-category behavior, including **Off**. **Use default** restores shared behavior. Enable disabled categories on the previous page first. Skipping needs timings.
 
 With skipping enabled, **Use community markers** (default on) checks IntroDB/TheIntroDB if intros or credits are missing. Lookups send IMDb/TMDB/TVDB identifiers and applicable episode numbers, ordering, name, and runtime, not video files. Disable it to stop community lookups, not server markers. Coverage and matching vary.
 
@@ -77,22 +79,22 @@ Choose a chapter under **Chapters**; paused playback stays paused. Chapters need
 
 Open **Continue Watching** below the timeline: press down on Apple TV, or scroll mobile tabs sideways if needed.
 
-Choose a card to save your place and resume that title. The list uses Home's loaded titles, excluding this video and its show's other episodes from the same source. It hides when empty.
+Choose a card to save your place and resume it. Only Home's loaded titles appear, excluding this video and its show's other episodes from the same source.
 
 In **Settings > Playback > Player tabs**, enable **Chapters**, **Cast**, **Episodes**, **Playlist**, or **Continue Watching**. Tabs need content; **Info** stays available.
 
 ## Identify a song in a movie or show
 
-Open a song card in **Info**, then **Open song**. See [Song identification](/identify-songs/) for setup, services, and privacy.
+Open a song card in **Info**, then **Open song**. [Song identification](/identify-songs/) covers setup, services, and privacy.
 
 ## Speed, picture, and other navigation
 
-Select **Playback Speed**, under **Playback options** in mobile portrait. Adjust **Speed** on Apple TV, or use mobile presets and **Custom…**; 1x is normal speed.
+Select **Playback Speed**, inside **Playback options** in mobile portrait. Adjust **Speed** on Apple TV, or use mobile presets and **Custom…**; 1x is normal.
 
 For framing, open **More > Zoom Mode** on Apple TV, or **Zoom** in mobile **Playback options**/**Playback settings**. See [Video framing and upscaling](/video-picture/) for cropping and enhancement.
 
 ## Explore the cast
 
-In **Cast**, read about a person without leaving playback. **See more** opens their page; a credit opens that title. Either ends playback. Credits may be outside your library.
+In **Cast**, read about a person while watching. **See more** opens their page; a credit opens that title. Either ends playback. Credits may be outside your library.
 
 [Streaming quality](/streaming-quality/), [Subtitles](/subtitles/), [AirPlay/Picture in Picture](/platform-controls/#airplay-and-picture-in-picture), and [external players](/external-players/) have separate guides.
